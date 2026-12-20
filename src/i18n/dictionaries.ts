@@ -111,10 +111,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     officeBar: { open: "Open", closed: "Closed" },
     hero: {
-      headline: "Global mobility built on legal precision",
+      headline: "Immigration, study, and business advisory in Dubai",
       subtitle:
-        "Education admissions, European work permits, long-term residency, and company formation managed from Dubai across five global offices.",
-      trustLine: "Operating since 2011 · 1,000+ Placements · Sheikh Zayed Road, Dubai",
+        "Accredited UAE study packages, European work permits, 10-year Golden Visa filings, Canada PR, and Dubai company formation managed from Sheikh Zayed Road across five global offices.",
+      trustLine: "Operating in Dubai since 2011 · 1,000+ Placements · Hilal Bin Taraf Building, Business Bay",
       primaryCta: "Book consultation",
       secondaryCta: "Find your pathway",
       cred1Label: "UAE Golden Visa",
@@ -145,24 +145,24 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       bookCta: "Book this route",
     },
     sections: {
-      servicesTitle: "Four core advisory pillars",
+      servicesTitle: "Dubai immigration, education, and corporate services",
       servicesLead:
-        "Structured immigration, education, and corporate formation programs with clear milestone fee schedules.",
-      packagesTitle: "UAE study and career packages",
+        "Four core advisory pillars with documented milestone fee schedules for students, skilled professionals, residents, and business founders.",
+      packagesTitle: "UAE study and career visa packages",
       packagesLead:
-        "Compare Alpha, Titan, and Daytona options with GBS Dubai admissions, visa sponsorship, and arrival support.",
-      mapTitle: "Five offices connecting key corridors",
+        "Compare Alpha, Titan, and Daytona options with GBS Dubai admissions, sponsored UAE residency visas, and arrival support.",
+      mapTitle: "Five global offices led from Dubai HQ",
       mapLead:
-        "Select any office or destination corridor to inspect active visa pathways, local timelines, and desk locations.",
-      processTitle: "Four stages from assessment to arrival",
+        "Select Dubai, New Delhi, Lisbon, Toronto, or Tirana to view local office addresses, filing timelines, and active visa pathways.",
+      processTitle: "Four stages from eligibility review to relocation",
       processLead:
-        "Every file moves through documented checkpoints so you know exactly what is submitted and what comes next.",
-      leadershipTitle: "Leadership and Business Bay headquarters",
+        "Every visa, admission, and company formation file follows documented compliance checkpoints with clear milestone tracking.",
+      leadershipTitle: "Leadership and Business Bay Dubai headquarters",
       leadershipLead:
-        "Direct partner oversight from our Sheikh Zayed Road office backed by local legal desks across four continents.",
-      outcomesTitle: "Verified client outcomes",
+        "Direct partner oversight from our Sheikh Zayed Road office backed by local legal and filing desks in India, Europe, and Canada.",
+      outcomesTitle: "Verified client visa and relocation outcomes",
       outcomesLead:
-        "Representative student visas, work permits, refusal reapplications, and corporate formations completed by our advisory team.",
+        "Representative UAE student visas, European work permits, refusal reapplications, and Dubai or Portugal company setups completed by our team.",
     },
     modal: {
       title: "Book a consultation",
@@ -182,7 +182,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     footer: {
       summary:
-        "Cross-border immigration, higher education admissions, European work permits, and company formation operating since 2011.",
+        "Dubai immigration consultants and corporate advisors operating since 2011 from Sheikh Zayed Road across five global offices.",
       servicesHeading: "Services",
       officesHeading: "Global offices",
       contactHeading: "Headquarters",

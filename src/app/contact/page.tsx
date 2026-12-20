@@ -1,17 +1,38 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { buildWhatsAppUrl, OFFICES, SITE_CONFIG } from "@/data/site-config";
+import { CONTACT_SEO } from "@/data/seo";
 import { ContactForm } from "@/components/contact/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Global Offices & Contact | Millennium Advisory Services",
-  description:
-    "Reach our Business Bay Dubai headquarters or regional desks in New Delhi, Lisbon, Toronto, and Tirana.",
+  title: { absolute: CONTACT_SEO.title },
+  description: CONTACT_SEO.description,
+  keywords: CONTACT_SEO.keywords,
+  alternates: { canonical: CONTACT_SEO.canonicalPath },
+  openGraph: {
+    title: CONTACT_SEO.title,
+    description: CONTACT_SEO.description,
+    url: `${SITE_CONFIG.url}${CONTACT_SEO.canonicalPath}`,
+    type: "website",
+  },
+};
+
+const contactBreadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+    { "@type": "ListItem", position: 2, name: "Offices and Contact", item: `${SITE_CONFIG.url}/contact` },
+  ],
 };
 
 export default function ContactPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactBreadcrumbJsonLd) }}
+      />
       <section className="bg-brand-navy text-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-[680px]">

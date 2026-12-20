@@ -4,7 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Check } from "lucide-react";
 import { GBS_COURSES, SERVICE_PILLARS } from "@/data/programs";
+import { buildFaqJsonLd, SERVICE_FAQS, SERVICE_SEO } from "@/data/seo";
+import { SITE_CONFIG } from "@/data/site-config";
 import { ServiceCtaButton } from "@/components/services/ServiceCtaButton";
+import { FaqSection } from "@/components/home/FaqSection";
 
 const GOAL_MAP = {
   education: "study",
@@ -25,9 +28,25 @@ export async function generateMetadata({
   const { slug } = await params;
   const pillar = SERVICE_PILLARS.find((p) => p.slug === slug);
   if (!pillar) return { title: "Service | Millennium Advisory Services" };
+  const seo = SERVICE_SEO[pillar.slug];
   return {
-    title: `${pillar.title} | Millennium Advisory Services`,
-    description: pillar.summary,
+    title: { absolute: seo.title },
+    description: seo.description,
+    keywords: seo.keywords,
+    alternates: { canonical: seo.canonicalPath },
+    openGraph: {
+      title: seo.title,
+      description: seo.description,
+      url: `${SITE_CONFIG.url}${seo.canonicalPath}`,
+      type: "website",
+      images: [{ url: pillar.image, alt: pillar.imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.description,
+      images: [pillar.image],
+    },
   };
 }
 
@@ -40,8 +59,40 @@ export default async function ServiceDetailPage({
   const pillar = SERVICE_PILLARS.find((p) => p.slug === slug);
   if (!pillar) notFound();
 
+  const seo = SERVICE_SEO[pillar.slug];
+  const faqs = SERVICE_FAQS[pillar.slug];
+
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: pillar.title,
+    description: seo.description,
+    url: `${SITE_CONFIG.url}${seo.canonicalPath}`,
+    provider: {
+      "@type": "LocalBusiness",
+      "@id": `${SITE_CONFIG.url}/#organization`,
+      name: SITE_CONFIG.brandName,
+    },
+    areaServed: "United Arab Emirates",
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+      { "@type": "ListItem", position: 2, name: pillar.title, item: `${SITE_CONFIG.url}${seo.canonicalPath}` },
+    ],
+  };
+
+  const faqJsonLd = buildFaqJsonLd(faqs);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([serviceJsonLd, breadcrumbJsonLd, faqJsonLd]) }}
+      />
       <section className="relative bg-brand-navy text-white overflow-hidden">
         <div className="absolute inset-0">
           <Image
@@ -212,6 +263,13 @@ export default async function ServiceDetailPage({
           </div>
         )}
       </section>
+
+      <FaqSection
+        id={`faq-${pillar.slug}`}
+        title={`Questions about ${pillar.shortTitle.toLowerCase()}`}
+        lead="Key timelines, eligibility requirements, and milestone procedures for applicants filing through our Dubai headquarters."
+        items={faqs}
+      />
     </>
   );
 }

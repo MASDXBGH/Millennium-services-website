@@ -7,7 +7,8 @@ import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvide
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ConsultationModal } from "@/components/modals/ConsultationModal";
-import { OFFICES, SITE_CONFIG } from "@/data/site-config";
+import { HOME_SEO } from "@/data/seo";
+import { LEADERSHIP, OFFICES, SITE_CONFIG } from "@/data/site-config";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -24,35 +25,89 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Millennium Advisory Services | Immigration, Education & Business Setup in Dubai",
-  description:
-    "Operating since 2011 from Sheikh Zayed Road, Dubai. Accredited UAE study packages (Alpha, Titan, Daytona), European work permits, Golden Visa, Canada PR, and company formation.",
+  title: {
+    default: HOME_SEO.title,
+    template: "%s | Millennium Advisory Services Dubai",
+  },
+  description: HOME_SEO.description,
+  keywords: HOME_SEO.keywords,
   metadataBase: new URL(SITE_CONFIG.url),
+  alternates: {
+    canonical: HOME_SEO.canonicalPath,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "Millennium Advisory Services",
-    description:
-      "Global mobility built on legal precision. Five offices across Dubai, New Delhi, Lisbon, Toronto, and Tirana.",
+    title: HOME_SEO.title,
+    description: HOME_SEO.description,
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.brandName,
+    locale: "en_AE",
     type: "website",
+    images: [
+      {
+        url: "/images/hero-dubai.jpg",
+        width: 1600,
+        height: 1067,
+        alt: "Sheikh Zayed Road and Business Bay Dubai skyline — Millennium Advisory Services",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_SEO.title,
+    description: HOME_SEO.description,
+    images: ["/images/hero-dubai.jpg"],
   },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": `${SITE_CONFIG.url}/#organization`,
   name: SITE_CONFIG.brandName,
+  alternateName: SITE_CONFIG.shortName,
+  description: HOME_SEO.description,
   url: SITE_CONFIG.url,
+  logo: `${SITE_CONFIG.url}/images/logo.png`,
+  image: `${SITE_CONFIG.url}/images/hero-dubai.jpg`,
   email: SITE_CONFIG.email,
   telephone: SITE_CONFIG.phone,
   foundingDate: String(SITE_CONFIG.foundedYear),
+  priceRange: "AED 1,120 - AED 65,000",
+  founder: {
+    "@type": "Person",
+    name: LEADERSHIP[0].name,
+    jobTitle: LEADERSHIP[0].role,
+  },
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Office 205, Hilal Bin Taraf Building, Al Wasl, Business Bay",
+    streetAddress: "Office 205, Hilal Bin Taraf Building, Sheikh Zayed Road (Al Wasl / Business Bay area)",
     addressLocality: "Dubai",
+    addressRegion: "Dubai",
     addressCountry: "AE",
   },
-  openingHours: "Mo-Sa 10:00-19:00",
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 25.195,
+    longitude: 55.266,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "10:00",
+      closes: "19:00",
+    },
+  ],
   areaServed: OFFICES.map((o) => o.country),
   department: OFFICES.map((o) => ({
     "@type": "LocalBusiness",
@@ -61,12 +116,12 @@ const jsonLd = {
   })),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Advisory Services",
+    name: "Immigration, Education and Business Setup Services",
     itemListElement: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Education and Student Visas" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Work Permits and Career Placement" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Residency and UAE Golden Visa" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Business Setup and Company Formation" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Study in Dubai and UAE Student Visas (Alpha, Titan, Daytona)" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "European Work Permits (Portugal, Poland, Albania)" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "UAE 10-Year Golden Visa, Portugal Residency and Canada PR" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Dubai Mainland, UAE Free Zone and Portugal Company Formation" } },
     ],
   },
 };

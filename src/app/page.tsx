@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/HeroSection";
 import { PathwayFinder } from "@/components/home/PathwayFinder";
 import { CorridorTicker } from "@/components/home/CorridorTicker";
@@ -7,10 +8,25 @@ import { GlobalCorridorMap } from "@/components/home/GlobalCorridorMap";
 import { AdvisoryProcess } from "@/components/home/AdvisoryProcess";
 import { LeadershipSection } from "@/components/home/LeadershipSection";
 import { ClientOutcomesSection } from "@/components/home/ClientOutcomesSection";
+import { FaqSection } from "@/components/home/FaqSection";
+import { buildFaqJsonLd, HOME_FAQS, HOME_SEO } from "@/data/seo";
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_SEO.title },
+  description: HOME_SEO.description,
+  keywords: HOME_SEO.keywords,
+  alternates: { canonical: HOME_SEO.canonicalPath },
+};
+
+const homeFaqJsonLd = buildFaqJsonLd(HOME_FAQS);
 
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd) }}
+      />
       <HeroSection />
       <PathwayFinder />
       <CorridorTicker />
@@ -20,6 +36,11 @@ export default function HomePage() {
       <AdvisoryProcess />
       <LeadershipSection />
       <ClientOutcomesSection />
+      <FaqSection
+        title="Frequently asked questions"
+        lead="Clear answers on Dubai office hours, UAE study packages, Golden Visa eligibility, European work permits, and company formation."
+        items={HOME_FAQS}
+      />
     </>
   );
 }

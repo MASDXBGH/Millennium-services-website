@@ -174,7 +174,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     summary:
       "Accredited Dubai admissions with GBS Dubai and ICCA Dubai, structured study-plus-residency packages, and merit scholarships up to 50%.",
     image: "/images/icca-culinary.jpg",
-    imageAlt: "Hands-on culinary and higher education training in Dubai",
+    imageAlt: "Students preparing culinary coursework in Dubai for UAE higher education and student visa programs",
     highlights: ["GBS Dubai & ICCA Dubai", "Alpha, Titan & Daytona packages", "Scholarships up to 50%"],
     heroLead:
       "Direct admission pathways in Dubai pairing accredited qualifications with 1-year student or 2-year employment residency, banking setup, and career placement support.",
@@ -252,7 +252,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     summary:
       "Structured European work permit filings across Portugal, Poland, and Albania with milestone-based fee schedules and local legal representation.",
     image: "/images/service-work.jpg",
-    imageAlt: "Warsaw commercial skyline at dusk representing European work permits",
+    imageAlt: "Warsaw business district skyline representing European work permit programs in Poland, Portugal, and Albania",
     highlights: ["Portugal 1-yr & 2-yr contracts", "Poland Type-D Schengen", "Albania 5-star hospitality"],
     heroLead:
       "Employer-backed European work permit routes with transparent milestone instalments, official contracts, embassy filing assistance, and arrival coordination.",
@@ -346,7 +346,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     summary:
       "Long-term residency filings across the UAE, Portugal, and Canada, plus priority visit visa support for Schengen, UK, US, Australia, and New Zealand.",
     image: "/images/service-office.jpg",
-    imageAlt: "Modern architectural corridor representing global residency advisory",
+    imageAlt: "Modern Business Bay Dubai advisory office interior for UAE Golden Visa, Portugal residency, and Canada PR consultations",
     highlights: ["UAE 10-year Golden Visa", "Portugal TRC to PR", "Canada PR (IRCC & PNP)"],
     heroLead:
       "Strategic long-term residency and priority visit visa representation managed directly through our Dubai HQ and licensed legal desks in Lisbon and Toronto.",
@@ -426,7 +426,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     summary:
       "100% foreign-owned corporate entities in Dubai Mainland, UAE Free Zones, and Portugal (Lda / Unipessoal) with banking and residency support.",
     image: "/images/service-business.jpg",
-    imageAlt: "Downtown Dubai and Burj Khalifa representing UAE company formation",
+    imageAlt: "Burj Khalifa and Downtown Dubai commercial skyline representing UAE Mainland and Free Zone company formation",
     highlights: ["Dubai Mainland & Free Zones", "Portugal Lda / Unipessoal", "Corporate banking & visas"],
     heroLead:
       "End-to-end corporate incorporation, trade licensing, bank account opening, and investor residency for founders expanding into the Gulf or European Union.",

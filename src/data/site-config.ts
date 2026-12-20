@@ -63,7 +63,7 @@ export const SITE_CONFIG = {
 
 export function buildWhatsAppUrl(message?: string): string {
   const defaultMsg =
-    "Hello Millennium Advisory Services, I would like to book a consultation regarding immigration, education, or company formation.";
+    "Hello Millennium Advisory Services, I would like to book a consultation regarding immigration, education, or residency.";
   const text = encodeURIComponent(message ?? defaultMsg);
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${text}`;
 }
@@ -83,7 +83,7 @@ export const OFFICES: OfficeLocation[] = [
     closeHour: 19,
     hoursLabel: "Mon to Sat, 10:00 to 19:00 GST",
     coordinates: { lon: 55.27, lat: 25.2 },
-    primaryServices: ["UAE Golden Visa", "GBS Dubai Admissions", "Mainland & Free Zone Setup", "Work Permits"],
+    primaryServices: ["UAE Golden Visa", "GBS Dubai Admissions", "European Work Permits", "Canada PR"],
     isHQ: true,
   },
   {
@@ -106,7 +106,7 @@ export const OFFICES: OfficeLocation[] = [
     city: "Lisbon",
     country: "Portugal",
     label: "Lisbon",
-    role: "Portugal AIMA, NIF & EU Corporate Desk",
+    role: "Portugal AIMA, NIF & Residency Desk",
     address: "Av. Fontes Pereira de Melo, 21, Lisbon, Portugal",
     timezone: "Europe/Lisbon",
     openDays: [1, 2, 3, 4, 5],
@@ -114,7 +114,7 @@ export const OFFICES: OfficeLocation[] = [
     closeHour: 18,
     hoursLabel: "Mon to Fri, 09:00 to 18:00 WET",
     coordinates: { lon: -9.14, lat: 38.72 },
-    primaryServices: ["Portugal Work Permits", "NIF & Bank Account", "Lda Company Formation", "AIMA Residency Filing"],
+    primaryServices: ["Portugal Work Permits", "NIF & Bank Account", "AIMA Residency Filing", "Family Sponsorship"],
   },
   {
     id: "toronto",
@@ -159,7 +159,7 @@ export const CORRIDOR_NODES: CorridorNode[] = [
     timezone: "Asia/Dubai",
     role: "Global Headquarters",
     address: "Office 205, Hilal Bin Taraf Building, Sheikh Zayed Road (Al Wasl / Business Bay area), Dubai, U.A.E.",
-    pathways: ["UAE Golden Visa (10-Year)", "Alpha, Titan & Daytona Study Packages", "Mainland & Free Zone Company Setup"],
+    pathways: ["UAE Golden Visa (10-Year)", "Alpha, Titan & Daytona Study Packages", "European Work Permits & Canada PR"],
     timeline: "10 to 30 days",
     officeId: "dubai",
   },
@@ -185,9 +185,9 @@ export const CORRIDOR_NODES: CorridorNode[] = [
     kind: "office",
     coordinates: { lon: -9.14, lat: 38.72 },
     timezone: "Europe/Lisbon",
-    role: "European Residency & Corporate Desk",
+    role: "European Residency & Work Permit Desk",
     address: "Av. Fontes Pereira de Melo, 21, Lisbon, Portugal",
-    pathways: ["Portugal 1-Year & 2-Year Work Permits", "Portugal Residency (TRC to PR)", "Lda / Unipessoal Company Setup"],
+    pathways: ["Portugal 1-Year & 2-Year Work Permits", "Portugal Residency (TRC to PR)", "AIMA & Fiscal Representation"],
     timeline: "5 to 10 months",
     officeId: "lisbon",
   },
@@ -201,7 +201,7 @@ export const CORRIDOR_NODES: CorridorNode[] = [
     timezone: "America/Toronto",
     role: "North America Legal Desk",
     address: "30 Humberline Drive, Etobicoke, Toronto, Canada",
-    pathways: ["Canada Permanent Residency (IRCC)", "Provincial & Atlantic Nominations", "Visitor & Business Visas"],
+    pathways: ["Canada Permanent Residency (IRCC)", "Provincial & Atlantic Nominations", "Visitor & Study Visas"],
     timeline: "12 to 16 months",
     officeId: "toronto",
   },
@@ -227,7 +227,7 @@ export const LEADERSHIP: LeaderProfile[] = [
     name: "Kusum Sharma",
     role: "Founder and Chief Executive Officer",
     location: "Dubai HQ, Business Bay",
-    bio: "Founded Millennium Advisory Services in 2011 to give students, skilled professionals, and business owners a transparent, lawyer-backed route across the UAE, Europe, and North America.",
+    bio: "Founded Millennium Advisory Services in 2011 to give students, skilled professionals, and families a transparent, lawyer-backed route across the UAE, Europe, and North America.",
     focus: ["Cross-border advisory strategy", "Higher education partnerships", "Complex refusal reapplications"],
     portraitSrc: "/images/leadership/kusum-sharma.jpg",
     initials: "KS",
@@ -237,8 +237,8 @@ export const LEADERSHIP: LeaderProfile[] = [
     name: "Jeet Varma",
     role: "Managing Director",
     location: "Dubai HQ, Business Bay",
-    bio: "Oversees global corridor operations across Dubai, New Delhi, Lisbon, Toronto, and Tirana, ensuring every work permit, residency filing, and corporate licence meets statutory timelines.",
-    focus: ["European work permit operations", "UAE & Portugal company formation", "Client relocation & post-arrival care"],
+    bio: "Oversees global corridor operations across Dubai, New Delhi, Lisbon, Toronto, and Tirana, ensuring every student admission, work permit, and residency filing meets statutory timelines.",
+    focus: ["European work permit operations", "UAE Golden Visa & Canada PR filings", "Client relocation & post-arrival care"],
     portraitSrc: "/images/leadership/jeet-varma.jpg",
     initials: "JV",
   },

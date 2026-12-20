@@ -6,13 +6,6 @@ import { ArrowUpRight } from "lucide-react";
 import { SERVICE_PILLARS } from "@/data/programs";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
-const SPAN_CLASSES = [
-  "lg:col-span-7",
-  "lg:col-span-5",
-  "lg:col-span-5",
-  "lg:col-span-7",
-];
-
 export function ServicesGrid() {
   const { t } = useLanguage();
 
@@ -34,19 +27,19 @@ export function ServicesGrid() {
         </p>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
-        {SERVICE_PILLARS.map((pillar, idx) => (
+      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {SERVICE_PILLARS.map((pillar) => (
           <Link
             key={pillar.slug}
             href={`/services/${pillar.slug}`}
-            className={`group flex flex-col overflow-hidden rounded-2xl border border-border-hairline bg-white transition-[border-color,box-shadow] duration-200 hover:border-brand-blue hover:shadow-[0_12px_32px_-16px_rgba(24,68,176,0.22)] ${SPAN_CLASSES[idx]}`}
+            className="group flex flex-col overflow-hidden rounded-2xl border border-border-hairline bg-white transition-[border-color,box-shadow] duration-200 hover:border-brand-blue hover:shadow-[0_12px_32px_-16px_rgba(24,68,176,0.22)]"
           >
-            <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-surface-subtle">
+            <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-surface-subtle">
               <Image
                 src={pillar.image}
                 alt={pillar.imageAlt}
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 58vw"
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                 className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
               />
             </div>

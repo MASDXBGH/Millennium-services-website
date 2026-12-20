@@ -139,7 +139,6 @@ export function ContactForm() {
             <option value="study">Study</option>
             <option value="work">Work</option>
             <option value="residency">Residency</option>
-            <option value="business">Business setup</option>
           </select>
         </div>
         <div>

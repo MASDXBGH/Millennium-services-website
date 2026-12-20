@@ -13,7 +13,6 @@ const GOAL_MAP = {
   education: "study",
   "work-permits": "work",
   residency: "residency",
-  "business-setup": "business",
 } as const;
 
 export function generateStaticParams() {
@@ -214,7 +213,7 @@ export default async function ServiceDetailPage({
                         Tailored advisory quote
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                        Final fees depend on corporate activity, visa quota, or intake requirements. Book a quick eligibility call with our Dubai HQ desk for a written breakdown.
+                        Final fees depend on eligibility category, dependants, or intake requirements. Book a quick eligibility call with our Dubai HQ desk for a written breakdown.
                       </p>
                     </div>
                   )}

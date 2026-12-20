@@ -11,7 +11,7 @@ export function ServiceCtaButton({
 }: {
   label: string;
   routeTitle: string;
-  goal: "study" | "work" | "residency" | "business";
+  goal: "study" | "work" | "residency";
 }) {
   const { openConsultation } = useConsultation();
   const whatsappHref = buildWhatsAppUrl(

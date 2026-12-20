@@ -38,7 +38,7 @@ export default function HomePage() {
       <ClientOutcomesSection />
       <FaqSection
         title="Frequently asked questions"
-        lead="Clear answers on Dubai office hours, UAE study packages, Golden Visa eligibility, European work permits, and company formation."
+        lead="Clear answers on Dubai office hours, UAE study packages, Golden Visa eligibility, and European work permits."
         items={HOME_FAQS}
       />
     </>

@@ -243,7 +243,6 @@ export function ConsultationModal() {
                       <option value="study">{t.finder.goals.study}</option>
                       <option value="work">{t.finder.goals.work}</option>
                       <option value="residency">{t.finder.goals.residency}</option>
-                      <option value="business">{t.finder.goals.business}</option>
                     </select>
                   </div>
                   <div>

@@ -19,7 +19,6 @@ export interface Dictionary {
     education: string;
     workPermits: string;
     residency: string;
-    businessSetup: string;
     offices: string;
     bookConsultation: string;
   };
@@ -47,7 +46,6 @@ export interface Dictionary {
       study: string;
       work: string;
       residency: string;
-      business: string;
     };
     destinations: {
       uae: string;
@@ -105,15 +103,14 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       education: "Education",
       workPermits: "Work permits",
       residency: "Residency",
-      businessSetup: "Business setup",
       offices: "Offices",
       bookConsultation: "Book consultation",
     },
     officeBar: { open: "Open", closed: "Closed" },
     hero: {
-      headline: "Immigration, study, and business advisory in Dubai",
+      headline: "Immigration, study, and residency advisory in Dubai",
       subtitle:
-        "Accredited UAE study packages, European work permits, 10-year Golden Visa filings, Canada PR, and Dubai company formation managed from Sheikh Zayed Road across five global offices.",
+        "Accredited UAE study packages, European work permits, 10-year Golden Visa filings, and Canada PR managed from Sheikh Zayed Road across five global offices.",
       trustLine: "Operating in Dubai since 2011 · 1,000+ Placements · Hilal Bin Taraf Building, Business Bay",
       primaryCta: "Book consultation",
       secondaryCta: "Find your pathway",
@@ -131,7 +128,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         study: "Study",
         work: "Work",
         residency: "Residency",
-        business: "Business setup",
       },
       destinations: {
         uae: "UAE",
@@ -145,9 +141,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       bookCta: "Book this route",
     },
     sections: {
-      servicesTitle: "Dubai immigration, education, and corporate services",
+      servicesTitle: "Dubai immigration, education, and residency services",
       servicesLead:
-        "Four core advisory pillars with documented milestone fee schedules for students, skilled professionals, residents, and business founders.",
+        "Three core advisory pillars with documented milestone fee schedules for students, skilled professionals, and global residents.",
       packagesTitle: "UAE study and career visa packages",
       packagesLead:
         "Compare Alpha, Titan, and Daytona options with GBS Dubai admissions, sponsored UAE residency visas, and arrival support.",
@@ -156,13 +152,13 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         "Select Dubai, New Delhi, Lisbon, Toronto, or Tirana to view local office addresses, filing timelines, and active visa pathways.",
       processTitle: "Four stages from eligibility review to relocation",
       processLead:
-        "Every visa, admission, and company formation file follows documented compliance checkpoints with clear milestone tracking.",
+        "Every visa, admission, and residency file follows documented compliance checkpoints with clear milestone tracking.",
       leadershipTitle: "Leadership and Business Bay Dubai headquarters",
       leadershipLead:
         "Direct partner oversight from our Sheikh Zayed Road office backed by local legal and filing desks in India, Europe, and Canada.",
       outcomesTitle: "Verified client visa and relocation outcomes",
       outcomesLead:
-        "Representative UAE student visas, European work permits, refusal reapplications, and Dubai or Portugal company setups completed by our team.",
+        "Representative UAE student visas, European work permits, and refusal reapplications completed by our advisory team.",
     },
     modal: {
       title: "Book a consultation",
@@ -182,7 +178,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     footer: {
       summary:
-        "Dubai immigration consultants and corporate advisors operating since 2011 from Sheikh Zayed Road across five global offices.",
+        "Dubai immigration, education, and residency consultants operating since 2011 from Sheikh Zayed Road across five global offices.",
       servicesHeading: "Services",
       officesHeading: "Global offices",
       contactHeading: "Headquarters",
@@ -194,7 +190,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       education: "शिक्षा",
       workPermits: "वर्क परमिट",
       residency: "रेजीडेंसी",
-      businessSetup: "बिजनेस सेटअप",
       offices: "कार्यालय",
       bookConsultation: "परामर्श बुक करें",
     },
@@ -202,7 +197,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     hero: {
       headline: "कानूनी सटीकता के साथ वैश्विक गतिशीलता",
       subtitle:
-        "दुबई से पांच वैश्विक कार्यालयों के माध्यम से शिक्षा प्रवेश, यूरोपीय वर्क परमिट, दीर्घकालिक रेजीडेंसी और कंपनी गठन।",
+        "दुबई से पांच वैश्विक कार्यालयों के माध्यम से शिक्षा प्रवेश, यूरोपीय वर्क परमिट और दीर्घकालिक रेजीडेंसी सलाह।",
       trustLine: "2011 से कार्यरत · 1,000+ प्लेसमेंट · शेख जायद रोड, दुबई",
       primaryCta: "परामर्श बुक करें",
       secondaryCta: "अपना मार्ग चुनें",
@@ -220,7 +215,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         study: "पढ़ाई",
         work: "कार्य",
         residency: "रेजीडेंसी",
-        business: "बिजनेस सेटअप",
       },
       destinations: {
         uae: "यूएई",
@@ -234,8 +228,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       bookCta: "इस मार्ग को बुक करें",
     },
     sections: {
-      servicesTitle: "चार मुख्य सलाहकार सेवाएं",
-      servicesLead: "स्पष्ट शुल्क संरचना के साथ इमिग्रेशन, शिक्षा और कंपनी गठन कार्यक्रम।",
+      servicesTitle: "तीन मुख्य सलाहकार सेवाएं",
+      servicesLead: "स्पष्ट शुल्क संरचना के साथ इमिग्रेशन, शिक्षा और रेजीडेंसी कार्यक्रम।",
       packagesTitle: "यूएई अध्ययन और करियर पैकेज",
       packagesLead: "GBS दुबई प्रवेश, वीजा और आगमन सहायता के साथ Alpha, Titan और Daytona की तुलना करें।",
       mapTitle: "प्रमुख कॉरिडोर से जुड़े पांच कार्यालय",
@@ -245,7 +239,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       leadershipTitle: "नेतृत्व और बिजनेस बे मुख्यालय",
       leadershipLead: "हमारे शेख जायद रोड मुख्यालय से सीधा मार्गदर्शन।",
       outcomesTitle: "सत्यापित ग्राहक परिणाम",
-      outcomesLead: "हमारी टीम द्वारा पूरे किए गए प्रमुख छात्र, कार्य और व्यापार मामले।",
+      outcomesLead: "हमारी टीम द्वारा पूरे किए गए प्रमुख छात्र, कार्य और रेजीडेंसी मामले।",
     },
     modal: {
       title: "परामर्श बुक करें",
@@ -264,7 +258,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       close: "बंद करें",
     },
     footer: {
-      summary: "2011 से दुबई में संचालित इमिग्रेशन, शिक्षा और कंपनी गठन सलाहकार।",
+      summary: "2011 से दुबई में संचालित इमिग्रेशन, शिक्षा और रेजीडेंसी सलाहकार।",
       servicesHeading: "सेवाएं",
       officesHeading: "वैश्विक कार्यालय",
       contactHeading: "मुख्यालय",
@@ -276,7 +270,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       education: "വിദ്യാഭ്യാസം",
       workPermits: "വർക്ക് പെർമിറ്റ്",
       residency: "റെസിഡൻസി",
-      businessSetup: "ബിസിനസ് സെറ്റപ്പ്",
       offices: "ഓഫീസുകൾ",
       bookConsultation: "കൺസൾട്ടേഷൻ ബുക്ക് ചെയ്യുക",
     },
@@ -284,7 +277,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     hero: {
       headline: "നിയമപരമായ കൃത്യതയോടെ ആഗോള യാത്ര",
       subtitle:
-        "ദുബായിൽ നിന്നും അഞ്ച് ആഗോള ഓഫീസുകളിലൂടെ വിദ്യാഭ്യാസ പ്രവേശനം, യൂറോപ്യൻ വർക്ക് പെർമിറ്റുകൾ, റെസിഡൻസി, കമ്പനി രൂപീകരണം.",
+        "ദുബായിൽ നിന്നും അഞ്ച് ആഗോള ഓഫീസുകളിലൂടെ വിദ്യാഭ്യാസ പ്രവേശനം, യൂറോപ്യൻ വർക്ക് പെർമിറ്റുകൾ, റെസിഡൻസി സേവനങ്ങൾ.",
       trustLine: "2011 മുതൽ · 1,000+ പ്ലേസ്മെന്റുകൾ · ഷെയ്ഖ് സായിദ് റോഡ്, ദുബായ്",
       primaryCta: "കൺസൾട്ടേഷൻ ബുക്ക് ചെയ്യുക",
       secondaryCta: "മാർഗം കണ്ടെത്തുക",
@@ -302,7 +295,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         study: "പഠനം",
         work: "ജോലി",
         residency: "റെസിഡൻസി",
-        business: "ബിസിനസ് സെറ്റപ്പ്",
       },
       destinations: {
         uae: "യുഎഇ",
@@ -316,8 +308,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       bookCta: "ഈ മാർഗം ബുക്ക് ചെയ്യുക",
     },
     sections: {
-      servicesTitle: "നാല് പ്രധാന സേവന മേഖലകൾ",
-      servicesLead: "വ്യക്തമായ ഘട്ടങ്ങളിലൂടെയുള്ള വിസ, വിദ്യാഭ്യാസം, കമ്പനി രൂപീകരണ സേവനങ്ങൾ.",
+      servicesTitle: "മൂന്ന് പ്രധാന സേവന മേഖലകൾ",
+      servicesLead: "വ്യക്തമായ ഘട്ടങ്ങളിലൂടെയുള്ള വിസ, വിദ്യാഭ്യാസം, റെസിഡൻസി സേവനങ്ങൾ.",
       packagesTitle: "യുഎഇ പഠന-കരിയർ പാക്കേജുകൾ",
       packagesLead: "GBS ദുബായ് പ്രവേശനവും വിസ പിന്തുണയും ഉൾപ്പെടുന്ന Alpha, Titan, Daytona പാക്കേജുകൾ താരതമ്യം ചെയ്യുക.",
       mapTitle: "അഞ്ച് ഓഫീസുകൾ, ആഗോള കോറിഡോറുകൾ",
@@ -327,7 +319,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       leadershipTitle: "നേതൃത്വവും ബിസിനസ് ബേ ആസ്ഥാനവും",
       leadershipLead: "ഷെയ്ഖ് സായിദ് റോഡ് ആസ്ഥാനത്ത് നിന്നുള്ള നേരിട്ടുള്ള മേൽനോട്ടം.",
       outcomesTitle: "വിജയകരമായ ക്ലയന്റ് ഫലങ്ങൾ",
-      outcomesLead: "ഞങ്ങളുടെ ടീം പൂർത്തിയാക്കിയ പ്രധാന വിസ, വർക്ക് പെർമിറ്റ്, ബിസിനസ് കേസ് ഫലങ്ങൾ.",
+      outcomesLead: "ഞങ്ങളുടെ ടീം പൂർത്തിയാക്കിയ പ്രധാന വിസ, വർക്ക് പെർമിറ്റ് കേസ് ഫലങ്ങൾ.",
     },
     modal: {
       title: "കൺസൾട്ടേഷൻ ബുക്ക് ചെയ്യുക",
@@ -346,7 +338,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       close: "അടയ്ക്കുക",
     },
     footer: {
-      summary: "2011 മുതൽ ദുബായിൽ പ്രവർത്തിക്കുന്ന ഇമിഗ്രേഷൻ, വിദ്യാഭ്യാസ, ബിസിനസ് ഉപദേശക സ്ഥാപനം.",
+      summary: "2011 മുതൽ ദുബായിൽ പ്രവർത്തിക്കുന്ന ഇമിഗ്രേഷൻ, വിദ്യാഭ്യാസ, റെസിഡൻസി ഉപദേശക സ്ഥാപനം.",
       servicesHeading: "സേവനങ്ങൾ",
       officesHeading: "ഓഫീസുകൾ",
       contactHeading: "ആസ്ഥാനം",
@@ -358,7 +350,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       education: "கல்வி",
       workPermits: "பணி அனுமதி",
       residency: "வசிப்பிடம்",
-      businessSetup: "வணிக அமைப்பு",
       offices: "அலுவலகங்கள்",
       bookConsultation: "ஆலோசனை பதிவு",
     },
@@ -366,7 +357,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     hero: {
       headline: "சட்டத் துல்லியத்துடன் உலகளாவிய பயணம்",
       subtitle:
-        "துபாயில் உள்ள ஐந்து உலகளாவிய அலுவலகங்கள் மூலம் கல்விச் சேர்க்கை, ஐரோப்பிய பணி அனுமதிகள், நிரந்தர வசிப்பிடம் மற்றும் நிறுவனப் பதிவு.",
+        "துபாயில் உள்ள ஐந்து உலகளாவிய அலுவலகங்கள் மூலம் கல்விச் சேர்க்கை, ஐரோப்பிய பணி அனுமதிகள் மற்றும் நிரந்தர வசிப்பிட ஆலோசனை.",
       trustLine: "2011 முதல் · 1,000+ வேலைவாய்ப்புகள் · ஷேக் சையத் சாலை, துபாய்",
       primaryCta: "ஆலோசனை பதிவு",
       secondaryCta: "வழியைக் கண்டறியவும்",
@@ -384,7 +375,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         study: "கல்வி",
         work: "பணி",
         residency: "வசிப்பிடம்",
-        business: "வணிக அமைப்பு",
       },
       destinations: {
         uae: "யுஏஇ",
@@ -398,8 +388,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       bookCta: "இந்த வழியைப் பதிவு செய்",
     },
     sections: {
-      servicesTitle: "நான்கு முக்கிய ஆலோசனை சேவைகள்",
-      servicesLead: "தெளிவான கட்டண அட்டவணையுடன் குடியேற்றம், கல்வி மற்றும் நிறுவனப் பதிவு சேவைகள்.",
+      servicesTitle: "மூன்று முக்கிய ஆலோசனை சேவைகள்",
+      servicesLead: "தெளிவான கட்டண அட்டவணையுடன் குடியேற்றம், கல்வி மற்றும் வசிப்பிட சேவைகள்.",
       packagesTitle: "யுஏஇ கல்வி மற்றும் தொழில் தொகுப்புகள்",
       packagesLead: "GBS துபாய் சேர்க்கை மற்றும் விசா ஆதரவுடன் Alpha, Titan, Daytona தொகுப்புகளை ஒப்பிடவும்.",
       mapTitle: "ஐந்து அலுவலகங்கள், உலகளாவிய இணைப்பு",
@@ -409,7 +399,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       leadershipTitle: "தலைமை மற்றும் பிசினஸ் பே தலைமையகம்",
       leadershipLead: "எமது துபாய் தலைமையகத்திலிருந்து நேரடி வழிகாட்டல்.",
       outcomesTitle: "சரிபார்க்கப்பட்ட வாடிக்கையாளர் முடிவுகள்",
-      outcomesLead: "எங்கள் குழு நிறைவு செய்த மாணவர், பணி மற்றும் வணிக விண்ணப்பங்கள்.",
+      outcomesLead: "எங்கள் குழு நிறைவு செய்த மாணவர் மற்றும் பணி விண்ணப்பங்கள்.",
     },
     modal: {
       title: "ஆலோசனை பதிவு செய்க",
@@ -428,7 +418,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       close: "மூடுக",
     },
     footer: {
-      summary: "2011 முதல் துபாயில் செயல்படும் குடியேற்றம், கல்வி மற்றும் வணிக ஆலோசனை நிறுவனம்.",
+      summary: "2011 முதல் துபாயில் செயல்படும் குடியேற்றம், கல்வி மற்றும் வசிப்பிட ஆலோசனை நிறுவனம்.",
       servicesHeading: "சேவைகள்",
       officesHeading: "அலுவலகங்கள்",
       contactHeading: "தலைமையகம்",
@@ -440,7 +430,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       education: "Edukasyon",
       workPermits: "Work permits",
       residency: "Residency",
-      businessSetup: "Business setup",
       offices: "Mga opisina",
       bookConsultation: "Mag-book ng konsultasyon",
     },
@@ -448,7 +437,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     hero: {
       headline: "Global mobility na nakabatay sa malinaw na proseso",
       subtitle:
-        "Admissions sa pag-aaral, European work permits, residency, at pagtatayo ng kumpanya mula sa Dubai at limang pandaigdigang opisina.",
+        "Admissions sa pag-aaral, European work permits, at residency advisory mula sa Dubai at limang pandaigdigang opisina.",
       trustLine: "Nag-ooperate mula 2011 · 1,000+ Placements · Sheikh Zayed Road, Dubai",
       primaryCta: "Mag-book ng konsultasyon",
       secondaryCta: "Hanapin ang pathway",
@@ -466,7 +455,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         study: "Mag-aral",
         work: "Magtrabaho",
         residency: "Residency",
-        business: "Business setup",
       },
       destinations: {
         uae: "UAE",
@@ -480,8 +468,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       bookCta: "I-book ang rutang ito",
     },
     sections: {
-      servicesTitle: "Apat na pangunahing serbisyo",
-      servicesLead: "Malinaw na milestone fee schedules para sa visa, pag-aaral, at pagtatayo ng negosyo.",
+      servicesTitle: "Tatlong pangunahing serbisyo",
+      servicesLead: "Malinaw na milestone fee schedules para sa visa, pag-aaral, at residency.",
       packagesTitle: "Mga UAE study at career package",
       packagesLead: "Ihambing ang Alpha, Titan, at Daytona na may GBS Dubai admission at arrival support.",
       mapTitle: "Limang opisina sa mga pangunahing koridor",
@@ -491,7 +479,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       leadershipTitle: "Pamunuan at Business Bay headquarters",
       leadershipLead: "Direktang gabay mula sa aming tanggapan sa Sheikh Zayed Road.",
       outcomesTitle: "Mga beripikadong resulta ng kliyente",
-      outcomesLead: "Mga matagumpay na student visa, work permit, reapplication, at business setup.",
+      outcomesLead: "Mga matagumpay na student visa, work permit, at reapplication.",
     },
     modal: {
       title: "Mag-book ng konsultasyon",
@@ -510,7 +498,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       close: "Isara",
     },
     footer: {
-      summary: "Advisory sa immigration, edukasyon, work permits, at business setup mula 2011.",
+      summary: "Advisory sa immigration, edukasyon, work permits, at residency mula 2011.",
       servicesHeading: "Mga serbisyo",
       officesHeading: "Mga opisina",
       contactHeading: "Headquarters",

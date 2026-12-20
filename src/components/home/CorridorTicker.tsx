@@ -6,7 +6,7 @@ const TICKER_ITEMS = [
   "Albania 5-Star Hospitality Permits",
   "UAE 10-Year Golden Visa Advisory",
   "Canada PR · IRCC & Provincial Nominations",
-  "Dubai Mainland & Lisbon Company Setup",
+  "Schengen, UK & Australia Visit Visas",
 ];
 
 function TickerTrack({ hidden }: { hidden?: boolean }) {
@@ -35,7 +35,7 @@ export function CorridorTicker() {
   return (
     <div
       className="mt-10 lg:mt-12 w-full overflow-hidden border-y border-border-hairline bg-surface-subtle/80 py-3"
-      aria-label="Active immigration, education, and corporate corridors"
+      aria-label="Active immigration, education, and residency corridors"
     >
       <div className="animate-ticker-scroll">
         <TickerTrack />

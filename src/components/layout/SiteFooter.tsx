@@ -13,7 +13,6 @@ export function SiteFooter() {
     { href: "/services/education", label: t.nav.education },
     { href: "/services/work-permits", label: t.nav.workPermits },
     { href: "/services/residency", label: t.nav.residency },
-    { href: "/services/business-setup", label: t.nav.businessSetup },
   ];
 
   return (

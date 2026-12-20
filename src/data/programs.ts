@@ -1,4 +1,4 @@
-export type GoalKey = "study" | "work" | "residency" | "business";
+export type GoalKey = "study" | "work" | "residency";
 export type DestinationKey = "uae" | "europe" | "canada" | "uk-australia";
 
 export interface PathwayRoute {
@@ -9,7 +9,7 @@ export interface PathwayRoute {
   timeline: string;
   fee: string;
   deliverables: [string, string, string];
-  serviceSlug: "education" | "work-permits" | "residency" | "business-setup";
+  serviceSlug: "education" | "work-permits" | "residency";
 }
 
 export interface UaePackage {
@@ -44,7 +44,7 @@ export interface ProgramDetail {
 }
 
 export interface ServicePillar {
-  slug: "education" | "work-permits" | "residency" | "business-setup";
+  slug: "education" | "work-permits" | "residency";
   title: string;
   shortTitle: string;
   summary: string;
@@ -57,7 +57,7 @@ export interface ServicePillar {
 
 export interface CaseOutcome {
   id: string;
-  category: "student" | "work" | "refusal" | "business";
+  category: "student" | "work" | "refusal";
   categoryLabel: string;
   corridor: string;
   clientProfile: string;
@@ -380,7 +380,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
         ],
         benefits: [
           "Family sponsorship, government medical access for children, local education fees",
-          "Local fiscal representative, 1-year address proof, company establishment support",
+          "Local fiscal representative and 1-year local address proof",
           "Dedicated lawyer in Portugal for PR application after 2 years",
         ],
       },
@@ -415,48 +415,6 @@ export const SERVICE_PILLARS: ServicePillar[] = [
           "Itinerary declaration, confirmed reservations, and sponsor invitation letters",
           "Staff member waiting outside during Abu Dhabi VFS appointments",
           "Bank statement review and home-country ties documentation",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "business-setup",
-    title: "Business setup and company formation",
-    shortTitle: "Business setup",
-    summary:
-      "100% foreign-owned corporate entities in Dubai Mainland, UAE Free Zones, and Portugal (Lda / Unipessoal) with banking and residency support.",
-    image: "/images/service-business.jpg",
-    imageAlt: "Burj Khalifa and Downtown Dubai commercial skyline representing UAE Mainland and Free Zone company formation",
-    highlights: ["Dubai Mainland & Free Zones", "Portugal Lda / Unipessoal", "Corporate banking & visas"],
-    heroLead:
-      "End-to-end corporate incorporation, trade licensing, bank account opening, and investor residency for founders expanding into the Gulf or European Union.",
-    programs: [
-      {
-        id: "uae-company",
-        title: "UAE Company Setup (Mainland & Free Zones)",
-        region: "Dubai, UAE",
-        timeframe: "2 to 4 weeks",
-        feeSummary: "Custom quote by activity and visa quota",
-        salaryOrBenefit: "100% foreign ownership options",
-        benefits: [
-          "Trade name reservation and initial government approvals",
-          "Commercial, professional, and industrial licensing",
-          "Establishment card, immigration file, and corporate banking support",
-          "Investor and employee visa quota setup with ongoing PRO amendments",
-        ],
-      },
-      {
-        id: "portugal-company",
-        title: "Portugal Company Setup (Lda / Unipessoal)",
-        region: "Lisbon, Portugal",
-        timeframe: "6 to 10 weeks",
-        feeSummary: "Included in Portugal Residency or standalone",
-        salaryOrBenefit: "Direct European entity and residency path",
-        benefits: [
-          "Remote or in-person Portuguese NIF tax number issuance",
-          "Corporate bank account opening and fiscal representative appointment",
-          "Commercial incorporation, local business address, and social security registration",
-          "Investor residency and family sponsorship pathway",
         ],
       },
     ],
@@ -637,64 +595,6 @@ export const PATHWAY_ROUTES: PathwayRoute[] = [
     ],
     serviceSlug: "residency",
   },
-
-  // BUSINESS
-  {
-    goal: "business",
-    destination: "uae",
-    title: "Dubai Mainland and Free Zone Company Setup",
-    summary: "100% foreign-owned trade licences with establishment card, corporate banking, and investor visa quotas.",
-    timeline: "2 to 4 weeks",
-    fee: "Custom quote by licence",
-    deliverables: [
-      "Commercial, professional, or industrial licence",
-      "Corporate bank account opening support",
-      "Investor and employee visa processing",
-    ],
-    serviceSlug: "business-setup",
-  },
-  {
-    goal: "business",
-    destination: "europe",
-    title: "Portugal Company Formation (Lda / Unipessoal)",
-    summary: "Remote or in-person EU incorporation including NIF, bank account, fiscal representative, and residency route.",
-    timeline: "6 to 10 weeks",
-    fee: "Structured corporate quote",
-    deliverables: [
-      "NIF number and corporate bank account",
-      "Commercial licence and local address",
-      "Investor residency and family sponsorship",
-    ],
-    serviceSlug: "business-setup",
-  },
-  {
-    goal: "business",
-    destination: "canada",
-    title: "Canada Expansion and Business Visitor Visas",
-    summary: "Cross-border advisory connecting your Dubai headquarters with Canadian corporate and legal specialists.",
-    timeline: "4 to 8 weeks",
-    fee: "Tailored advisory fee",
-    deliverables: [
-      "Business visitor visa filing via VFS",
-      "Partner corporate structure briefing",
-      "Long-term founder residency assessment",
-    ],
-    serviceSlug: "business-setup",
-  },
-  {
-    goal: "business",
-    destination: "uk-australia",
-    title: "UK and Australia Business Visitor Representation",
-    summary: "Priority business travel visas and international meeting documentation for founders and executives.",
-    timeline: "3 to 6 weeks",
-    fee: "AED 3,550",
-    deliverables: [
-      "Corporate invitation and itinerary filing",
-      "Financial ties compliance dossier",
-      "Priority appointment coordination",
-    ],
-    serviceSlug: "business-setup",
-  },
 ];
 
 export const PROCESS_STEPS = [
@@ -703,7 +603,7 @@ export const PROCESS_STEPS = [
     title: "Eligibility assessment",
     duration: "Day 1 to 3",
     summary:
-      "We audit your academic history, career background, travel record, or business structure to confirm viable corridors before any fee is committed.",
+      "We audit your academic history, career background, and travel record to confirm viable immigration and study corridors before any fee is committed.",
     clientProvides: ["Passport copy and current visa status", "Updated CV or academic transcripts", "Preferred destination and timeline"],
     advisorDelivers: ["Written pathway comparison", "Milestone instalment fee sheet", "Clear risk and refusal-history check"],
   },
@@ -766,16 +666,6 @@ export const CASE_OUTCOMES: CaseOutcome[] = [
     timeline: "26 days",
     outcome: "Issued Albania e-Visa and 5-star resort contract with accommodation and three daily meals.",
     note: "Local Tirana desk handled airport pickup and employer onboarding upon arrival.",
-  },
-  {
-    id: "out-4",
-    category: "business",
-    categoryLabel: "Business setup",
-    corridor: "Mumbai to Lisbon, Portugal",
-    clientProfile: "Consulting founder expanding services into the European Union",
-    timeline: "8 weeks to entity incorporation",
-    outcome: "Issued NIF, Portuguese corporate bank account, and active Lda commercial licence.",
-    note: "Structured alongside fiscal representation for subsequent residency filing.",
   },
   {
     id: "out-5",

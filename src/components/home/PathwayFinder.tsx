@@ -13,7 +13,7 @@ import { buildWhatsAppUrl } from "@/data/site-config";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useConsultation } from "@/components/providers/ConsultationProvider";
 
-const GOAL_KEYS: GoalKey[] = ["study", "work", "residency", "business"];
+const GOAL_KEYS: GoalKey[] = ["study", "work", "residency"];
 const DESTINATION_KEYS: DestinationKey[] = ["uae", "europe", "canada", "uk-australia"];
 
 export function PathwayFinder() {
@@ -67,7 +67,7 @@ export function PathwayFinder() {
               <div
                 role="tablist"
                 aria-label={t.finder.step1}
-                className="grid grid-cols-2 sm:grid-cols-4 rounded-xl border border-border-hairline bg-surface-subtle p-1 gap-1"
+                className="grid grid-cols-3 rounded-xl border border-border-hairline bg-surface-subtle p-1 gap-1"
               >
                 {GOAL_KEYS.map((key) => {
                   const selected = goal === key;

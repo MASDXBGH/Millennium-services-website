@@ -11,7 +11,6 @@ const FILTERS: { key: FilterKey; label: string }[] = [
   { key: "student", label: "Student visas" },
   { key: "work", label: "Work permits" },
   { key: "refusal", label: "Refusals" },
-  { key: "business", label: "Business setup" },
 ];
 
 export function ClientOutcomesSection() {

@@ -15,13 +15,12 @@ export interface PageSeoMeta {
 export const HOME_SEO: PageSeoMeta = {
   title: "Immigration Consultants in Dubai | Millennium Advisory Services",
   description:
-    "Trusted immigration consultants in Dubai since 2011. UAE Golden Visa, GBS Dubai study packages, European work permits, Canada PR, and Dubai company formation.",
+    "Trusted immigration consultants in Dubai since 2011. UAE Golden Visa, GBS Dubai study packages, European work permits, Canada PR, and priority visit visas.",
   keywords: [
     "immigration consultants in Dubai",
     "visa consultants Business Bay Dubai",
     "UAE Golden Visa Dubai",
     "study in Dubai GBS Dubai",
-    "Dubai company formation",
     "European work permit from Dubai",
     "Portugal work permit Dubai",
     "Poland work permit Dubai",
@@ -87,19 +86,6 @@ export const SERVICE_SEO: Record<ServicePillar["slug"], PageSeoMeta> = {
     ],
     canonicalPath: "/services/residency",
   },
-  "business-setup": {
-    title: "Dubai Company Formation & Portugal Business Setup | 100% Ownership",
-    description:
-      "Launch a 100% foreign-owned Dubai Mainland, UAE Free Zone, or Portugal Lda company with trade licensing, corporate banking, and investor residency visas.",
-    keywords: [
-      "Dubai company formation consultants",
-      "UAE mainland and free zone setup",
-      "business setup Business Bay Dubai",
-      "Portugal company formation Lda NIF",
-      "Dubai investor visa company setup",
-    ],
-    canonicalPath: "/services/business-setup",
-  },
 };
 
 export const HOME_FAQS: FaqItem[] = [
@@ -122,11 +108,6 @@ export const HOME_FAQS: FaqItem[] = [
     question: "How do milestone fee instalments work for Portugal, Poland, and Albania work permits?",
     answer:
       "Every European work permit program begins with a free eligibility assessment and document review. Program fees are split across verified milestones such as agreement sign-up, job offer letter, work permit issuance, and visa appointment or stamping, with all figures listed in writing beforehand.",
-  },
-  {
-    question: "Can foreign founders register a 100% foreign-owned company in Dubai Mainland or a Free Zone?",
-    answer:
-      "Yes. Most commercial, professional, and consultancy activities in Dubai Mainland and UAE Free Zones allow 100% foreign ownership. We handle trade name reservation, initial approvals, licensing, establishment cards, corporate banking introductions, and investor or employee visa quotas.",
   },
   {
     question: "Can Millennium Advisory assist after a prior Schengen, UK, or Canada visa refusal?",
@@ -185,23 +166,6 @@ export const SERVICE_FAQS: Record<ServicePillar["slug"], FaqItem[]> = {
       question: "Do you assist with Abu Dhabi VFS appointments for Schengen, UK, US, and Australia visit visas?",
       answer:
         "Yes. We prepare verified itineraries, hotel and flight reservations, sponsor invitations, and bank statement reviews, reserve VFS slots, and provide on-site staff assistance outside the appointment center.",
-    },
-  ],
-  "business-setup": [
-    {
-      question: "How long does Dubai Mainland or Free Zone company formation take?",
-      answer:
-        "Most UAE company formations are completed within 2 to 4 weeks depending on business activity, external approvals, and visa quota requirements.",
-    },
-    {
-      question: "Can I incorporate a Portuguese Lda or Unipessoal company remotely from Dubai?",
-      answer:
-        "Yes. Our Dubai HQ and Lisbon desk coordinate remote or in-person Portuguese NIF tax registration, corporate bank account opening, fiscal representation, and commercial incorporation.",
-    },
-    {
-      question: "Does company formation include corporate bank account and investor visa support?",
-      answer:
-        "Yes. Both our UAE and Portugal corporate setup packages include establishment cards or tax registration, corporate banking documentation support, and investor or employee residency visa coordination.",
     },
   ],
 };

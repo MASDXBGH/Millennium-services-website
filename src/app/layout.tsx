@@ -116,12 +116,11 @@ const jsonLd = {
   })),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Immigration, Education and Business Setup Services",
+    name: "Immigration, Education and Residency Services",
     itemListElement: [
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Study in Dubai and UAE Student Visas (Alpha, Titan, Daytona)" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "European Work Permits (Portugal, Poland, Albania)" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "UAE 10-Year Golden Visa, Portugal Residency and Canada PR" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Dubai Mainland, UAE Free Zone and Portugal Company Formation" } },
     ],
   },
 };

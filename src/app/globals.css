@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-plus-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* 75% Architectural Surfaces */
+  --color-surface-primary: #ffffff;
+  --color-surface-subtle: #f6f8fb;
+  --color-border-hairline: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* 20% Authority Blue (sampled from assets/logo.png) */
+  --color-brand-blue: #1844b0;
+  --color-brand-blue-hover: #13368d;
+  --color-brand-navy: #0b1e4a;
+  --color-brand-navy-elevated: #11285e;
+  --color-ink-primary: #0f172a;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748b;
+
+  /* 5% Signal Red (sampled from assets/logo.png) */
+  --color-brand-red: #c81444;
+  --color-brand-red-hover: #a60f37;
+}
+
+:root {
+  --surface-primary: #ffffff;
+  --surface-subtle: #f6f8fb;
+  --border-hairline: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --brand-blue: #1844b0;
+  --brand-blue-hover: #13368d;
+  --brand-navy: #0b1e4a;
+  --brand-navy-elevated: #11285e;
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+
+  --brand-red: #c81444;
+  --brand-red-hover: #a60f37;
+
+  /* Strict 3-size body scale below hero */
+  --text-heading: clamp(1.625rem, 2.4vw, 2.25rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-primary);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink-primary);
+  background-color: var(--surface-primary);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature architectural rule: 1px hairline with 28px Brand Crimson registration tick */
+.sig-rule {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-hairline);
+}
+
+.sig-rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -0.5px;
+  width: 28px;
+  height: 2px;
+  background-color: var(--brand-red);
+}
+
+.sig-rule-dark {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.sig-rule-dark::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -0.5px;
+  width: 28px;
+  height: 2px;
+  background-color: var(--brand-red);
+}
+
+/* Consistent focus ring for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle architectural card elevation */
+.shadow-workbench {
+  box-shadow: 0 20px 50px -20px rgba(11, 30, 74, 0.18), 0 2px 8px -2px rgba(11, 30, 74, 0.06);
+}
+
+/* Hide scrollbars cleanly where horizontal touch scroll is used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Lightweight GPU-composited ambient motion (zero JS runtime overhead) */
+@keyframes hero-drift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1.2%, -0.6%, 0);
+  }
+}
+
+@keyframes corridor-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -160;
+  }
+}
+
+@keyframes hq-radar {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes card-sheen {
+  0%,
+  72% {
+    transform: translate3d(-140%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes live-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.animate-hero-drift {
+  animation: hero-drift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-corridor-flow {
+  animation: corridor-flow 18s linear infinite;
+}
+
+.animate-hq-radar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hq-radar 3.2s ease-out infinite;
+}
+
+.animate-ticker-scroll {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-ticker-scroll:hover {
+  animation-play-state: paused;
+}
+
+.animate-card-sheen {
+  animation: card-sheen 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-live-dot {
+  animation: live-dot 2.4s ease-in-out infinite;
+}

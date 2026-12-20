@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Visa Promotional Flyer | Millennium Advisory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      --indigo: #142654;
+      --crimson: #c41e3a;
+      --gold: #f0b443;
+      --surface: #f4f7fb;
+      --muted: #475569;
+      --border: #d7e0ec;
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "Inter", sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { margin: 0; padding: 0; background: #e2e8f0; font-family: var(--font-body); color: var(--indigo); font-variant-numeric: tabular-nums; }
+    .poster {
+      width: 210mm; height: 297mm; margin: 0 auto; background: #ffffff;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .hero {
+      height: 84mm; flex-shrink: 0; padding: 7mm 12mm 8mm;
+      background-color: var(--indigo);
+      background-image:
+        linear-gradient(108deg, rgba(20, 38, 84, 0.92) 0%, rgba(20, 38, 84, 0.70) 56%, rgba(20, 38, 84, 0.28) 100%),
+        url("flyer-assets/student-dubai.jpg");
+      background-size: cover; background-position: center 40%;
+      color: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 3mm; background: rgba(255,255,255,0.96); padding: 2mm 4mm; border-radius: 1.5mm; }
+    .brand img { height: 7.5mm; width: auto; display: block; }
+    .brand span { font-family: var(--font-display); font-weight: 700; font-size: 11pt; color: var(--indigo); }
+    .contact-top { text-align: right; font-size: 8.2pt; line-height: 1.4; color: #e2e8f0; }
+    .hero-text h1 { margin: 0 0 2.5mm; font-family: var(--font-display); font-size: 38pt; font-weight: 700; line-height: 0.94; letter-spacing: -0.035em; }
+    .hero-text p { margin: 0; font-size: 11pt; color: #cbd5e1; max-width: 126mm; line-height: 1.4; }
+    .accent { height: 2mm; display: flex; flex-shrink: 0; }
+    .accent .a1 { width: 40%; background: var(--crimson); }
+    .accent .a2 { width: 60%; background: var(--indigo); }
+
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--indigo); color: #ffffff; padding: 4.5mm 12mm; gap: 4mm; flex-shrink: 0;
+    }
+    .metric strong { display: block; font-family: var(--font-display); font-size: 13pt; color: #ffffff; }
+    .metric strong.pop { color: var(--gold); }
+    .metric span { display: block; font-size: 7.6pt; color: #cbd5e1; margin-top: 0.5mm; }
+
+    .body {
+      flex: 1; padding: 6.5mm 12mm 5.5mm; display: flex; flex-direction: column; justify-content: space-between;
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(244,247,251,0.91) 100%),
+        url("flyer-assets/student-dubai.jpg");
+      background-size: cover; background-position: center bottom;
+    }
+
+    .pkg {
+      background: rgba(255,255,255,0.95); border: 1px solid var(--border); border-left: 1.5mm solid var(--crimson);
+      padding: 4.5mm 5.5mm; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 5mm; align-items: center;
+    }
+    .pkg.featured {
+      background: var(--indigo); color: #ffffff; border-color: var(--indigo); border-left-color: var(--gold);
+    }
+    .pkg h2 { margin: 0 0 1mm; font-family: var(--font-display); font-size: 13.5pt; letter-spacing: -0.02em; }
+    .pkg-meta { font-size: 8.3pt; font-weight: 600; color: var(--crimson); margin-bottom: 2mm; }
+    .pkg.featured .pkg-meta { color: var(--gold); }
+    .pkg ul { margin: 0; padding-left: 4mm; font-size: 8.5pt; line-height: 1.48; color: var(--muted); }
+    .pkg.featured ul { color: #cbd5e1; }
+    .pkg-price { text-align: right; border-left: 1px solid var(--border); padding-left: 5mm; }
+    .pkg.featured .pkg-price { border-left-color: rgba(255,255,255,0.16); }
+    .price-num { font-family: var(--font-display); font-size: 17.5pt; font-weight: 700; color: var(--indigo); line-height: 1.1; }
+    .pkg.featured .price-num { color: var(--gold); }
+    .price-sub { font-size: 7.8pt; color: var(--muted); margin-top: 1.2mm; }
+    .pkg.featured .price-sub { color: #cbd5e1; }
+
+    .footer {
+      flex-shrink: 0; padding: 4.5mm 12mm; border-top: 1px solid var(--border); background: #ffffff;
+      display: flex; align-items: center; justify-content: space-between; gap: 6mm;
+    }
+    .footer-info { font-size: 8pt; color: var(--muted); line-height: 1.4; }
+    .footer-info strong { color: var(--indigo); }
+    .cta {
+      background: var(--crimson); color: #ffffff; font-family: var(--font-display); font-weight: 700;
+      font-size: 9.5pt; padding: 3mm 6mm; border-radius: 1.5mm; text-decoration: none; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <article class="poster">
+    <header class="hero">
+      <div class="top-bar">
+        <div class="brand">
+          <img src="../assets/logo.png" alt="Millennium Advisory" />
+          <span>Millennium Advisory</span>
+        </div>
+        <div class="contact-top">
+          <div>+971 4 263 9065</div>
+          <div>www.millenniumadvisoryservices.com</div>
+        </div>
+      </div>
+      <div class="hero-text">
+        <h1>Study in Dubai</h1>
+        <p>University admissions, scholarships up to 35%, and fast-track UAE student visa packages.</p>
+      </div>
+    </header>
+
+    <div class="accent"><div class="a1"></div><div class="a2"></div></div>
+
+    <section class="metrics">
+      <div class="metric"><strong class="pop">25+</strong><span>Dubai Campuses</span></div>
+      <div class="metric"><strong>Up to 35%</strong><span>Scholarship Support</span></div>
+      <div class="metric"><strong>98%</strong><span>Visa Success Rate</span></div>
+      <div class="metric"><strong>1:1</strong><span>Dedicated Advisor</span></div>
+    </section>
+
+    <main class="body">
+      <section class="pkg">
+        <div>
+          <h2>Alpha Package</h2>
+          <div class="pkg-meta">Student Visa &middot; Time frame: 2 Months</div>
+          <ul>
+            <li>Free assessment, profile reframing &amp; course selection</li>
+            <li>University admission &amp; scholarship guidance</li>
+            <li>Complete UAE student visa approval support</li>
+          </ul>
+        </div>
+        <div class="pkg-price">
+          <div class="price-num">AED 7,350</div>
+          <div class="price-sub">Incl. VAT &middot; Milestone plan</div>
+        </div>
+      </section>
+
+      <section class="pkg">
+        <div>
+          <h2>Titan Package</h2>
+          <div class="pkg-meta">Fast Student Stream &middot; Time frame: 4–5 Weeks</div>
+          <ul>
+            <li>Profile reframing, course options &amp; MOHRE Offer Letter</li>
+            <li>2-Year Employment ID &amp; job interview assistance</li>
+            <li>Room / accommodation coordination in Dubai</li>
+          </ul>
+        </div>
+        <div class="pkg-price">
+          <div class="price-num">AED 10,267</div>
+          <div class="price-sub">Fast-track milestones</div>
+        </div>
+      </section>
+
+      <section class="pkg featured">
+        <div>
+          <h2>Daytona Package</h2>
+          <div class="pkg-meta">Frill Student Stream &middot; Time frame: 3–4 Weeks</div>
+          <ul>
+            <li>Visa in 7 days + MOHRE Offer Letter &amp; full onboarding</li>
+            <li>1-month housing assistance &amp; airport pickup</li>
+            <li>Job placement with paid internship stipends</li>
+          </ul>
+        </div>
+        <div class="pkg-price">
+          <div class="price-num">AED 15,175</div>
+          <div class="price-sub">All-inclusive settlement</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-info">
+        <strong>Millennium Advisory Services</strong><br />
+        205, Hilal Bin Taraf Building, Al Wasl, Dubai, U.A.E. &middot; info@millenniumadvisoryservices.com
+      </div>
+      <a class="cta" href="mailto:info@millenniumadvisoryservices.com">Apply for Free Counselling</a>
+    </footer>
+  </article>
+</body>
+</html>

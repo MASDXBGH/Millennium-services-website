@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portugal Work Permit Flyer | Millennium Advisory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    :root {
+      --bg-canvas: #e5eaf1;
+      --surface-page: #ffffff;
+      --surface-light: #f4f7fb;
+      --surface-marine: #0b2239;
+      --surface-marine-elevated: #112e4b;
+      --text-primary: #0b2239;
+      --text-muted: #475569;
+      --text-on-dark: #f8fafc;
+      --text-on-dark-muted: #cbd5e1;
+      --accent-cobalt: #1d4ed8;
+      --accent-terracotta: #c83e31;
+      --accent-gold: #f5b041;
+      --border-light: #d7e0ec;
+      --border-dark: rgba(255, 255, 255, 0.14);
+
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Strict 3-size body scale below the hero */
+      --text-heading: 14.5pt;
+      --text-body: 8.8pt;
+      --text-sm: 7.8pt;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      font-size: var(--text-body);
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .poster {
+      width: 210mm;
+      height: 297mm;
+      margin: 10mm auto;
+      background: var(--surface-page);
+      box-shadow: 0 20px 50px rgba(11, 34, 57, 0.18);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Full-bleed Hero Bleeding to y = 0 */
+    .hero {
+      position: relative;
+      height: 68mm;
+      flex-shrink: 0;
+      background-color: var(--surface-marine);
+      background-image:
+        linear-gradient(105deg, rgba(11, 34, 57, 0.92) 0%, rgba(11, 34, 57, 0.72) 55%, rgba(11, 34, 57, 0.35) 100%),
+        url("../assets/hero-lisbon.jpg");
+      background-size: cover;
+      background-position: center 42%;
+      color: var(--text-on-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6mm 12mm 7mm;
+    }
+
+    .hero-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6mm;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 3mm;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2mm 4mm;
+      border-radius: 2mm;
+    }
+
+    .brand-lockup img {
+      height: 7.5mm;
+      width: auto;
+      display: block;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 11pt;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .header-contact {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-on-dark);
+      text-align: right;
+      line-height: 1.35;
+    }
+
+    .hero-copy {
+      max-width: 138mm;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 2mm;
+      font-family: var(--font-display);
+      font-size: 30pt;
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      font-size: 10.5pt;
+      line-height: 1.4;
+      color: var(--text-on-dark-muted);
+      max-width: 118mm;
+    }
+
+    .accent-strip {
+      height: 1.6mm;
+      display: flex;
+      flex-shrink: 0;
+    }
+
+    .accent-strip .strip-terracotta {
+      width: 38%;
+      background: var(--accent-terracotta);
+    }
+
+    .accent-strip .strip-cobalt {
+      width: 62%;
+      background: var(--accent-cobalt);
+    }
+
+    /* Main 2-Column Comparison Stage */
+    .comparison-stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 0;
+    }
+
+    .pathway {
+      padding: 6mm 9.5mm 5.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pathway-light {
+      background: var(--surface-light);
+      color: var(--text-primary);
+      border-right: 1px solid var(--border-light);
+    }
+
+    .pathway-dark {
+      background: var(--surface-marine);
+      color: var(--text-on-dark);
+    }
+
+    .pathway-top h2 {
+      margin: 0 0 1.5mm;
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .pathway-subtitle {
+      margin: 0 0 3mm;
+      font-size: var(--text-body);
+      font-weight: 500;
+    }
+
+    .pathway-light .pathway-subtitle {
+      color: var(--text-muted);
+    }
+
+    .pathway-dark .pathway-subtitle {
+      color: var(--text-on-dark-muted);
+    }
+
+    /* Key Figures Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2mm 4mm;
+      padding: 2.5mm 0;
+      margin-bottom: 3mm;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .pathway-dark .metrics-grid {
+      border-top-color: var(--border-dark);
+      border-bottom-color: var(--border-dark);
+    }
+
+    .metric-label {
+      display: block;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin-bottom: 0.5mm;
+    }
+
+    .pathway-light .metric-label {
+      color: var(--text-muted);
+    }
+
+    .pathway-dark .metric-label {
+      color: var(--text-on-dark-muted);
+    }
+
+    .metric-value {
+      display: block;
+      font-size: var(--text-body);
+      font-weight: 700;
+    }
+
+    .pathway-dark .metric-value.highlight {
+      color: var(--accent-gold);
+    }
+
+    .pathway-light .metric-value.highlight {
+      color: var(--accent-terracotta);
+    }
+
+    .payment-note {
+      grid-column: 1 / -1;
+      font-size: var(--text-sm);
+      padding-top: 1mm;
+    }
+
+    .pathway-light .payment-note {
+      color: var(--text-muted);
+    }
+
+    .pathway-dark .payment-note {
+      color: var(--text-on-dark-muted);
+    }
+
+    /* Section Subheadings */
+    .block-title {
+      margin: 0 0 2mm;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* Instalment Table */
+    .fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 3mm;
+    }
+
+    .fee-table th,
+    .fee-table td {
+      padding: 1.25mm 0;
+      font-size: var(--text-sm);
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .pathway-dark .fee-table th,
+    .pathway-dark .fee-table td {
+      border-bottom-color: var(--border-dark);
+    }
+
+    .fee-table th {
+      font-weight: 600;
+    }
+
+    .pathway-light .fee-table th {
+      color: var(--text-muted);
+    }
+
+    .pathway-dark .fee-table th {
+      color: var(--text-on-dark-muted);
+    }
+
+    .fee-table th:last-child,
+    .fee-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .fee-table tr.total-row td {
+      border-bottom: none;
+      padding-top: 2mm;
+      font-size: var(--text-body);
+      font-weight: 700;
+    }
+
+    .pathway-light .fee-table tr.total-row td:last-child {
+      color: var(--accent-cobalt);
+    }
+
+    .pathway-dark .fee-table tr.total-row td:last-child {
+      color: var(--accent-gold);
+    }
+
+    /* Roles & Benefits */
+    .roles-block {
+      margin-bottom: 2.8mm;
+    }
+
+    .roles-text {
+      margin: 0;
+      font-size: var(--text-sm);
+      line-height: 1.45;
+    }
+
+    .pathway-light .roles-text {
+      color: var(--text-muted);
+    }
+
+    .pathway-dark .roles-text {
+      color: var(--text-on-dark-muted);
+    }
+
+    .benefits-list {
+      margin: 0;
+      padding-left: 4mm;
+      font-size: var(--text-sm);
+      line-height: 1.45;
+    }
+
+    .benefits-list li {
+      margin-bottom: 1.1mm;
+    }
+
+    .benefits-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .pathway-light .benefits-list {
+      color: var(--text-primary);
+    }
+
+    .pathway-dark .benefits-list {
+      color: var(--text-on-dark);
+    }
+
+    /* Footer */
+    .poster-footer {
+      flex-shrink: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border-light);
+      padding: 3.5mm 12mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6mm;
+    }
+
+    .footer-address {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .footer-address strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .footer-cta {
+      display: inline-block;
+      background: var(--accent-terracotta);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 2.5mm 5.5mm;
+      border-radius: 1.5mm;
+      white-space: nowrap;
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .footer-cta:hover {
+      background: #a93226;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .footer-cta {
+        transition: none;
+      }
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+      }
+      .poster {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+
+    @media screen and (max-width: 820px) {
+      .poster {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        box-shadow: none;
+      }
+      .hero {
+        height: auto;
+        min-height: 240px;
+        padding: 24px 20px;
+      }
+      .hero-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-contact {
+        text-align: left;
+      }
+      .hero-copy h1 {
+        font-size: 2.25rem;
+      }
+      .comparison-stage {
+        grid-template-columns: 1fr;
+      }
+      .pathway {
+        padding: 24px 20px;
+      }
+      .pathway-light {
+        border-right: none;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .poster-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="poster">
+    <header class="hero">
+      <div class="hero-header">
+        <div class="brand-lockup">
+          <img src="../assets/logo.png" alt="Millennium Advisory logo" />
+          <span class="brand-wordmark">Millennium Advisory</span>
+        </div>
+        <div class="header-contact">
+          <div>+971 4 263 9065</div>
+          <div>www.millenniumadvisoryservices.com</div>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h1>Work in Portugal</h1>
+        <p>Two structured work permit pathways to Europe with job placement, documentation support, and transparent milestone pricing.</p>
+      </div>
+    </header>
+
+    <div class="accent-strip">
+      <div class="strip-terracotta"></div>
+      <div class="strip-cobalt"></div>
+    </div>
+
+    <main class="comparison-stage">
+      <!-- 1-Year Work Permit -->
+      <section class="pathway pathway-light">
+        <div class="pathway-top">
+          <h2>One-Year Work Permit</h2>
+          <p class="pathway-subtitle">Direct entry for operational and hospitality roles</p>
+
+          <div class="metrics-grid">
+            <div>
+              <span class="metric-label">Contract &amp; Duration</span>
+              <span class="metric-value">1-Year Contract (5–6 Months)</span>
+            </div>
+            <div>
+              <span class="metric-label">Expected Salary</span>
+              <span class="metric-value highlight">€1,000 to €1,800 / mo</span>
+            </div>
+            <div>
+              <span class="metric-label">Total Fee</span>
+              <span class="metric-value">AED 22,000</span>
+            </div>
+            <div>
+              <span class="metric-label">One-Time Payment</span>
+              <span class="metric-value">AED 17,500</span>
+            </div>
+          </div>
+
+          <h3 class="block-title">Milestone Instalment Schedule</h3>
+          <table class="fee-table">
+            <thead>
+              <tr>
+                <th>Instalment stage</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Registration Amount</td>
+                <td>Free assessment / reframing</td>
+              </tr>
+              <tr>
+                <td>Documents Assessment &amp; Sign-Up</td>
+                <td>AED 4,210</td>
+              </tr>
+              <tr>
+                <td>Job Offer Letter</td>
+                <td>AED 4,780</td>
+              </tr>
+              <tr>
+                <td>Work Permit</td>
+                <td>AED 5,990</td>
+              </tr>
+              <tr>
+                <td>Visa Appointments</td>
+                <td>AED 7,020</td>
+              </tr>
+              <tr class="total-row">
+                <td>Total</td>
+                <td>AED 22,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pathway-bottom">
+          <div class="roles-block">
+            <h3 class="block-title">Eligible Job Vacancies</h3>
+            <p class="roles-text">Construction Cleaner, Hospitality Cleaner, Chefs, General Worker in Warehouses (Packing, Labelling, Dispatching). Final salary depends on experience and qualifications.</p>
+          </div>
+
+          <div>
+            <h3 class="block-title">Residency Terms</h3>
+            <ul class="benefits-list">
+              <li>TRC valid for 1 year, non-renewable</li>
+              <li>No Permanent Residency (PR) Card included</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2-Year Work Permit -->
+      <section class="pathway pathway-dark">
+        <div class="pathway-top">
+          <h2>Two-Year Work Permit</h2>
+          <p class="pathway-subtitle">Renewable residency pathway with legal and PR support</p>
+
+          <div class="metrics-grid">
+            <div>
+              <span class="metric-label">Contract &amp; Duration</span>
+              <span class="metric-value">2-Year Contract (6–8 Months)</span>
+            </div>
+            <div>
+              <span class="metric-label">Expected Salary</span>
+              <span class="metric-value highlight">€2,000 to €3,000 / mo</span>
+            </div>
+            <div>
+              <span class="metric-label">Total Fee</span>
+              <span class="metric-value">AED 40,000</span>
+            </div>
+            <div>
+              <span class="metric-label">2-Instalment Option</span>
+              <span class="metric-value">AED 15,000 + AED 21,000*</span>
+            </div>
+            <div class="payment-note">*Second payment of AED 21,000 due upon visa approval.</div>
+          </div>
+
+          <h3 class="block-title">Milestone Instalment Schedule</h3>
+          <table class="fee-table">
+            <thead>
+              <tr>
+                <th>Instalment stage</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Registration Amount</td>
+                <td>Free assessment / reframing</td>
+              </tr>
+              <tr>
+                <td>Assessment &amp; Agreement Sign-Up</td>
+                <td>AED 6,350</td>
+              </tr>
+              <tr>
+                <td>Job Offer Letter</td>
+                <td>AED 6,200</td>
+              </tr>
+              <tr>
+                <td>Work Permit</td>
+                <td>AED 8,000</td>
+              </tr>
+              <tr>
+                <td>Visa Appointment</td>
+                <td>AED 8,950</td>
+              </tr>
+              <tr>
+                <td>Visa Stamping</td>
+                <td>AED 10,500</td>
+              </tr>
+              <tr class="total-row">
+                <td>Total</td>
+                <td>AED 40,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pathway-bottom">
+          <div class="roles-block">
+            <h3 class="block-title">Eligible Job Vacancies</h3>
+            <p class="roles-text">Construction, IT, Hospitality Supervisors, Chefs, Managers, Logistics, Caregivers (all categories processed under General Worker until visa stamping). Final salary depends on experience and qualifications.</p>
+          </div>
+
+          <div>
+            <h3 class="block-title">Residency &amp; Legal Assistance</h3>
+            <ul class="benefits-list">
+              <li>TRC valid for 2 years (renewable) &amp; PR valid for 3 years (renewable)</li>
+              <li>Long-term contract valid for up to 5 years (renewable)</li>
+              <li>PR application filing in Portugal Embassy &amp; AIMA approval inside Portugal</li>
+              <li>Lawyer, Fiscal Representative &amp; biometrics appointment assistance</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="poster-footer">
+      <div class="footer-address">
+        <strong>Millennium Advisory Services</strong><br />
+        205, Hilal Bin Taraf Building, Al Wasl, Dubai, U.A.E. &middot; info@millenniumadvisoryservices.com
+      </div>
+      <a class="footer-cta" href="mailto:info@millenniumadvisoryservices.com?subject=Portugal%20Work%20Permit%20Assessment">Book Free Assessment</a>
+    </footer>
+  </article>
+</body>
+</html>

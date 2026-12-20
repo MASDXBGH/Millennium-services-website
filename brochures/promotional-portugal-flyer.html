@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portugal Work &amp; Residency Promotional Flyer | Millennium Advisory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      --marine: #0b2239;
+      --terracotta: #c83e31;
+      --gold: #f0b443;
+      --surface: #f4f7fb;
+      --muted: #475569;
+      --border: #d7e0ec;
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "Inter", sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { margin: 0; padding: 0; background: #e2e8f0; font-family: var(--font-body); color: var(--marine); font-variant-numeric: tabular-nums; }
+    .poster {
+      width: 210mm; height: 297mm; margin: 0 auto; background: #ffffff;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .hero {
+      height: 86mm; flex-shrink: 0; padding: 7mm 12mm 8mm;
+      background-color: var(--marine);
+      background-image:
+        linear-gradient(108deg, rgba(11, 34, 57, 0.92) 0%, rgba(11, 34, 57, 0.68) 54%, rgba(11, 34, 57, 0.25) 100%),
+        url("../assets/hero-lisbon.jpg");
+      background-size: cover; background-position: center 42%;
+      color: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 3mm; background: rgba(255,255,255,0.96); padding: 2mm 4mm; border-radius: 1.5mm; }
+    .brand img { height: 7.5mm; width: auto; display: block; }
+    .brand span { font-family: var(--font-display); font-weight: 700; font-size: 11pt; color: var(--marine); }
+    .contact-top { text-align: right; font-size: 8.2pt; line-height: 1.4; color: #e2e8f0; }
+    .hero-text h1 { margin: 0 0 2.5mm; font-family: var(--font-display); font-size: 36pt; font-weight: 700; line-height: 0.95; letter-spacing: -0.035em; }
+    .hero-text p { margin: 0; font-size: 11pt; color: #cbd5e1; max-width: 128mm; line-height: 1.4; }
+    .accent { height: 2mm; display: flex; flex-shrink: 0; }
+    .accent .a1 { width: 38%; background: var(--terracotta); }
+    .accent .a2 { width: 62%; background: var(--marine); }
+
+    .body {
+      flex: 1; padding: 7mm 12mm 6mm; display: flex; flex-direction: column; justify-content: space-between;
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(244,247,251,0.92) 100%),
+        url("../assets/hero-lisbon.jpg");
+      background-size: cover; background-position: center bottom;
+    }
+
+    .track {
+      border-left: 1.5mm solid var(--terracotta); background: rgba(255,255,255,0.94);
+      padding: 5mm 6mm; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 5mm; align-items: center;
+      border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .track.dark {
+      background: var(--marine); color: #ffffff; border-color: var(--marine); border-left-color: var(--gold);
+    }
+    .track h2 { margin: 0 0 1mm; font-family: var(--font-display); font-size: 14pt; letter-spacing: -0.02em; }
+    .track-sub { font-size: 8.5pt; font-weight: 600; color: var(--terracotta); margin-bottom: 2.5mm; }
+    .track.dark .track-sub { color: var(--gold); }
+    .track ul { margin: 0; padding-left: 4mm; font-size: 8.6pt; line-height: 1.5; color: var(--muted); }
+    .track.dark ul { color: #cbd5e1; }
+    .price-col { text-align: right; border-left: 1px solid var(--border); padding-left: 5mm; }
+    .track.dark .price-col { border-left-color: rgba(255,255,255,0.16); }
+    .price-main { font-family: var(--font-display); font-size: 18pt; font-weight: 700; color: var(--marine); line-height: 1.1; }
+    .track.dark .price-main { color: var(--gold); }
+    .price-alt { font-size: 8pt; color: var(--muted); margin-top: 1.5mm; line-height: 1.35; }
+    .track.dark .price-alt { color: #cbd5e1; }
+
+    .footer {
+      flex-shrink: 0; padding: 4.5mm 12mm; border-top: 1px solid var(--border); background: #ffffff;
+      display: flex; align-items: center; justify-content: space-between; gap: 6mm;
+    }
+    .footer-info { font-size: 8pt; color: var(--muted); line-height: 1.4; }
+    .footer-info strong { color: var(--marine); }
+    .cta {
+      background: var(--terracotta); color: #ffffff; font-family: var(--font-display); font-weight: 700;
+      font-size: 9.5pt; padding: 3mm 6mm; border-radius: 1.5mm; text-decoration: none; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <article class="poster">
+    <header class="hero">
+      <div class="top-bar">
+        <div class="brand">
+          <img src="../assets/logo.png" alt="Millennium Advisory" />
+          <span>Millennium Advisory</span>
+        </div>
+        <div class="contact-top">
+          <div>+971 4 263 9065</div>
+          <div>www.millenniumadvisoryservices.com</div>
+        </div>
+      </div>
+      <div class="hero-text">
+        <h1>Work &amp; Live in Portugal</h1>
+        <p>Three European pathways: 1-year and 2-year work permits plus full Portugal business residency.</p>
+      </div>
+    </header>
+
+    <div class="accent"><div class="a1"></div><div class="a2"></div></div>
+
+    <main class="body">
+      <section class="track">
+        <div>
+          <h2>1-Year Work Permit</h2>
+          <div class="track-sub">Processing: 5–6 Months &middot; Salary: €1,000–€1,800 / mo</div>
+          <ul>
+            <li>Warehouse, Hospitality, Chefs &amp; Cleaning vacancies</li>
+            <li>Free eligibility assessment &amp; milestone payments</li>
+            <li>1-year Temporary Residence Card (non-renewable)</li>
+          </ul>
+        </div>
+        <div class="price-col">
+          <div class="price-main">AED 22,000</div>
+          <div class="price-alt">One-time: AED 17,500</div>
+        </div>
+      </section>
+
+      <section class="track">
+        <div>
+          <h2>2-Year Work Permit</h2>
+          <div class="track-sub">Processing: 6–8 Months &middot; Salary: €2,000–€3,000 / mo</div>
+          <ul>
+            <li>IT, Supervisors, Chefs, Managers, Logistics, Construction &amp; Caregivers</li>
+            <li>Renewable 2-year TRC &amp; 3-year PR pathway</li>
+            <li>AIMA approval, Embassy filing, Lawyer &amp; Fiscal Rep support</li>
+          </ul>
+        </div>
+        <div class="price-col">
+          <div class="price-main">AED 40,000</div>
+          <div class="price-alt">2-step option:<br />AED 15,000 + AED 21,000</div>
+        </div>
+      </section>
+
+      <section class="track dark">
+        <div>
+          <h2>Portugal Residency</h2>
+          <div class="track-sub">Processing: 8–10 Months &middot; Family &amp; Business Pathway</div>
+          <ul>
+            <li>1.5-year TRC (renewable 3 years) &amp; PR application after 2 years</li>
+            <li>Family sponsorship, government kids' healthcare &amp; local tuition</li>
+            <li>NIF, bank account, company setup &amp; 100+ countries visa-on-arrival</li>
+          </ul>
+        </div>
+        <div class="price-col">
+          <div class="price-main">AED 65,000</div>
+          <div class="price-alt">One-time: AED 58,500<br />2-step: AED 25K + 35K</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-info">
+        <strong>Millennium Advisory Services</strong><br />
+        205, Hilal Bin Taraf Building, Al Wasl, Dubai, U.A.E. &middot; info@millenniumadvisoryservices.com
+      </div>
+      <a class="cta" href="mailto:info@millenniumadvisoryservices.com">Book Free Assessment</a>
+    </footer>
+  </article>
+</body>
+</html>

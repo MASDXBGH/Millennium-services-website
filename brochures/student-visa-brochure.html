@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Millennium Advisory × GBS Dubai — Student Visa Prospectus</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    :root {
+      /* Warm-paper neutral ramp (Dubai limestone & university prospectus) */
+      --paper: #faf9f6;
+      --surface: #f2f0ea;
+      --surface-white: #ffffff;
+      --hairline: rgba(24, 28, 36, 0.1);
+      --hairline-strong: rgba(24, 28, 36, 0.18);
+
+      /* Three text roles */
+      --ink-primary: #181c24;
+      --ink-secondary: #525866;
+      --ink-muted: #848a96;
+
+      /* Single restrained brand accent */
+      --accent: #b81d3a;
+      --accent-soft: rgba(184, 29, 58, 0.07);
+
+      /* Typography */
+      --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e4e1d9;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      margin: 24px auto;
+      background: var(--paper);
+      box-shadow: 0 8px 28px rgba(24, 28, 36, 0.12);
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    @media print {
+      html, body { background: var(--paper); }
+      .page { margin: 0; box-shadow: none; }
+    }
+
+    /* ==================== SHARED CO-BRAND LOCKUP ==================== */
+    .gbs-mark {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+    }
+
+    .gbs-letters {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      line-height: 0.95;
+    }
+
+    .gbs-letters .g-navy { color: #1b3668; }
+    .gbs-letters .g-gold { color: #c98f12; }
+
+    .gbs-bar {
+      width: 100%;
+      height: 1.5px;
+      background: var(--accent);
+      margin: 3px 0 2px 0;
+    }
+
+    .gbs-city {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: #1b3668;
+      padding-left: 3px;
+    }
+
+    .gbs-sub {
+      font-size: 6.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* ==================== SIGNATURE DETAIL ==================== */
+    /* Quiet hairline with a crisp 24px crimson registration tick */
+    .sig-rule {
+      position: relative;
+      width: 100%;
+      height: 1px;
+      background: var(--hairline-strong);
+    }
+
+    .sig-rule::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -0.5px;
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .sec-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0 0 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .sec-label span.sec-meta {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    /* ==================== PAGE 1: EDITORIAL COVER ==================== */
+    .cover-page {
+      background: #12151c;
+      color: #f7f6f2;
+    }
+
+    .cover-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 60%;
+      z-index: 0;
+    }
+
+    /* Neutral single-tone scrim leaving calm dark space on left for typography */
+    .cover-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(14, 17, 24, 0.82) 0%,
+        rgba(14, 17, 24, 0.56) 38%,
+        rgba(14, 17, 24, 0.42) 64%,
+        rgba(14, 17, 24, 0.92) 100%
+      );
+      z-index: 1;
+    }
+
+    .cover-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 40px 44px 36px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cobrand-card {
+      background: rgba(250, 249, 246, 0.97);
+      padding: 12px 20px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+    }
+
+    .cobrand-card img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .cobrand-sep {
+      width: 1px;
+      height: 36px;
+      background: rgba(24, 28, 36, 0.14);
+    }
+
+    .cover-doc-type {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(247, 246, 242, 0.8);
+      padding: 6px 12px;
+      border: 1px solid rgba(247, 246, 242, 0.22);
+      border-radius: 6px;
+    }
+
+    .cover-hero {
+      margin-top: 72px;
+      max-width: 480px;
+    }
+
+    .cover-eyebrow {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(247, 246, 242, 0.72);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cover-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -1px;
+      margin: 0 0 20px 0;
+      color: #ffffff;
+    }
+
+    .cover-lead {
+      font-size: 15px;
+      line-height: 1.55;
+      color: rgba(247, 246, 242, 0.84);
+      margin: 0;
+      max-width: 440px;
+    }
+
+    /* Quiet index of the 3 packages along the bottom of the cover */
+    .cover-bottom {
+      margin-top: auto;
+    }
+
+    .cover-index-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(247, 246, 242, 0.64);
+      margin-bottom: 12px;
+    }
+
+    .cover-index {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 20px 0 24px 0;
+      border-top: 1px solid rgba(247, 246, 242, 0.2);
+      border-bottom: 1px solid rgba(247, 246, 242, 0.2);
+    }
+
+    .ci-col {
+      padding-right: 12px;
+      border-right: 1px solid rgba(247, 246, 242, 0.14);
+    }
+
+    .ci-col:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .ci-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .ci-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .ci-price {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(247, 246, 242, 0.9);
+    }
+
+    .ci-desc {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: rgba(247, 246, 242, 0.74);
+    }
+
+    .ci-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #ffffff;
+      border-left: 2px solid var(--accent);
+      padding-left: 8px;
+    }
+
+    .cover-foot {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 16px;
+      font-size: 11.5px;
+      color: rgba(247, 246, 242, 0.72);
+    }
+
+    /* ==================== INNER PAGES CHROME ==================== */
+    .inner-page {
+      padding: 32px 44px 72px 44px;
+    }
+
+    .inner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .inner-head img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .inner-head-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .page-kicker {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .inner-footer {
+      position: absolute;
+      bottom: 28px;
+      left: 44px;
+      right: 44px;
+    }
+
+    .inner-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .inner-footer-row a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .page-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+
+    /* ==================== PACKAGE EDITORIAL HEADER ==================== */
+    .pkg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 20px 0 20px 0;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .pkg-tier-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .pkg-title {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      line-height: 1.08;
+      color: var(--ink-primary);
+      margin: 0 0 6px 0;
+    }
+
+    .pkg-subtitle {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .pkg-price-block {
+      text-align: right;
+      flex-shrink: 0;
+      padding-left: 24px;
+    }
+
+    .pkg-price-kicker {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .pkg-price-figure {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.05;
+    }
+
+    .pkg-price-note {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    /* ==================== ASYMMETRIC TWO-COLUMN LAYOUT ==================== */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Numbered Feature Rows (Alpha) */
+    .feature-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .feature-row:first-child { padding-top: 4px; }
+    .feature-row:last-child { border-bottom: none; }
+
+    .feature-idx {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-top: 2px;
+    }
+
+    .feature-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0 0 4px 0;
+    }
+
+    .feature-name .accent-text {
+      color: var(--accent);
+    }
+
+    .feature-desc {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Clean Checklist Rows (Titan & Daytona) */
+    .check-rows {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-rows li {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .check-rows li:first-child { padding-top: 2px; }
+    .check-rows li:last-child { border-bottom: none; }
+
+    .check-rows li svg {
+      width: 16px;
+      height: 16px;
+      color: var(--ink-secondary);
+      margin-top: 1px;
+    }
+
+    .check-rows li.key-item {
+      font-weight: 600;
+    }
+
+    .check-rows li.key-item svg {
+      color: var(--accent);
+    }
+
+    .row-sub {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Right Summary Dossier Panel */
+    .dossier-panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .kv-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .kv-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .kv-row:first-child { padding-top: 0; }
+    .kv-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .kv-label {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .kv-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .kv-value.accent {
+      color: var(--accent);
+    }
+
+    .kv-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .qr-inset {
+      margin-top: 16px;
+      background: var(--surface-white);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qr-inset img {
+      width: 84px;
+      height: 84px;
+      display: block;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .qr-inset-text {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+    }
+
+    .qr-inset-text strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    /* ==================== ALPHA RESIDENCY NOTE & TRUST ROW ==================== */
+    .residency-note {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    .rn-label {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .rn-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .trust-row {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .trust-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .trust-item-desc {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    /* ==================== EXCLUSIVE SUPPORT SECTION (TITAN / DAYTONA) ==================== */
+    .support-section {
+      margin-top: 24px;
+      padding-top: 16px;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px 20px;
+      list-style: none;
+      margin: 12px 0 0 0;
+      padding: 0;
+    }
+
+    .support-grid li {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .support-grid li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ==================== DAYTONA MOMENT: UAE CREDIT CARD SPOTLIGHT ==================== */
+    /* The ONE rich focal object on Page 4 — tactile matte-obsidian metal card on calm paper */
+    .credit-moment {
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 204px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    /* Realistic physical matte-obsidian & brushed-gold UAE Credit Card */
+    .metal-card {
+      width: 204px;
+      height: 128px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #252830 0%, #15171c 65%, #1c1f26 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #f3f1ec;
+      box-shadow: 0 12px 24px rgba(24, 28, 36, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle brushed highlight edge */
+    .metal-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .mc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mc-chip {
+      width: 30px;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #e7c97a 0%, #b58d35 100%);
+      border: 0.5px solid rgba(255, 255, 255, 0.35);
+      position: relative;
+    }
+
+    .mc-chip::after {
+      content: "";
+      position: absolute;
+      inset: 5px 7px;
+      border: 0.5px solid rgba(24, 28, 36, 0.35);
+      border-radius: 1px;
+    }
+
+    .mc-issuer {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      color: #d8be78;
+    }
+
+    .mc-digits {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: rgba(243, 241, 236, 0.9);
+      white-space: nowrap;
+    }
+
+    .mc-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .mc-holder {
+      font-size: 8.5px;
+      letter-spacing: 0.5px;
+      color: rgba(243, 241, 236, 0.68);
+    }
+
+    .mc-holder strong {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 500;
+      color: #f3f1ec;
+      margin-top: 1px;
+    }
+
+    .mc-network {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(243, 241, 236, 0.85);
+    }
+
+    .credit-copy-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .credit-copy-headline {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+      color: var(--ink-primary);
+      margin: 0 0 8px 0;
+    }
+
+    .credit-copy-body {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .credit-copy-body strong {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    /* ==================== PAGE 5: COURSES & QR DIRECTORY ==================== */
+    .courses-intro {
+      padding: 20px 0 24px 0;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 24px;
+    }
+
+    .courses-intro-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .courses-intro h1 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      color: var(--ink-primary);
+      margin: 0 0 8px 0;
+    }
+
+    .courses-intro p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin: 0;
+      max-width: 520px;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 32px;
+      margin-bottom: 32px;
+    }
+
+    .course-block {
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline-strong);
+      position: relative;
+    }
+
+    .course-block::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .course-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .course-head h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .course-head span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .course-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .course-items li {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      padding: 4px 0 4px 14px;
+      position: relative;
+    }
+
+    .course-items li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--ink-muted);
+    }
+
+    /* Quiet QR Directory */
+    .qr-directory {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+
+    .qr-dir-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+    }
+
+    .qr-dir-head h2 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .qr-dir-head span {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .qr-dir-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .qr-tile {
+      background: var(--surface-white);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .qr-tile img {
+      width: 96px;
+      height: 96px;
+      display: block;
+      margin: 0 auto 10px auto;
+      object-fit: contain;
+    }
+
+    .qr-tile-num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .qr-tile-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1: EDITORIAL COVER ==================== -->
+  <section class="page cover-page">
+    <img src="../assets/hero-dubai.jpg" alt="Dubai Marina skyline at dusk" class="cover-bg" />
+    <div class="cover-scrim"></div>
+
+    <div class="cover-inner">
+      <header class="cover-top">
+        <div class="cobrand-card">
+          <img src="../assets/logo.png" alt="Millennium Advisory" />
+          <span class="cobrand-sep"></span>
+          <div class="gbs-mark">
+            <div class="gbs-letters"><span class="g-navy">GB</span><span class="g-gold">S</span></div>
+            <div class="gbs-bar"></div>
+            <div class="gbs-city">DUBAI</div>
+            <div class="gbs-sub">Global Applied Knowledge</div>
+          </div>
+        </div>
+        <div class="cover-doc-type">Student visa prospectus</div>
+      </header>
+
+      <div class="cover-hero">
+        <div class="cover-eyebrow">Millennium Advisory × GBS Dubai</div>
+        <h1 class="cover-title">Learn in<br />Dubai</h1>
+        <p class="cover-lead">
+          Dream. Learn. Achieve. Accredited higher education at GBS Dubai paired with UAE student or employment residency, merit scholarships up to 50%, and post-arrival banking support.
+        </p>
+      </div>
+
+      <div class="cover-bottom">
+        <div class="cover-index-label">Three structured study and residency packages</div>
+        <div class="cover-index">
+          <div class="ci-col">
+            <div class="ci-top">
+              <span class="ci-name">Alpha</span>
+              <span class="ci-price">AED 7,000</span>
+            </div>
+            <div class="ci-desc">1-year university student visa, offer letter, up to 25% scholarship, 30-day processing.</div>
+          </div>
+
+          <div class="ci-col">
+            <div class="ci-top">
+              <span class="ci-name">Titan</span>
+              <span class="ci-price">AED 10,000</span>
+            </div>
+            <div class="ci-desc">2-year employment visa, WPS salary setup, job placement, UAE bank account, up to 35% scholarship.</div>
+          </div>
+
+          <div class="ci-col">
+            <div class="ci-top">
+              <span class="ci-name">Daytona</span>
+              <span class="ci-price">AED 15,000</span>
+            </div>
+            <div class="ci-desc">10-day fast track, air ticket, 1-month accommodation, up to 50% scholarship.</div>
+            <div class="ci-tag">UAE Credit Card assistance included</div>
+          </div>
+        </div>
+
+        <div class="cover-foot">
+          <div>+971 4 263 9065 &nbsp;·&nbsp; info@millenniumadvisoryservices.com</div>
+          <div>www.millenniumadvisoryservices.com</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: ALPHA PACKAGE ==================== -->
+  <section class="page inner-page">
+    <header class="inner-head">
+      <img src="../assets/logo.png" alt="Millennium Advisory" />
+      <div class="inner-head-right">
+        <span class="page-kicker">01 · Student residency</span>
+        <div class="gbs-mark">
+          <div class="gbs-letters" style="font-size:18px;"><span class="g-navy">GB</span><span class="g-gold">S</span></div>
+          <div class="gbs-bar"></div>
+          <div class="gbs-city" style="font-size:8px;">DUBAI</div>
+        </div>
+      </div>
+    </header>
+    <div class="sig-rule"></div>
+
+    <div class="pkg-header">
+      <div>
+        <div class="pkg-tier-label">Package 01</div>
+        <h1 class="pkg-title">Alpha Package</h1>
+        <p class="pkg-subtitle">Always Leading Proudly Honoring Achievements</p>
+      </div>
+      <div class="pkg-price-block">
+        <div class="pkg-price-kicker">Package price</div>
+        <div class="pkg-price-figure">AED 7,000</div>
+        <div class="pkg-price-note">2 instalments · 30-day processing</div>
+      </div>
+    </div>
+
+    <div class="split-grid">
+      <div>
+        <div class="sec-label">
+          <span>Included in Alpha</span>
+          <span class="sec-meta">4 core deliverables</span>
+        </div>
+        <div class="sig-rule" style="margin-bottom:12px;"></div>
+
+        <ol class="feature-list">
+          <li class="feature-row">
+            <span class="feature-idx">01</span>
+            <div>
+              <h3 class="feature-name">University offer letter</h3>
+              <p class="feature-desc">Official admission and offer letter secured from reputed Dubai institutions including GBS Dubai.</p>
+            </div>
+          </li>
+          <li class="feature-row">
+            <span class="feature-idx">02</span>
+            <div>
+              <h3 class="feature-name">Scholarships <span class="accent-text">up to 25%</span></h3>
+              <p class="feature-desc">Merit-based tuition scholarship assessment and application support up to 25%.</p>
+            </div>
+          </li>
+          <li class="feature-row">
+            <span class="feature-idx">03</span>
+            <div>
+              <h3 class="feature-name">Academic and course consultation</h3>
+              <p class="feature-desc">One-on-one advisor guidance to match your academic background with the right course and university.</p>
+            </div>
+          </li>
+          <li class="feature-row">
+            <span class="feature-idx">04</span>
+            <div>
+              <h3 class="feature-name">1-year university student visa</h3>
+              <p class="feature-desc">Complete visa filing and residency documentation for 1 year of UAE student residency in Dubai.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <aside class="dossier-panel">
+        <ul class="kv-list">
+          <li class="kv-row">
+            <div class="kv-label">After grace period</div>
+            <div class="kv-value accent">24 to 59 days</div>
+          </li>
+          <li class="kv-row">
+            <div class="kv-label">Processing time</div>
+            <div class="kv-value">30 days</div>
+          </li>
+          <li class="kv-row">
+            <div class="kv-label">Package price</div>
+            <div class="kv-value">AED 7,000</div>
+          </li>
+          <li class="kv-row">
+            <div class="kv-label">Payment plan</div>
+            <div class="kv-sub">
+              1st payment: <strong>AED 5,500</strong><br />
+              2nd payment: <strong>AED 1,500</strong>
+            </div>
+          </li>
+        </ul>
+
+        <div class="qr-inset">
+          <img src="student-assets/qr_p2_0.png" alt="Alpha Package QR code" />
+          <div class="qr-inset-text">
+            <strong>Alpha Package details</strong>
+            Scan to view full admission steps and documentation requirements.
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Residency Summary Strip -->
+    <div class="residency-note">
+      <div>
+        <div class="rn-label">Residency type</div>
+        <div class="rn-val">UAE Student Residence (Dubai)</div>
+      </div>
+      <div>
+        <div class="rn-label">Validity</div>
+        <div class="rn-val">1 year, renewable with study</div>
+      </div>
+      <div>
+        <div class="rn-label">Academic partner</div>
+        <div class="rn-val">GBS Dubai · Global Applied Knowledge</div>
+      </div>
+    </div>
+
+    <!-- Quiet Trust Pillars -->
+    <div class="trust-row">
+      <div>
+        <div class="trust-item-title">Trusted advisors</div>
+        <div class="trust-item-desc">Registered Dubai advisory team guiding every application milestone.</div>
+      </div>
+      <div>
+        <div class="trust-item-title">University partners</div>
+        <div class="trust-item-desc">Direct admission pathways with accredited Dubai institutions.</div>
+      </div>
+      <div>
+        <div class="trust-item-title">Dedicated support</div>
+        <div class="trust-item-desc">Single point of contact from document review to visa issuance.</div>
+      </div>
+      <div>
+        <div class="trust-item-title">Transparent fees</div>
+        <div class="trust-item-desc">Clear milestone payments with zero hidden advisory charges.</div>
+      </div>
+    </div>
+
+    <footer class="inner-footer">
+      <div class="sig-rule"></div>
+      <div class="inner-footer-row">
+        <div>+971 4 263 9065 &nbsp;·&nbsp; <a href="mailto:info@millenniumadvisoryservices.com">info@millenniumadvisoryservices.com</a> &nbsp;·&nbsp; <a href="https://www.millenniumadvisoryservices.com">www.millenniumadvisoryservices.com</a></div>
+        <div class="page-num">02 / 05</div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 3: TITAN PACKAGE ==================== -->
+  <section class="page inner-page">
+    <header class="inner-head">
+      <img src="../assets/logo.png" alt="Millennium Advisory" />
+      <div class="inner-head-right">
+        <span class="page-kicker">02 · Study and employment residency</span>
+        <div class="gbs-mark">
+          <div class="gbs-letters" style="font-size:18px;"><span class="g-navy">GB</span><span class="g-gold">S</span></div>
+          <div class="gbs-bar"></div>
+          <div class="gbs-city" style="font-size:8px;">DUBAI</div>
+        </div>
+      </div>
+    </header>
+    <div class="sig-rule"></div>
+
+    <div class="pkg-header">
+      <div>
+        <div class="pkg-tier-label">Package 02</div>
+        <h1 class="pkg-title">Titan Package</h1>
+        <p class="pkg-subtitle">Trusted International Travel Advisory Network</p>
+      </div>
+      <div class="pkg-price-block">
+        <div class="pkg-price-kicker">Package price</div>
+        <div class="pkg-price-figure">AED 10,000</div>
+        <div class="pkg-price-note">50% before · 50% after arrival</div>
+      </div>
+    </div>
+
+    <div class="split-grid">
+      <div>
+        <div class="sec-label">
+          <span>Included in Titan</span>
+          <span class="sec-meta">11 deliverables</span>
+        </div>
+        <div class="sig-rule" style="margin-bottom:8px;"></div>
+
+        <ul class="check-rows">
+          <li class="key-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>2-year employment visa <span class="row-sub">Sponsored by Millennium Advisory</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>No Objection Certificate (NOC)</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>Salary WPS assistance</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>Job placement and interview assistance</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>Complete visa processing</div>
+          </li>
+          <li class="key-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>Scholarship up to 35%</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>Complimentary airport pickup</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>UAE SIM card</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>UAE bank account assistance</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>NOL card (Dubai public transport card)</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>ISIC card registration</div>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="dossier-panel">
+        <ul class="kv-list">
+          <li class="kv-row">
+            <div class="kv-label">Processing time</div>
+            <div class="kv-value">30 days</div>
+          </li>
+          <li class="kv-row">
+            <div class="kv-label">Package price</div>
+            <div class="kv-value accent">AED 10,000</div>
+          </li>
+          <li class="kv-row">
+            <div class="kv-label">Payment plan</div>
+            <div class="kv-sub">
+              Before arrival: <strong>50% (AED 5,000)</strong><br />
+              After arrival: <strong>50% (AED 5,000)</strong>
+            </div>
+          </li>
+          <li class="kv-row">
+            <div class="kv-label">Scholarship ceiling</div>
+            <div class="kv-value">Up to 35%</div>
+          </li>
+        </ul>
+
+        <div class="qr-inset">
+          <img src="student-assets/qr_p3_0.png" alt="Titan Package QR code" />
+          <div class="qr-inset-text">
+            <strong>Titan Package details</strong>
+            Scan to review sponsorship terms and career placement support.
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="support-section">
+      <div class="sec-label">
+        <span>Included advisory support</span>
+        <span class="sec-meta">Pre-arrival and in-Dubai</span>
+      </div>
+      <div class="sig-rule"></div>
+      <ul class="support-grid">
+        <li>Dedicated student success advisor</li>
+        <li>Priority processing</li>
+        <li>Fast-track documentation</li>
+        <li>Premium consultation</li>
+        <li>Accommodation coordination</li>
+        <li>Government appointment assistance</li>
+        <li>Continuous WhatsApp support</li>
+        <li>Ongoing student support</li>
+        <li>Direct job placement at Millennium Advisory and career guidance</li>
+      </ul>
+    </div>
+
+    <footer class="inner-footer">
+      <div class="sig-rule"></div>
+      <div class="inner-footer-row">
+        <div>+971 4 263 9065 &nbsp;·&nbsp; <a href="mailto:info@millenniumadvisoryservices.com">info@millenniumadvisoryservices.com</a> &nbsp;·&nbsp; <a href="https://www.millenniumadvisoryservices.com">www.millenniumadvisoryservices.com</a></div>
+        <div class="page-num">03 / 05</div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 4: DAYTONA PACKAGE ==================== -->
+  <section class="page inner-page">
+    <header class="inner-head">
+      <img src="../assets/logo.png" alt="Millennium Advisory" />
+      <div class="inner-head-right">
+        <span class="page-kicker">03 · Flagship fast-track package</span>
+        <div class="gbs-mark">
+          <div class="gbs-letters" style="font-size:18px;"><span class="g-navy">GB</span><span class="g-gold">S</span></div>
+          <div class="gbs-bar"></div>
+          <div class="gbs-city" style="font-size:8px;">DUBAI</div>
+        </div>
+      </div>
+    </header>
+    <div class="sig-rule"></div>
+
+    <div class="pkg-header" style="padding: 16px 0 16px 0; margin-bottom: 20px;">
+      <div>
+        <div class="pkg-tier-label">Package 03 · 10-day fast track</div>
+        <h1 class="pkg-title">Daytona Package</h1>
+        <p class="pkg-subtitle">Drive Ahead Yourself To Overseas Networks Academics</p>
+      </div>
+      <div class="pkg-price-block">
+        <div class="pkg-price-kicker">Package price</div>
+        <div class="pkg-price-figure">AED 15,000</div>
+        <div class="pkg-price-note">40% before · 60% upon arrival</div>
+      </div>
+    </div>
+
+    <!-- THE FOCAL MOMENT: Physical Matte-Obsidian UAE Credit Card + Big Bold Headline -->
+    <div class="credit-moment">
+      <div class="metal-card">
+        <div class="mc-top">
+          <span class="mc-chip"></span>
+          <span class="mc-issuer">UAE Platinum</span>
+        </div>
+        <div class="mc-digits">4532 ···· ···· 9065</div>
+        <div class="mc-bottom">
+          <div class="mc-holder">
+            Cardholder
+            <strong>Daytona Member</strong>
+          </div>
+          <div class="mc-network">UAE</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="credit-copy-kicker">Daytona signature selling point</div>
+        <h2 class="credit-copy-headline">UAE Credit Card assistance included</h2>
+        <p class="credit-copy-body">
+          Every Daytona student receives dedicated, end-to-end assistance with obtaining a <strong>UAE Credit Card</strong> upon arrival—building local credit standing and giving you immediate financial flexibility in Dubai.
+        </p>
+      </div>
+    </div>
+
+    <div class="split-grid">
+      <div>
+        <div class="sec-label">
+          <span>Included in Daytona</span>
+          <span class="sec-meta">9 deliverables</span>
+        </div>
+        <div class="sig-rule" style="margin-bottom:8px;"></div>
+
+        <ul class="check-rows">
+          <li class="key-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <div>UAE Credit Card assistance <span class="row-sub">Dedicated banking guidance exclusive to Daytona</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>University offer letter</div>
+          </li>
+          <li class="key-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>2-year employment visa</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>No Objection Certificate (NOC)</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>Complete immigration process</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>Complimentary airport pickup</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>Complimentary air ticket</div>
+          </li>
+          <li class="key-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>Complimentary accommodation for one month</div>
+          </li>
+          <li class="key-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>Scholarship up to 50%</div>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="dossier-panel">
+        <ul class="kv-list">
+          <li class="kv-row">
+            <div class="kv-label">Processing time</div>
+            <div class="kv-value accent">10 days · Fast track</div>
+          </li>
+          <li class="kv-row">
+            <div class="kv-label">Package price</div>
+            <div class="kv-value">AED 15,000</div>
+          </li>
+          <li class="kv-row">
+            <div class="kv-label">Payment plan</div>
+            <div class="kv-sub">
+              Before arrival: <strong>40% (AED 6,000)</strong><br />
+              Upon arrival: <strong>60% (AED 9,000)</strong>
+            </div>
+          </li>
+          <li class="kv-row">
+            <div class="kv-label">Scholarship ceiling</div>
+            <div class="kv-value">Up to 50%</div>
+          </li>
+        </ul>
+
+        <div class="qr-inset" style="padding: 12px;">
+          <img src="student-assets/qr_p4_0.png" alt="Daytona Package QR code" style="width:76px; height:76px;" />
+          <div class="qr-inset-text">
+            <strong>Daytona Package details</strong>
+            Scan for fast-track eligibility and UAE Credit Card criteria.
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="support-section" style="margin-top: 20px; padding-top: 12px;">
+      <div class="sec-label">
+        <span>Included advisory support</span>
+        <span class="sec-meta">Pre-arrival and in-Dubai</span>
+      </div>
+      <div class="sig-rule"></div>
+      <ul class="support-grid">
+        <li>Dedicated student success advisor</li>
+        <li>Priority processing</li>
+        <li>Fast-track documentation</li>
+        <li>Premium consultation</li>
+        <li>Accommodation coordination</li>
+        <li>Government appointment assistance</li>
+        <li>Continuous WhatsApp support</li>
+        <li>Ongoing student support</li>
+        <li>Direct job placement at Millennium Advisory and career guidance</li>
+      </ul>
+    </div>
+
+    <footer class="inner-footer">
+      <div class="sig-rule"></div>
+      <div class="inner-footer-row">
+        <div>+971 4 263 9065 &nbsp;·&nbsp; <a href="mailto:info@millenniumadvisoryservices.com">info@millenniumadvisoryservices.com</a> &nbsp;·&nbsp; <a href="https://www.millenniumadvisoryservices.com">www.millenniumadvisoryservices.com</a></div>
+        <div class="page-num">04 / 05</div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 5: COURSES & EXPLORE ==================== -->
+  <section class="page inner-page">
+    <header class="inner-head">
+      <img src="../assets/logo.png" alt="Millennium Advisory" />
+      <div class="inner-head-right">
+        <span class="page-kicker">04 · Academic directory</span>
+        <div class="gbs-mark">
+          <div class="gbs-letters" style="font-size:18px;"><span class="g-navy">GB</span><span class="g-gold">S</span></div>
+          <div class="gbs-bar"></div>
+          <div class="gbs-city" style="font-size:8px;">DUBAI</div>
+        </div>
+      </div>
+    </header>
+    <div class="sig-rule"></div>
+
+    <div class="courses-intro">
+      <div class="courses-intro-kicker">GBS Dubai · Global Applied Knowledge</div>
+      <h1>Wide range of world-class courses</h1>
+      <p>Career-focused diplomas, Higher National Diplomas (HND), and professional accountancy programmes delivered in Dubai.</p>
+    </div>
+
+    <div class="courses-grid">
+      <div class="course-block">
+        <div class="course-head">
+          <h3>Accounting, Finance and Banking</h3>
+          <span>01</span>
+        </div>
+        <ul class="course-items">
+          <li>Association of Chartered Certified Accountants (ACCA) Programme</li>
+          <li>Varies per entry level</li>
+        </ul>
+      </div>
+
+      <div class="course-block">
+        <div class="course-head">
+          <h3>Construction Management</h3>
+          <span>02</span>
+        </div>
+        <ul class="course-items">
+          <li>HND in Construction Management</li>
+        </ul>
+      </div>
+
+      <div class="course-block">
+        <div class="course-head">
+          <h3>Business and Management</h3>
+          <span>03</span>
+        </div>
+        <ul class="course-items">
+          <li>HND International in Business</li>
+          <li>International Diploma in Business (Level 2)</li>
+          <li>International Extended Diploma in Business (Level 3)</li>
+        </ul>
+      </div>
+
+      <div class="course-block">
+        <div class="course-head">
+          <h3>Healthcare Management</h3>
+          <span>04</span>
+        </div>
+        <ul class="course-items">
+          <li>HND in Healthcare Practices (Healthcare Management)</li>
+        </ul>
+      </div>
+
+      <div class="course-block">
+        <div class="course-head">
+          <h3>Information Technology</h3>
+          <span>05</span>
+        </div>
+        <ul class="course-items">
+          <li>International Extended Diploma in IT (Level 3)</li>
+        </ul>
+      </div>
+
+      <div class="course-block">
+        <div class="course-head">
+          <h3>Digital Technology</h3>
+          <span>06</span>
+        </div>
+        <ul class="course-items">
+          <li>HND in Digital Technologies (Cyber Security)</li>
+          <li>HND in Digital Technologies (AI) Solutions and Applications</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Quiet QR Directory -->
+    <div class="qr-directory">
+      <div class="qr-dir-head">
+        <h2>Explore online</h2>
+        <span>Scan any code to open the official page</span>
+      </div>
+      <div class="qr-dir-grid">
+        <div class="qr-tile">
+          <img src="student-assets/qr_p6_sorted_1.png" alt="Millennium Advisory Website QR" />
+          <div class="qr-tile-num">01</div>
+          <div class="qr-tile-title">Millennium Advisory Website</div>
+        </div>
+        <div class="qr-tile">
+          <img src="student-assets/qr_p6_sorted_2.png" alt="GBS Dubai Website QR" />
+          <div class="qr-tile-num">02</div>
+          <div class="qr-tile-title">GBS Dubai Website</div>
+        </div>
+        <div class="qr-tile">
+          <img src="student-assets/qr_p6_sorted_3.png" alt="Millennium Advisory Social Media QR" />
+          <div class="qr-tile-num">03</div>
+          <div class="qr-tile-title">Millennium Advisory Social Media</div>
+        </div>
+        <div class="qr-tile">
+          <img src="student-assets/qr_p6_sorted_4.png" alt="Millennium Advisory Contact Info QR" />
+          <div class="qr-tile-num">04</div>
+          <div class="qr-tile-title">Millennium Advisory Contact Info</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="inner-footer">
+      <div class="sig-rule"></div>
+      <div class="inner-footer-row">
+        <div>+971 4 263 9065 &nbsp;·&nbsp; <a href="mailto:info@millenniumadvisoryservices.com">info@millenniumadvisoryservices.com</a> &nbsp;·&nbsp; 205, Hilal Bin Taraf Building, Al Wasl, Dubai, U.A.E.</div>
+        <div class="page-num">05 / 05</div>
+      </div>
+    </footer>
+  </section>
+
+</body>
+</html>

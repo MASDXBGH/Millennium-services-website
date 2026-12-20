@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICCA Dubai Culinary Programs | Millennium Advisory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    :root {
+      --bg-canvas: #e5e7eb;
+      --surface-page: #ffffff;
+      --surface-warm: #f8f6f3;
+      --surface-dark: #18181b;
+      --surface-dark-alt: #232125;
+      --text-primary: #18181b;
+      --text-muted: #52525b;
+      --text-on-dark: #fafaf9;
+      --text-on-dark-muted: #d4d4d8;
+      --accent-crimson: #b81d3a;
+      --accent-gold: #e5a93c;
+      --border-light: #e4e4e7;
+      --border-dark: rgba(255, 255, 255, 0.14);
+
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --text-heading: 13.5pt;
+      --text-body: 8.6pt;
+      --text-sm: 7.7pt;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      font-size: var(--text-body);
+      line-height: 1.42;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 8mm auto;
+      background: var(--surface-page);
+      box-shadow: 0 18px 45px rgba(24, 24, 27, 0.16);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* ==================== PAGE 1 HERO ==================== */
+    .hero {
+      height: 66mm;
+      flex-shrink: 0;
+      background-color: var(--surface-dark);
+      background-image:
+        linear-gradient(108deg, rgba(24, 24, 27, 0.92) 0%, rgba(24, 24, 27, 0.72) 52%, rgba(24, 24, 27, 0.25) 100%),
+        url("icca-assets/icca-hero-kitchen.jpg");
+      background-size: cover;
+      background-position: center center;
+      color: var(--text-on-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6mm 11mm 6.5mm;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6mm;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 3mm;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 1.8mm 3.8mm;
+      border-radius: 1.5mm;
+    }
+
+    .brand-lockup img {
+      height: 7mm;
+      width: auto;
+      display: block;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 10.5pt;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: var(--text-sm);
+      color: var(--text-on-dark);
+      line-height: 1.35;
+    }
+
+    .header-meta strong {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .hero-copy {
+      max-width: 148mm;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 2mm;
+      font-family: var(--font-display);
+      font-size: 28pt;
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      font-size: 10pt;
+      line-height: 1.38;
+      color: var(--text-on-dark-muted);
+      max-width: 128mm;
+    }
+
+    .accent-bar {
+      height: 1.5mm;
+      display: flex;
+      flex-shrink: 0;
+    }
+
+    .accent-bar .bar-crimson {
+      width: 40%;
+      background: var(--accent-crimson);
+    }
+
+    .accent-bar .bar-dark {
+      width: 60%;
+      background: var(--surface-dark);
+    }
+
+    /* ==================== PAGE 1 BODY ==================== */
+    .page-content {
+      flex: 1;
+      padding: 6.5mm 11mm 5.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .accreditation-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4mm;
+      padding-bottom: 4.5mm;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .accred-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--accent-crimson);
+      margin-bottom: 0.6mm;
+    }
+
+    .accred-item span {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .section-heading {
+      margin: 0 0 3mm;
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .programs-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3.2mm;
+    }
+
+    .program-row {
+      position: relative;
+      background-color: var(--surface-warm);
+      background-size: cover;
+      background-position: right center;
+      border-left: 1.2mm solid var(--accent-crimson);
+      padding: 5.5mm 64mm 5.5mm 5.5mm;
+      min-height: 41mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .program-row.cookery {
+      background-image:
+        linear-gradient(95deg, #f8f6f3 0%, rgba(248, 246, 243, 0.94) 48%, rgba(248, 246, 243, 0.28) 78%, rgba(248, 246, 243, 0.08) 100%),
+        url("icca-assets/icca-cookery.jpg");
+    }
+
+    .program-row.patisserie {
+      background-image:
+        linear-gradient(95deg, #f8f6f3 0%, rgba(248, 246, 243, 0.94) 48%, rgba(248, 246, 243, 0.28) 78%, rgba(248, 246, 243, 0.08) 100%),
+        url("icca-assets/icca-patisserie.jpg");
+    }
+
+    .program-row.level-3 {
+      background-color: var(--surface-dark);
+      background-image:
+        linear-gradient(95deg, #18181b 0%, rgba(24, 24, 27, 0.92) 48%, rgba(24, 24, 27, 0.30) 78%, rgba(24, 24, 27, 0.10) 100%),
+        url("icca-assets/icca-gastronomy.jpg");
+      color: var(--text-on-dark);
+      border-left-color: var(--accent-gold);
+    }
+
+    .program-title {
+      margin: 0 0 1mm;
+      font-family: var(--font-display);
+      font-size: 10pt;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+    }
+
+    .program-meta {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent-crimson);
+      margin-bottom: 1.4mm;
+    }
+
+    .program-row.level-3 .program-meta {
+      color: var(--accent-gold);
+    }
+
+    .program-desc {
+      margin: 0;
+      font-size: var(--text-sm);
+      line-height: 1.42;
+      color: var(--text-muted);
+    }
+
+    .program-row.level-3 .program-desc {
+      color: var(--text-on-dark-muted);
+    }
+
+    .iwep-panel {
+      border-top: 1px solid var(--border-light);
+      padding-top: 4mm;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+      align-items: start;
+    }
+
+    .iwep-panel h3 {
+      margin: 0 0 1.5mm;
+      font-family: var(--font-display);
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .iwep-panel p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.42;
+    }
+
+    .iwep-list {
+      margin: 0;
+      padding-left: 4mm;
+      font-size: var(--text-sm);
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .iwep-list li {
+      margin-bottom: 1mm;
+    }
+
+    /* ==================== PAGE 2 HEADER & FEES ==================== */
+    .page2-header {
+      background-color: var(--surface-dark);
+      background-image:
+        linear-gradient(95deg, rgba(24, 24, 27, 0.96) 0%, rgba(24, 24, 27, 0.88) 65%, rgba(24, 24, 27, 0.52) 100%),
+        url("icca-assets/icca-hero-kitchen.jpg");
+      background-size: cover;
+      background-position: center 35%;
+      color: var(--text-on-dark);
+      padding: 6mm 11mm 5.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6mm;
+      flex-shrink: 0;
+    }
+
+    .page2-header h2 {
+      margin: 0 0 1mm;
+      font-family: var(--font-display);
+      font-size: 16pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .page2-header p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--text-on-dark-muted);
+    }
+
+    .fees-stage {
+      position: relative;
+      flex: 1;
+      padding: 6mm 11mm 5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.90) 60%, rgba(248, 246, 243, 0.86) 100%),
+        url("icca-assets/icca-gastronomy.jpg");
+      background-size: cover;
+      background-position: center bottom;
+    }
+
+    .fee-package {
+      border: 1px solid var(--border-light);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .fee-package.featured {
+      border-color: var(--surface-dark);
+      background: rgba(248, 246, 243, 0.96);
+    }
+
+    .package-banner {
+      background: var(--accent-crimson);
+      color: #ffffff;
+      padding: 2.5mm 4.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4mm;
+    }
+
+    .fee-package.featured .package-banner {
+      background: var(--surface-dark);
+    }
+
+    .package-name {
+      font-family: var(--font-display);
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .package-total-pill {
+      font-family: var(--font-display);
+      font-size: 10pt;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .fee-package.featured .package-total-pill {
+      color: var(--accent-gold);
+    }
+
+    .package-body {
+      padding: 3mm 4.5mm 3.5mm;
+    }
+
+    .package-programs {
+      margin: 0 0 2.5mm;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .fee-columns {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 5mm;
+      align-items: start;
+    }
+
+    .fee-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .fee-table td {
+      padding: 0.85mm 0;
+      font-size: var(--text-sm);
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-muted);
+    }
+
+    .fee-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .fee-table tr.summary-row td {
+      border-bottom: none;
+      padding-top: 1.2mm;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .fee-summary-box {
+      border-left: 1px solid var(--border-light);
+      padding-left: 4.5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .summary-line strong {
+      color: var(--text-primary);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--accent-crimson);
+      padding-top: 1.5mm;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .discount-note {
+      margin-top: 1mm;
+      font-size: var(--text-sm);
+      line-height: 1.35;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .savings-highlight {
+      color: var(--accent-crimson);
+      font-weight: 700;
+    }
+
+    .notes-strip {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+      padding-top: 2.5mm;
+      line-height: 1.38;
+    }
+
+    /* ==================== SHARED FOOTER ==================== */
+    .footer {
+      flex-shrink: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border-light);
+      padding: 3.5mm 11mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5mm;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .footer strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .footer-right {
+      text-align: right;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+
+    @media screen and (max-width: 820px) {
+      .page {
+        width: 100%;
+        height: auto;
+        margin: 0 0 16px;
+      }
+      .accreditation-grid,
+      .program-row,
+      .iwep-panel,
+      .fee-columns {
+        grid-template-columns: 1fr;
+      }
+      .fee-summary-box {
+        border-left: none;
+        border-top: 1px solid var(--border-light);
+        padding-left: 0;
+        padding-top: 10px;
+      }
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .footer-right {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== PAGE 1: OVERVIEW & CURRICULUM ==================== -->
+  <article class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand-lockup">
+          <img src="../assets/logo.png" alt="Millennium Advisory logo" />
+          <span class="brand-wordmark">Millennium Advisory</span>
+        </div>
+        <div class="header-meta">
+          <div><strong>ICCA Dubai · WorldClass Culinary</strong></div>
+          <div>+971 4 263 9065 · www.millenniumadvisoryservices.com</div>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h1>ICCA Dubai Culinary Programs</h1>
+        <p>Accredited Dubai culinary diplomas with hands-on kitchen training and industry placement.</p>
+      </div>
+    </header>
+
+    <div class="accent-bar">
+      <div class="bar-crimson"></div>
+      <div class="bar-dark"></div>
+    </div>
+
+    <main class="page-content">
+      <section class="accreditation-grid">
+        <div class="accred-item">
+          <strong>City &amp; Guilds, London</strong>
+          <span>Global IVQ Certification</span>
+        </div>
+        <div class="accred-item">
+          <strong>KHDA Approved</strong>
+          <span>Dubai Government Attested</span>
+        </div>
+        <div class="accred-item">
+          <strong>Worldchefs Recognized</strong>
+          <span>Quality Culinary Education</span>
+        </div>
+        <div class="accred-item">
+          <strong>3 Months / Diploma</strong>
+          <span>Mon–Thu · 07:30 to 17:30</span>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading">Culinary Pathways</h2>
+        <div class="programs-stack">
+          <div class="program-row cookery">
+            <h3 class="program-title">Advanced Culinary Arts in Cookery</h3>
+            <div class="program-meta">City &amp; Guilds Level 2 · 3 Months Full-Time</div>
+            <p class="program-desc">
+              Classical continental cuisine, knife skills, sauces, butchery, seafood &amp; plated mains.
+            </p>
+          </div>
+
+          <div class="program-row patisserie">
+            <h3 class="program-title">Advanced Culinary Arts in Baking &amp; Patisserie</h3>
+            <div class="program-meta">City &amp; Guilds Level 2 · 3 Months Full-Time</div>
+            <p class="program-desc">
+              Artisan breads, croissants, pastries, cakes, chocolates &amp; plated desserts.
+            </p>
+          </div>
+
+          <div class="program-row level-3">
+            <h3 class="program-title">Elevated Gastronomy &amp; Kitchen Management</h3>
+            <div class="program-meta">City &amp; Guilds Level 3 · 3 Months (Prerequisite: Level 2)</div>
+            <p class="program-desc">
+              Modernist gastronomy, fine-dining plating, kitchen leadership, HACCP &amp; cost control.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="iwep-panel">
+        <div>
+          <h3>Industry Work Experience Placement (IWEP)</h3>
+          <p>
+            6 to 12-month structured internships or direct employment with leading UAE hotels and hospitality brands.
+          </p>
+        </div>
+        <div>
+          <ul class="iwep-list">
+            <li>Mock interviews &amp; employability coaching</li>
+            <li>Professional grooming &amp; trade-test prep</li>
+            <li>Direct placement with premier UAE F&amp;B groups</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div><strong>Millennium Advisory Services</strong> · 205, Hilal Bin Taraf Building, Al Wasl, Dubai, U.A.E.</div>
+      <div class="footer-right">info@millenniumadvisoryservices.com</div>
+    </footer>
+  </article>
+
+  <!-- ==================== PAGE 2: MILLENNIUM ADVISORY FEE PACKAGES ==================== -->
+  <article class="page">
+    <header class="page2-header">
+      <div>
+        <h2>Program &amp; Visa Fee Packages</h2>
+        <p>Millennium Advisory Services · Student Visa &amp; Admissions Packages</p>
+      </div>
+      <div class="brand-lockup">
+        <img src="../assets/logo.png" alt="Millennium Advisory logo" />
+      </div>
+    </header>
+
+    <div class="accent-bar">
+      <div class="bar-crimson"></div>
+      <div class="bar-dark"></div>
+    </div>
+
+    <main class="fees-stage">
+      <!-- Alpha Package -->
+      <section class="fee-package">
+        <div class="package-banner">
+          <span class="package-name">Alpha Package · Student Visa</span>
+          <span class="package-total-pill">Total: AED 7,350 (Incl. VAT)</span>
+        </div>
+        <div class="package-body">
+          <p class="package-programs">Time frame: 2 Months &middot; No. of instalments: 3</p>
+          <div class="fee-columns">
+            <table class="fee-table">
+              <tbody>
+                <tr><td>1. Registration Amount</td><td>Free assessment / document reframing</td></tr>
+                <tr><td>2. Profile Reframing / Course Options</td><td>AED 3,675</td></tr>
+                <tr><td>3. Visa Approval</td><td>AED 3,675</td></tr>
+              </tbody>
+            </table>
+            <div class="fee-summary-box">
+              <div class="summary-line"><span>Processing Time</span><strong>2 Months</strong></div>
+              <div class="summary-line"><span>Instalments</span><strong>3 Milestones</strong></div>
+              <div class="summary-total"><span>Total Payable</span><span>AED 7,350</span></div>
+              <div class="discount-note">Includes VAT, profile reframing, course options, and student visa approval support.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Titan Package -->
+      <section class="fee-package">
+        <div class="package-banner">
+          <span class="package-name">Titan Package · Fast Student Stream</span>
+          <span class="package-total-pill">Total: AED 10,267</span>
+        </div>
+        <div class="package-body">
+          <p class="package-programs">Time frame: 4–5 Weeks &middot; No. of instalments: 3</p>
+          <div class="fee-columns">
+            <table class="fee-table">
+              <tbody>
+                <tr><td>1. Registration Amount</td><td>Free assessment / document reframing</td></tr>
+                <tr><td>2. Profile Reframing / Course Options / MOHRE Offer Letter</td><td>AED 3,885</td></tr>
+                <tr><td>3. Visa Approval</td><td>AED 6,382</td></tr>
+              </tbody>
+            </table>
+            <div class="fee-summary-box">
+              <div class="summary-line"><span>Processing Time</span><strong>4–5 Weeks</strong></div>
+              <div class="summary-line"><span>Instalments</span><strong>3 Milestones</strong></div>
+              <div class="summary-total"><span>Total Payable</span><span>AED 10,267</span></div>
+              <div class="discount-note">
+                <span class="savings-highlight">Benefits:</span> 2 years Employment ID, job interview assistance, room / accommodation assistance.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Daytona Package -->
+      <section class="fee-package featured">
+        <div class="package-banner">
+          <span class="package-name">Daytona Package · Frill Student Stream</span>
+          <span class="package-total-pill">Total: AED 15,175</span>
+        </div>
+        <div class="package-body">
+          <p class="package-programs">Time frame: 3–4 Weeks &middot; No. of instalments: 5</p>
+          <div class="fee-columns">
+            <table class="fee-table">
+              <tbody>
+                <tr><td>1. Registration Amount</td><td>Free assessment / document reframing</td></tr>
+                <tr><td>2. Profile Reframing / Course Options / MOHRE Offer Letter</td><td>AED 3,885</td></tr>
+                <tr><td>3. Accommodation Pictures and Booking</td><td>AED 3,885</td></tr>
+                <tr><td>4. Visa Approval</td><td>AED 3,885</td></tr>
+                <tr><td>5. Post Arrival (Airport Pickup)</td><td>AED 3,520</td></tr>
+              </tbody>
+            </table>
+            <div class="fee-summary-box">
+              <div class="summary-line"><span>Processing Time</span><strong>3–4 Weeks</strong></div>
+              <div class="summary-line"><span>Instalments</span><strong>5 Milestones</strong></div>
+              <div class="summary-total"><span>Total Payable</span><span>AED 15,175</span></div>
+              <div class="discount-note">
+                <span class="savings-highlight">Benefits:</span> 1-month housing assistance, visa in 7 days, airport pickup, job placement with internship stipends.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="notes-strip">
+        <strong>Admissions:</strong> Contact Millennium Advisory Services for upcoming intakes and visa guidance.
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div><strong>Millennium Advisory Services</strong> &middot; +971 4 263 9065 &middot; www.millenniumadvisoryservices.com</div>
+      <div class="footer-right">info@millenniumadvisoryservices.com</div>
+    </footer>
+  </article>
+</body>
+</html>

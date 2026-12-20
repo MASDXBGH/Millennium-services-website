@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Albania Work Permit Promotional Flyer | Millennium Advisory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      --ink: #18181b;
+      --red: #cc1d24;
+      --gold: #f0b443;
+      --muted: #52525b;
+      --surface: #f8f6f3;
+      --border: #e4e4e7;
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "Inter", sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { margin: 0; padding: 0; background: #e2e8f0; font-family: var(--font-body); color: var(--ink); font-variant-numeric: tabular-nums; }
+    .poster {
+      width: 210mm; height: 297mm; margin: 0 auto; background: #ffffff;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .hero {
+      height: 108mm; flex-shrink: 0; padding: 8mm 12mm 10mm;
+      background-color: var(--ink);
+      background-image:
+        linear-gradient(110deg, rgba(24, 24, 27, 0.92) 0%, rgba(24, 24, 27, 0.68) 54%, rgba(24, 24, 27, 0.22) 100%),
+        url("flyer-assets/albania-coast.jpg");
+      background-size: cover; background-position: center 55%;
+      color: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 3mm; background: rgba(255,255,255,0.96); padding: 2mm 4mm; border-radius: 1.5mm; }
+    .brand img { height: 7.5mm; width: auto; display: block; }
+    .brand span { font-family: var(--font-display); font-weight: 700; font-size: 11pt; color: var(--ink); }
+    .contact-top { text-align: right; font-size: 8.2pt; line-height: 1.4; color: #e4e4e7; }
+    .hero-text h1 { margin: 0 0 3mm; font-family: var(--font-display); font-size: 40pt; font-weight: 700; line-height: 0.94; letter-spacing: -0.035em; }
+    .hero-text p { margin: 0; font-size: 11.5pt; line-height: 1.4; color: #d4d4d8; max-width: 122mm; }
+    .accent { height: 2mm; display: flex; flex-shrink: 0; }
+    .accent .a1 { width: 42%; background: var(--red); }
+    .accent .a2 { width: 58%; background: var(--ink); }
+
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--ink); color: #ffffff; padding: 5.5mm 12mm; gap: 4mm; flex-shrink: 0;
+    }
+    .metric strong { display: block; font-family: var(--font-display); font-size: 14pt; color: #ffffff; line-height: 1.15; }
+    .metric strong.pop { color: var(--gold); }
+    .metric span { display: block; font-size: 7.8pt; color: #d4d4d8; margin-top: 0.8mm; }
+
+    .body {
+      flex: 1; padding: 8mm 12mm 6mm; display: flex; flex-direction: column; justify-content: space-between;
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.92) 65%, rgba(248,246,243,0.88) 100%),
+        url("flyer-assets/albania-coast.jpg");
+      background-size: cover; background-position: center bottom;
+    }
+    .two-col { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 8mm; align-items: start; }
+    h2 { margin: 0 0 3.5mm; font-family: var(--font-display); font-size: 13.5pt; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+    .fee-table { width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.94); }
+    .fee-table td { padding: 2.7mm 3.5mm; font-size: 8.8pt; border-bottom: 1px solid var(--border); }
+    .fee-table td:last-child { text-align: right; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .fee-table tr.total td { background: var(--ink); color: #ffffff; font-family: var(--font-display); font-size: 10.5pt; border-bottom: none; }
+    .fee-table tr.total td:last-child { color: var(--gold); }
+
+    .benefits { margin: 0; padding-left: 4.5mm; font-size: 9pt; line-height: 1.58; color: var(--ink); }
+    .benefits li { margin-bottom: 1.6mm; }
+
+    .highlight-bar {
+      background: var(--surface); border-left: 1.5mm solid var(--red); padding: 4.5mm 5.5mm;
+    }
+    .highlight-bar h3 { margin: 0 0 1.2mm; font-family: var(--font-display); font-size: 10.5pt; color: var(--ink); }
+    .highlight-bar p { margin: 0; font-size: 8.8pt; color: var(--muted); line-height: 1.45; }
+
+    .footer {
+      flex-shrink: 0; padding: 4.5mm 12mm; border-top: 1px solid var(--border); background: #ffffff;
+      display: flex; align-items: center; justify-content: space-between; gap: 6mm;
+    }
+    .footer-info { font-size: 8pt; color: var(--muted); line-height: 1.4; }
+    .footer-info strong { color: var(--ink); }
+    .cta {
+      background: var(--red); color: #ffffff; font-family: var(--font-display); font-weight: 700;
+      font-size: 9.5pt; padding: 3mm 6mm; border-radius: 1.5mm; text-decoration: none; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <article class="poster">
+    <header class="hero">
+      <div class="top-bar">
+        <div class="brand">
+          <img src="../assets/logo.png" alt="Millennium Advisory" />
+          <span>Millennium Advisory</span>
+        </div>
+        <div class="contact-top">
+          <div>+971 4 263 9065</div>
+          <div>www.millenniumadvisoryservices.com</div>
+        </div>
+      </div>
+      <div class="hero-text">
+        <h1>Work in Albania</h1>
+        <p>Fast 3–4 week e-Visa processing with 5-star hospitality placement, accommodation, and daily meals.</p>
+      </div>
+    </header>
+
+    <div class="accent"><div class="a1"></div><div class="a2"></div></div>
+
+    <section class="metrics">
+      <div class="metric"><strong class="pop">€3,800</strong><span>Total Program Fee</span></div>
+      <div class="metric"><strong>3–4 Weeks</strong><span>e-Visa Processing</span></div>
+      <div class="metric"><strong>5-Star</strong><span>Hotels &amp; Resorts</span></div>
+      <div class="metric"><strong>120+ Countries</strong><span>Visa-Free / On-Arrival</span></div>
+    </section>
+
+    <main class="body">
+      <div class="two-col">
+        <section>
+          <h2>Milestone Fee Schedule</h2>
+          <table class="fee-table">
+            <tbody>
+              <tr><td>Registration &amp; Assessment</td><td>Free</td></tr>
+              <tr><td>Offer Letter</td><td>€975</td></tr>
+              <tr><td>Job Offer Approval / Work Permit</td><td>€1,475</td></tr>
+              <tr><td>Visa Approval (e-Visa)</td><td>€975</td></tr>
+              <tr><td>Post Arrival (Airport Pickup)</td><td>€375</td></tr>
+              <tr class="total"><td>Total Fee</td><td>€3,800</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>What Is Included</h2>
+          <ul class="benefits">
+            <li>5-star hotels &amp; restaurants workplace</li>
+            <li>5-star accommodation + 3 meals per day at work</li>
+            <li>PR application filing eligibility after 3 years</li>
+            <li>Local lawyer assistance for Embassy enrolments</li>
+            <li>European residency &amp; 120+ country travel access</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="highlight-bar">
+        <h3>Fast-Track Hospitality Placement</h3>
+        <p>End-to-end documentation, work permit issuance, e-Visa approval, and airport pickup upon arrival in Albania.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-info">
+        <strong>Millennium Advisory Services</strong><br />
+        205, Hilal Bin Taraf Building, Al Wasl, Dubai, U.A.E. &middot; info@millenniumadvisoryservices.com
+      </div>
+      <a class="cta" href="mailto:info@millenniumadvisoryservices.com">Book Free Assessment</a>
+    </footer>
+  </article>
+</body>
+</html>

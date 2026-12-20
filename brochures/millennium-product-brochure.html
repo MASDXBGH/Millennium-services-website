@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Millennium Product Brochure</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      color: #000000;
+      font-size: 9.5pt;
+      line-height: 1.26;
+    }
+
+    /* A4 Page Container */
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      margin: 12mm auto;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Letterhead Header */
+    .header {
+      position: absolute;
+      top: 9mm;
+      left: 18mm;
+      right: 18mm;
+      z-index: 2;
+    }
+
+    .header-logo {
+      height: 21mm;
+      width: auto;
+      display: block;
+      margin-bottom: 1.5mm;
+    }
+
+    .accent-bar {
+      display: flex;
+      width: 100%;
+      height: 1.3mm;
+    }
+
+    .accent-bar .bar-red {
+      width: 37%;
+      background-color: #b81d3a;
+    }
+
+    .accent-bar .bar-blue {
+      width: 63%;
+      background-color: #1e4d9b;
+    }
+
+    /* Center Emblem Watermark (cropped to left circular mark of logo.png) */
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%);
+      width: 82mm;
+      height: 102mm;
+      overflow: hidden;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .watermark img {
+      height: 100%;
+      width: auto;
+      max-width: none;
+      display: block;
+    }
+
+    /* Letterhead Footer */
+    .footer {
+      position: absolute;
+      bottom: 10mm;
+      left: 18mm;
+      right: 18mm;
+      z-index: 2;
+      text-align: center;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 9.2pt;
+      color: #555555;
+      line-height: 1.45;
+    }
+
+    .footer .accent-bar {
+      margin-bottom: 3mm;
+    }
+
+    .footer a {
+      color: #1e4d9b;
+      text-decoration: underline;
+    }
+
+    .footer .sep {
+      margin: 0 6px;
+      color: #666666;
+    }
+
+    /* Main Content Area */
+    .content {
+      position: relative;
+      z-index: 1;
+      padding: 33mm 18mm 26mm 18mm;
+    }
+
+    /* Document Main Title (Page 1) */
+    .doc-title {
+      text-align: center;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 22pt;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: #000000;
+      margin: 0 0 3.5mm 0;
+      letter-spacing: 0.2px;
+    }
+
+    /* Section Headings */
+    h2.section-title {
+      text-align: center;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 12pt;
+      font-weight: 700;
+      color: #c00000;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      margin: 3.5mm 0 2.2mm 0;
+    }
+
+    h2.section-title.first {
+      margin-top: 0.5mm;
+    }
+
+    /* Metadata block (above tables) */
+    .meta-plain {
+      margin: 0 0 2mm 6mm;
+      font-size: 9.4pt;
+      line-height: 1.28;
+    }
+
+    .meta-plain div {
+      margin: 0.25mm 0;
+    }
+
+    ul.meta-list {
+      margin: 0 0 2.2mm 0;
+      padding-left: 10mm;
+      font-size: 9.4pt;
+      line-height: 1.28;
+    }
+
+    ul.meta-list li {
+      margin-bottom: 0.35mm;
+    }
+
+    /* Instalment Tables */
+    table.pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.8mm 0 2.5mm 0;
+      font-size: 9.2pt;
+      line-height: 1.22;
+      background: transparent;
+    }
+
+    table.pricing-table th,
+    table.pricing-table td {
+      border: 0.75pt solid #222222;
+      padding: 0.75mm 2.5mm;
+      vertical-align: middle;
+    }
+
+    table.pricing-table th {
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    table.pricing-table th:first-child {
+      width: 54%;
+    }
+
+    table.pricing-table th:last-child {
+      width: 46%;
+    }
+
+    table.pricing-table.centered td {
+      text-align: center;
+    }
+
+    table.pricing-table.left-aligned th {
+      text-align: left;
+    }
+
+    table.pricing-table.left-aligned td {
+      text-align: left;
+    }
+
+    table.pricing-table tr.total-row td {
+      font-weight: 700;
+    }
+
+    /* Paragraphs & Bullet Lists */
+    p.info-line {
+      margin: 1.4mm 0;
+      font-size: 9.2pt;
+      line-height: 1.28;
+    }
+
+    p.info-line strong {
+      font-weight: 700;
+    }
+
+    .salary-highlight {
+      color: #c00000;
+      font-weight: 700;
+    }
+
+    .benefits-heading {
+      font-weight: 700;
+      font-size: 9.4pt;
+      margin: 1.8mm 0 0.8mm 0;
+    }
+
+    ul.bullet-list {
+      margin: 1mm 0 2mm 0;
+      padding-left: 8mm;
+      font-size: 9.2pt;
+      line-height: 1.28;
+    }
+
+    ul.bullet-list.bold-items li {
+      font-weight: 700;
+    }
+
+    ul.bullet-list li {
+      margin-bottom: 0.4mm;
+    }
+
+    .section-spacer {
+      height: 2.5mm;
+    }
+
+    .section-spacer-sm {
+      height: 2mm;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <section class="page">
+    <header class="header">
+      <img src="../assets/logo.png" alt="Millennium Advisory" class="header-logo" />
+      <div class="accent-bar"><span class="bar-red"></span><span class="bar-blue"></span></div>
+    </header>
+
+    <div class="watermark"><img src="../assets/logo.png" alt="" /></div>
+
+    <main class="content">
+      <h1 class="doc-title">Millennium Product</h1>
+
+      <!-- Portugal Work Permit (1-Year Contract) -->
+      <h2 class="section-title first">Portugal Work Permit</h2>
+
+      <div class="meta-plain">
+        <div>Time frame: 1-Year Contract</div>
+        <div>Work Duration: 5–6 Months</div>
+        <div>Total fee: AED 22,000 – One-time payment AED 17,500</div>
+        <div><strong>No. of instalments: 5</strong></div>
+      </div>
+
+      <table class="pricing-table centered">
+        <thead>
+          <tr>
+            <th>INSTALMENTS</th>
+            <th>PRICE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Registration Amount</td>
+            <td>Free assessment / document reframing</td>
+          </tr>
+          <tr>
+            <td>Documents Assessment – Agreement Sign-Up</td>
+            <td>AED 4,210</td>
+          </tr>
+          <tr>
+            <td>Job Offer Letter</td>
+            <td>AED 4,780</td>
+          </tr>
+          <tr>
+            <td>Work Permit</td>
+            <td>AED 5,990</td>
+          </tr>
+          <tr>
+            <td>Visa Appointments</td>
+            <td>AED 7,020</td>
+          </tr>
+          <tr class="total-row">
+            <td>TOTAL</td>
+            <td>AED 22,000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="info-line">
+        <strong>Type of Job Vacancies: Construction Cleaner / Hospitality Cleaner / Chefs / General Worker in Warehouses – Packing, Labelling, Dispatching</strong>
+      </p>
+      <p class="info-line">
+        <strong>Salary Range: €1,000 to €1,800 per month. The final salary will depend on the candidate’s experience and qualifications.</strong>
+      </p>
+
+      <ul class="bullet-list bold-items">
+        <li>TRC – Valid for 1 year, non-renewable.</li>
+        <li>No PR Card.</li>
+      </ul>
+
+      <div class="section-spacer"></div>
+
+      <!-- Portugal Work Permit (2-Year Contract) -->
+      <h2 class="section-title">Portugal Work Permit</h2>
+
+      <div class="meta-plain">
+        <div>Time frame: 2-Year Contract</div>
+        <div>Work Duration: 6–8 Months</div>
+        <div>Total fee: AED 40,000 (2-instalment option: AED 15,000 first and AED 21,000 on visa approval)</div>
+        <div><strong>No. of instalments: 5</strong></div>
+      </div>
+
+      <table class="pricing-table centered">
+        <thead>
+          <tr>
+            <th>INSTALMENTS</th>
+            <th>PRICE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Registration Amount</td>
+            <td>Free assessment / document reframing</td>
+          </tr>
+          <tr>
+            <td>Assessment – Agreement Sign-Up</td>
+            <td>AED 6,350</td>
+          </tr>
+          <tr>
+            <td>Job Offer Letter</td>
+            <td>AED 6,200</td>
+          </tr>
+          <tr>
+            <td>Work Permit</td>
+            <td>AED 8,000</td>
+          </tr>
+          <tr>
+            <td>Visa Appointment</td>
+            <td>AED 8,950</td>
+          </tr>
+          <tr>
+            <td><strong>Visa Stamping</strong></td>
+            <td><strong>AED 10,500</strong></td>
+          </tr>
+          <tr class="total-row">
+            <td>TOTAL</td>
+            <td>AED 40,000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="info-line">
+        <strong>Type of Job Vacancies: Construction / IT / Hospitality Supervisors / Chefs / Managers / Logistics / Caregivers (all visa categories until visa stamping will be GENERAL WORKER)</strong>
+      </p>
+      <p class="info-line">
+        <strong>Salary Range: <span class="salary-highlight">€2,000 to €3,000</span> per month. The final salary will depend on the candidate’s experience and qualifications.</strong>
+      </p>
+    </main>
+
+    <footer class="footer">
+      <div class="accent-bar"><span class="bar-red"></span><span class="bar-blue"></span></div>
+      <div>
+        +971 4 263 9065 <span class="sep">|</span>
+        <a href="mailto:info@millenniumadvisoryservices.com">info@millenniumadvisoryservices.com</a>
+      </div>
+      <div>
+        205, Hilal Bin Taraf Building, Al Wasl, Dubai, U.A.E. <span class="sep">|</span>
+        <a href="https://www.millenniumadvisoryservices.com">www.millenniumadvisoryservices.com</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <section class="page">
+    <header class="header">
+      <img src="../assets/logo.png" alt="Millennium Advisory" class="header-logo" />
+      <div class="accent-bar"><span class="bar-red"></span><span class="bar-blue"></span></div>
+    </header>
+
+    <div class="watermark"><img src="../assets/logo.png" alt="" /></div>
+
+    <main class="content">
+      <ul class="bullet-list bold-items">
+        <li>TRC – Valid for 2 years and renewable.</li>
+        <li>PR – Valid for 3 years and renewable.</li>
+        <li>Long-term contract – Valid for up to 5 years and renewable.</li>
+        <li>PR application filing in Portugal Embassy.</li>
+        <li>AIMA approval (inside Portugal).</li>
+        <li>Lawyer and Fiscal Representative assistance.</li>
+        <li>Biometrics and appointment assistance (inside Portugal).</li>
+      </ul>
+
+      <div class="section-spacer"></div>
+
+      <!-- Portugal Residency -->
+      <h2 class="section-title">Portugal Residency</h2>
+
+      <ul class="meta-list">
+        <li>Work Duration: 8–10 Months</li>
+        <li>Total fee: AED 65,000</li>
+        <li>One-time payment: AED 58,500</li>
+        <li>Two instalments: AED 25,000 first and AED 35,000 after Visa appointment confirmation</li>
+        <li>No. of instalments: 5</li>
+      </ul>
+
+      <table class="pricing-table centered">
+        <thead>
+          <tr>
+            <th>INSTALMENTS</th>
+            <th>PRICE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Registration Amount</td>
+            <td>AED 15,500</td>
+          </tr>
+          <tr>
+            <td>NIF Tax Registration Number</td>
+            <td>AED 15,500</td>
+          </tr>
+          <tr>
+            <td>Virtual Contact Number and Bank Account Opening</td>
+            <td>AED 8,400</td>
+          </tr>
+          <tr>
+            <td>License Approval and KYC Facial Verification</td>
+            <td>AED 8,400</td>
+          </tr>
+          <tr>
+            <td>Visa Approval</td>
+            <td>AED 17,200</td>
+          </tr>
+          <tr class="total-row">
+            <td>TOTAL</td>
+            <td>AED 65,000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul class="bullet-list bold-items" style="margin-top: 4mm;">
+        <li>Benefits – 1.5 Years TRC (renewable for 3 years)</li>
+        <li>PR application after 2 years of stay inside the country</li>
+        <li>Family sponsorship</li>
+        <li>Kids’ medical coverage (sponsored by Government)</li>
+        <li>Educational fee (equivalent to local citizen)</li>
+        <li>Access to 100+ countries with on-arrival visa</li>
+        <li>Ownership status in the Temporary Residence Card</li>
+        <li>Lawyer of Millennium Advisory will assist inside the country to complete the PR application</li>
+        <li>Support with local Fiscal Representative</li>
+        <li>Property (local) address proof validity for 1 year for courier dispatch</li>
+        <li>Company establishment (manpower recruitment)</li>
+        <li>Temporary residence card of employees</li>
+        <li>Work permit issuance of employees</li>
+        <li>Investment strategies or relocation from Portugal to other parts</li>
+      </ul>
+    </main>
+
+    <footer class="footer">
+      <div class="accent-bar"><span class="bar-red"></span><span class="bar-blue"></span></div>
+      <div>
+        +971 4 263 9065 <span class="sep">|</span>
+        <a href="mailto:info@millenniumadvisoryservices.com">info@millenniumadvisoryservices.com</a>
+      </div>
+      <div>
+        205, Hilal Bin Taraf Building, Al Wasl, Dubai, U.A.E. <span class="sep">|</span>
+        <a href="https://www.millenniumadvisoryservices.com">www.millenniumadvisoryservices.com</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <section class="page">
+    <header class="header">
+      <img src="../assets/logo.png" alt="Millennium Advisory" class="header-logo" />
+      <div class="accent-bar"><span class="bar-red"></span><span class="bar-blue"></span></div>
+    </header>
+
+    <div class="watermark"><img src="../assets/logo.png" alt="" /></div>
+
+    <main class="content">
+      <!-- Visit Visa Europe -->
+      <h2 class="section-title first">Visit Visa Europe (All Schengen Zone)</h2>
+
+      <ul class="meta-list">
+        <li>Time frame: 2 Months (Appointment within 15–25 days)</li>
+        <li>Total fee: AED 1,120</li>
+        <li>No. of instalments: 1</li>
+      </ul>
+
+      <table class="pricing-table centered">
+        <thead>
+          <tr>
+            <th>INSTALMENTS</th>
+            <th>PRICE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Registration Amount</td>
+            <td>AED 1,120</td>
+          </tr>
+          <tr class="total-row">
+            <td>TOTAL</td>
+            <td>AED 1,120</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul class="bullet-list bold-items">
+        <li>Schengen application form assistance</li>
+        <li>Submission of the application and payment through e-portals to avoid queues at VFS</li>
+        <li>2-week processing time frame from the Embassy office based in Abu Dhabi</li>
+        <li>All applications will be sent after VFS appointment to the Abu Dhabi consulate for processing</li>
+        <li>VIP slot reservations and priority arrival</li>
+        <li>Assistance of a staff member waiting outside until you finish the appointment for any urgent requirement</li>
+        <li>All original reservations from MILLENNIUM ADVISORY (Tickets / Hotel / Sightseeing visits inside Europe)</li>
+        <li>All reservations from Booking.com as a partner channel</li>
+        <li>Itinerary declaration and re-appeal assistance</li>
+      </ul>
+
+      <div class="section-spacer"></div>
+
+      <!-- Visit Visa NZ / AU / CA / USA / UK -->
+      <h2 class="section-title">Visit Visa<br />New Zealand / Australia / Canada / USA / UK</h2>
+
+      <ul class="meta-list">
+        <li>Time frame: 2 Months (Appointment within 15–25 days)</li>
+        <li>Total fee: AED 3,550</li>
+        <li>No. of instalments: 1</li>
+      </ul>
+
+      <table class="pricing-table centered">
+        <thead>
+          <tr>
+            <th>INSTALMENTS</th>
+            <th>PRICE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Registration Amount</td>
+            <td>AED 3,550</td>
+          </tr>
+          <tr class="total-row">
+            <td>TOTAL</td>
+            <td>AED 3,550</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul class="bullet-list bold-items">
+        <li>3–6 weeks processing time frame from the Embassy office based in Abu Dhabi</li>
+        <li>All applications will be sent after VFS appointment to the Abu Dhabi consulate for processing</li>
+        <li>VIP slot reservations and priority arrival</li>
+        <li>Assistance of a staff member waiting outside until you finish the appointment for any urgent requirement</li>
+        <li>All original reservations from MILLENNIUM ADVISORY (Tickets / Hotel / Sightseeing visits inside the country)</li>
+        <li>All reservations from Booking.com as a partner channel</li>
+        <li>Itinerary declaration and re-appeal assistance</li>
+        <li>Invitation letter from sponsors</li>
+        <li>Bank statement assistance</li>
+        <li>Local address for stay</li>
+        <li>Ties from home and destination country</li>
+      </ul>
+    </main>
+
+    <footer class="footer">
+      <div class="accent-bar"><span class="bar-red"></span><span class="bar-blue"></span></div>
+      <div>
+        +971 4 263 9065 <span class="sep">|</span>
+        <a href="mailto:info@millenniumadvisoryservices.com">info@millenniumadvisoryservices.com</a>
+      </div>
+      <div>
+        205, Hilal Bin Taraf Building, Al Wasl, Dubai, U.A.E. <span class="sep">|</span>
+        <a href="https://www.millenniumadvisoryservices.com">www.millenniumadvisoryservices.com</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <section class="page">
+    <header class="header">
+      <img src="../assets/logo.png" alt="Millennium Advisory" class="header-logo" />
+      <div class="accent-bar"><span class="bar-red"></span><span class="bar-blue"></span></div>
+    </header>
+
+    <div class="watermark"><img src="../assets/logo.png" alt="" /></div>
+
+    <main class="content">
+      <!-- Student Visa Alpha Package -->
+      <h2 class="section-title first">Student Visa Alpha Package</h2>
+
+      <ul class="meta-list">
+        <li>Time frame: 2 Months</li>
+        <li>Total fee: AED 7,350 (Including VAT)</li>
+        <li>No. of instalments: 3</li>
+      </ul>
+
+      <table class="pricing-table centered">
+        <thead>
+          <tr>
+            <th>INSTALMENTS</th>
+            <th>PRICE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Registration Amount</td>
+            <td>Free assessment / document reframing</td>
+          </tr>
+          <tr>
+            <td>Profile Reframing / Course Options</td>
+            <td>AED 3,675</td>
+          </tr>
+          <tr>
+            <td>Visa Approval</td>
+            <td>AED 3,675</td>
+          </tr>
+          <tr class="total-row">
+            <td>TOTAL</td>
+            <td>AED 7,350</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-spacer"></div>
+
+      <!-- Student Visa Titan Package -->
+      <h2 class="section-title">Student Visa (Fast Student Stream) Titan Package</h2>
+
+      <ul class="meta-list">
+        <li>Time frame: 4–5 Weeks</li>
+        <li>Total fee: AED 10,267</li>
+        <li>No. of instalments: 3</li>
+      </ul>
+
+      <table class="pricing-table left-aligned">
+        <thead>
+          <tr>
+            <th>INSTALMENTS</th>
+            <th>PRICE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Registration Amount</td>
+            <td>Free assessment / document reframing</td>
+          </tr>
+          <tr>
+            <td>Profile Reframing / Course Options / MOHRE Offer Letter</td>
+            <td>AED 3,885</td>
+          </tr>
+          <tr>
+            <td>Visa Approval</td>
+            <td>AED 6,382</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total</td>
+            <td>AED 10,267</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="info-line">
+        <strong>Benefits – 2 years Employment ID, job interview assistance, room / accommodation assistance.</strong>
+      </p>
+
+      <div class="section-spacer"></div>
+
+      <!-- Student Visa Daytona Package -->
+      <h2 class="section-title">Student Visa (Frill Student Stream) Daytona Package</h2>
+
+      <ul class="meta-list">
+        <li>Time frame: 3–4 Weeks</li>
+        <li>Total fee: AED 15,175</li>
+        <li>No. of instalments: 5</li>
+      </ul>
+
+      <table class="pricing-table left-aligned">
+        <thead>
+          <tr>
+            <th>INSTALMENTS</th>
+            <th>PRICE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Registration Amount</td>
+            <td>Free assessment / document reframing</td>
+          </tr>
+          <tr>
+            <td>Profile Reframing / Course Options / MOHRE Offer Letter</td>
+            <td>AED 3,885</td>
+          </tr>
+          <tr>
+            <td>Accommodation Pictures and Booking</td>
+            <td>AED 3,885</td>
+          </tr>
+          <tr>
+            <td>Visa Approval</td>
+            <td>AED 3,885</td>
+          </tr>
+          <tr>
+            <td>Post Arrival (Airport Pickup)</td>
+            <td>AED 3,520</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total</td>
+            <td>AED 15,175</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="info-line">
+        <strong>Benefits – 1-month housing assistance, visa in 7 days, airport pickup, job placement with internship stipends.</strong>
+      </p>
+    </main>
+
+    <footer class="footer">
+      <div class="accent-bar"><span class="bar-red"></span><span class="bar-blue"></span></div>
+      <div>
+        +971 4 263 9065 <span class="sep">|</span>
+        <a href="mailto:info@millenniumadvisoryservices.com">info@millenniumadvisoryservices.com</a>
+      </div>
+      <div>
+        205, Hilal Bin Taraf Building, Al Wasl, Dubai, U.A.E. <span class="sep">|</span>
+        <a href="https://www.millenniumadvisoryservices.com">www.millenniumadvisoryservices.com</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 5 ==================== -->
+  <section class="page">
+    <header class="header">
+      <img src="../assets/logo.png" alt="Millennium Advisory" class="header-logo" />
+      <div class="accent-bar"><span class="bar-red"></span><span class="bar-blue"></span></div>
+    </header>
+
+    <div class="watermark"><img src="../assets/logo.png" alt="" /></div>
+
+    <main class="content">
+      <!-- Albania Work Permit (Updated to Euros) -->
+      <h2 class="section-title first">Albania Work Permit</h2>
+
+      <ul class="meta-list">
+        <li>Time frame: 3–4 Weeks</li>
+        <li>Total fee: €3,800</li>
+        <li>No. of instalments: 4</li>
+      </ul>
+
+      <table class="pricing-table left-aligned">
+        <thead>
+          <tr>
+            <th>INSTALMENTS</th>
+            <th>PRICE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Registration Amount</td>
+            <td>Free assessment / document reframing</td>
+          </tr>
+          <tr>
+            <td>Offer Letter</td>
+            <td>€975</td>
+          </tr>
+          <tr>
+            <td>Job Offer Approval / Work Permit</td>
+            <td>€1,475</td>
+          </tr>
+          <tr>
+            <td>Visa Approval (e-Visa)</td>
+            <td>€975</td>
+          </tr>
+          <tr>
+            <td>Post Arrival (Airport Pickup)</td>
+            <td>€375</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total</td>
+            <td>€3,800</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="benefits-heading">Benefits:</div>
+      <ul class="bullet-list bold-items">
+        <li>5-star hotels and restaurants workplace</li>
+        <li>5-star accommodations and resorts</li>
+        <li>3 meals per day at work</li>
+        <li>3-week visa processing</li>
+        <li>PR application filing after 3 years</li>
+        <li>Residency and European access</li>
+        <li>Lawyers’ assistance within the country for any application enrolments to the Embassy of Albania</li>
+        <li>Visa-free or visa-on-arrival access to over 120 countries</li>
+      </ul>
+
+      <div class="section-spacer"></div>
+
+      <!-- Poland Work Permit (New) -->
+      <h2 class="section-title">Poland Work Permit</h2>
+
+      <ul class="meta-list">
+        <li>Time frame: 1-Year Contract (Renewable)</li>
+        <li>Processing Duration: 4–6 Months</li>
+        <li>Total fee: €3,500</li>
+        <li>No. of instalments: 3</li>
+      </ul>
+
+      <table class="pricing-table left-aligned">
+        <thead>
+          <tr>
+            <th>INSTALMENTS</th>
+            <th>PRICE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Registration Amount</td>
+            <td>Free assessment / document reframing</td>
+          </tr>
+          <tr>
+            <td>First Instalment (Agreement Sign-Up)</td>
+            <td>€1,200</td>
+          </tr>
+          <tr>
+            <td>Second Instalment (On Work Permit)</td>
+            <td>€500</td>
+          </tr>
+          <tr>
+            <td>Last Instalment (On Visa Stamping)</td>
+            <td>€1,800</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total</td>
+            <td>€3,500</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="info-line">
+        <strong>Type of Job Vacancies: Warehouse &amp; Logistics / Manufacturing / Construction / Hospitality / General Workers</strong>
+      </p>
+      <p class="info-line">
+        <strong>Salary Range: €1,200 to €2,000 per month. The final salary will depend on the candidate’s experience and qualifications.</strong>
+      </p>
+
+      <div class="benefits-heading">Benefits:</div>
+      <ul class="bullet-list bold-items">
+        <li>National Type-D Work Visa with Schengen travel access</li>
+        <li>Official Polish Work Permit and employment contract</li>
+        <li>Temporary Residence Card (TRC) eligibility after arrival</li>
+        <li>Complete documentation, Embassy appointment and filing assistance</li>
+        <li>Post-arrival guidance and local support</li>
+      </ul>
+    </main>
+
+    <footer class="footer">
+      <div class="accent-bar"><span class="bar-red"></span><span class="bar-blue"></span></div>
+      <div>
+        +971 4 263 9065 <span class="sep">|</span>
+        <a href="mailto:info@millenniumadvisoryservices.com">info@millenniumadvisoryservices.com</a>
+      </div>
+      <div>
+        205, Hilal Bin Taraf Building, Al Wasl, Dubai, U.A.E. <span class="sep">|</span>
+        <a href="https://www.millenniumadvisoryservices.com">www.millenniumadvisoryservices.com</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 6 ==================== -->
+  <section class="page">
+    <header class="header">
+      <img src="../assets/logo.png" alt="Millennium Advisory" class="header-logo" />
+      <div class="accent-bar"><span class="bar-red"></span><span class="bar-blue"></span></div>
+    </header>
+
+    <div class="watermark"><img src="../assets/logo.png" alt="" /></div>
+
+    <main class="content">
+      <!-- Canada Permanent Residency -->
+      <h2 class="section-title first">Canada Permanent Residency</h2>
+
+      <ul class="meta-list">
+        <li>Time frame: 12–16 Months</li>
+        <li>Total fee: AED 30,000 (One-time payment: <strong>AED 28,500</strong>)</li>
+        <li>No. of instalments: 4</li>
+      </ul>
+
+      <table class="pricing-table left-aligned">
+        <thead>
+          <tr>
+            <th>INSTALMENTS</th>
+            <th>PRICE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Registration Amount</td>
+            <td>Free assessment / document reframing</td>
+          </tr>
+          <tr>
+            <td>Profile Reframing / CRS Calculations and Eligibility</td>
+            <td>AED 7,450</td>
+          </tr>
+          <tr>
+            <td>Filing Application in the IRCC Portal</td>
+            <td>AED 7,885</td>
+          </tr>
+          <tr>
+            <td>Application Submission</td>
+            <td>AED 7,885</td>
+          </tr>
+          <tr>
+            <td>ITA Approval for Nomination + Visa Approval</td>
+            <td>AED 6,780</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total</td>
+            <td>AED 30,000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="benefits-heading">Benefits:</div>
+      <ul class="bullet-list bold-items">
+        <li>IRCC submissions</li>
+        <li>Toronto / Prince Edward Island / Saskatchewan nominations programme</li>
+        <li>Job Bank assistance</li>
+        <li>Atlantic nomination program application filing</li>
+        <li>Invitation to Apply (ITA) for Permanent Residency</li>
+        <li>Visa filing through local Canadian lawyer</li>
+        <li>Lawyers’ assistance within the country for any application enrolments to the Embassy of Canada</li>
+        <li>Post-arrival assistance of airport pickup and drop-off to their location</li>
+        <li>Finding local accommodation in Canada</li>
+        <li>Local address for document courier</li>
+      </ul>
+    </main>
+
+    <footer class="footer">
+      <div class="accent-bar"><span class="bar-red"></span><span class="bar-blue"></span></div>
+      <div>
+        +971 4 263 9065 <span class="sep">|</span>
+        <a href="mailto:info@millenniumadvisoryservices.com">info@millenniumadvisoryservices.com</a>
+      </div>
+      <div>
+        205, Hilal Bin Taraf Building, Al Wasl, Dubai, U.A.E. <span class="sep">|</span>
+        <a href="https://www.millenniumadvisoryservices.com">www.millenniumadvisoryservices.com</a>
+      </div>
+    </footer>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poland Work Permit — Millennium Advisory</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    :root {
+      --navy-900: #0d2144;
+      --navy-800: #143266;
+      --blue-brand: #1e4d9b;
+      --crimson: #b81d3a;
+      --crimson-soft: #fdf2f4;
+      --blue-soft: #f0f5fc;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f8fafc;
+      --white: #ffffff;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e2e8f0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      font-size: 9.5pt;
+      line-height: 1.45;
+    }
+
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      margin: 10mm auto;
+      background: var(--white);
+      box-shadow: 0 10px 30px rgba(13, 33, 68, 0.14);
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    @media print {
+      html, body {
+        background: var(--white);
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* ==================== PAGE 1 HERO ==================== */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #0b1c3a 0%, #143266 65%, #1b448a 100%);
+      color: var(--white);
+      padding: 11mm 16mm 14mm 16mm;
+      overflow: hidden;
+    }
+
+    /* Subtle geometric accent lines in hero */
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -30mm;
+      right: -25mm;
+      width: 95mm;
+      height: 95mm;
+      border-radius: 50%;
+      border: 14mm solid rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -18mm;
+      right: 18mm;
+      width: 55mm;
+      height: 55mm;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184, 29, 58, 0.25) 0%, rgba(184, 29, 58, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7mm;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-pill {
+      background: var(--white);
+      padding: 2.2mm 4.5mm;
+      border-radius: 2mm;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .logo-pill img {
+      height: 11.5mm;
+      width: auto;
+      display: block;
+    }
+
+    .hero-tag {
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+      border: 0.75pt solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1.5mm 3.5mm;
+      border-radius: 10mm;
+    }
+
+    .hero-main {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 2mm;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #fca5a5;
+      margin-bottom: 1.8mm;
+    }
+
+    .flag-dot {
+      display: inline-block;
+      width: 5mm;
+      height: 3.4mm;
+      border-radius: 0.5mm;
+      background: linear-gradient(to bottom, #ffffff 50%, #dc143c 50%);
+      border: 0.3pt solid rgba(255, 255, 255, 0.4);
+    }
+
+    .hero h1 {
+      margin: 0 0 2mm 0;
+      font-size: 26pt;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.08;
+      color: var(--white);
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 10.5pt;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 145mm;
+    }
+
+    .brand-stripe {
+      display: flex;
+      height: 1.6mm;
+      width: 100%;
+    }
+
+    .brand-stripe .s-red {
+      width: 34%;
+      background: var(--crimson);
+    }
+
+    .brand-stripe .s-blue {
+      width: 66%;
+      background: var(--blue-brand);
+    }
+
+    /* Key Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3mm;
+      margin: -6.5mm 16mm 5.5mm 16mm;
+      position: relative;
+      z-index: 3;
+    }
+
+    .metric-card {
+      background: var(--white);
+      border: 0.75pt solid var(--slate-200);
+      border-top: 2pt solid var(--blue-brand);
+      border-radius: 2mm;
+      padding: 2.8mm 3.2mm;
+      box-shadow: 0 3px 10px rgba(13, 33, 68, 0.08);
+    }
+
+    .metric-card.accent {
+      border-top-color: var(--crimson);
+    }
+
+    .metric-label {
+      font-size: 7pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--slate-500);
+      margin-bottom: 0.8mm;
+    }
+
+    .metric-value {
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.15;
+    }
+
+    .metric-card.accent .metric-value {
+      color: var(--crimson);
+    }
+
+    .metric-note {
+      font-size: 7.2pt;
+      color: var(--slate-500);
+      margin-top: 0.5mm;
+    }
+
+    /* Page Body Wrapper */
+    .body-wrap {
+      padding: 0 16mm 22mm 16mm;
+    }
+
+    /* Intro Callout */
+    .intro-box {
+      background: var(--slate-100);
+      border-left: 2.5pt solid var(--crimson);
+      border-radius: 0 2mm 2mm 0;
+      padding: 3mm 4.2mm;
+      margin-bottom: 4.2mm;
+    }
+
+    .intro-box p {
+      margin: 0 0 2mm 0;
+      font-size: 9.2pt;
+      color: var(--slate-700);
+      line-height: 1.44;
+    }
+
+    .intro-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      margin: 0 0 3.2mm 0;
+    }
+
+    .sec-head .sec-bar {
+      width: 1.4mm;
+      height: 5mm;
+      border-radius: 1mm;
+      background: var(--crimson);
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+
+    .sec-head .sec-line {
+      flex: 1;
+      height: 0.6pt;
+      background: var(--slate-200);
+    }
+
+    /* Why Poland 3x2 Grid */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.8mm;
+      margin-bottom: 6mm;
+    }
+
+    .why-card {
+      background: var(--white);
+      border: 0.75pt solid var(--slate-200);
+      border-radius: 2mm;
+      padding: 2.8mm 3.2mm;
+    }
+
+    .why-card-top {
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+      margin-bottom: 1mm;
+    }
+
+    .why-num {
+      width: 5.2mm;
+      height: 5.2mm;
+      border-radius: 1.2mm;
+      background: var(--blue-soft);
+      color: var(--blue-brand);
+      font-size: 7.5pt;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .why-title {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.2;
+    }
+
+    .why-desc {
+      font-size: 8pt;
+      color: var(--slate-500);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    /* Professions Categorized Grid */
+    .prof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3mm;
+    }
+
+    .prof-col {
+      background: var(--slate-100);
+      border: 0.75pt solid var(--slate-200);
+      border-radius: 2mm;
+      padding: 3.2mm 3.5mm;
+    }
+
+    .prof-col-title {
+      font-size: 8.2pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--blue-brand);
+      padding-bottom: 1.8mm;
+      margin: 0 0 2mm 0;
+      border-bottom: 0.75pt solid var(--slate-200);
+    }
+
+    .prof-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .prof-list li {
+      position: relative;
+      padding-left: 3.8mm;
+      font-size: 8.8pt;
+      font-weight: 500;
+      color: var(--slate-700);
+      margin-bottom: 1.25mm;
+      line-height: 1.3;
+    }
+
+    .prof-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .prof-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.7mm;
+      width: 1.6mm;
+      height: 1.6mm;
+      border-radius: 50%;
+      background: var(--crimson);
+    }
+
+    /* ==================== PAGE 2 RUNNING HEADER ==================== */
+    .page2-header {
+      padding: 8mm 16mm 0 16mm;
+      margin-bottom: 4.5mm;
+    }
+
+    .page2-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5mm;
+    }
+
+    .page2-logo {
+      height: 12mm;
+      width: auto;
+      display: block;
+    }
+
+    .page2-meta {
+      text-align: right;
+    }
+
+    .page2-meta-title {
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--navy-900);
+      text-transform: uppercase;
+    }
+
+    .page2-meta-sub {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: var(--slate-500);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    /* Salary Banner */
+    .salary-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5mm;
+      background: linear-gradient(90deg, #f0f5fc 0%, #f8fafc 100%);
+      border: 0.75pt solid #cbd5e1;
+      border-left: 3pt solid var(--blue-brand);
+      border-radius: 2mm;
+      padding: 3mm 4.2mm;
+      margin-bottom: 4.2mm;
+    }
+
+    .salary-left {
+      flex: 1;
+    }
+
+    .salary-kicker {
+      font-size: 7.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--blue-brand);
+      margin-bottom: 0.8mm;
+    }
+
+    .salary-text {
+      margin: 0;
+      font-size: 9.3pt;
+      color: var(--slate-700);
+      line-height: 1.4;
+    }
+
+    .salary-text strong {
+      color: var(--navy-900);
+    }
+
+    .salary-badge {
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 2.8mm 4.5mm;
+      border-radius: 2mm;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .salary-badge .sb-main {
+      font-size: 12.5pt;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .salary-badge .sb-sub {
+      font-size: 7pt;
+      color: rgba(255, 255, 255, 0.78);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-top: 0.5mm;
+    }
+
+    /* Benefits 2-Column Cards (TRC & PRC) */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+      margin-bottom: 4.5mm;
+    }
+
+    .benefit-card {
+      border: 0.75pt solid var(--slate-200);
+      border-radius: 2.2mm;
+      overflow: hidden;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .benefit-card-head {
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 2.5mm 3.8mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .benefit-card.prc .benefit-card-head {
+      background: var(--crimson);
+    }
+
+    .benefit-card-head h3 {
+      margin: 0;
+      font-size: 9.8pt;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .benefit-pill {
+      font-size: 7pt;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.8mm 2.2mm;
+      border-radius: 10mm;
+      white-space: nowrap;
+    }
+
+    .benefit-card-body {
+      padding: 2.8mm 3.8mm;
+      flex: 1;
+    }
+
+    .benefit-lead {
+      font-size: 8.3pt;
+      color: var(--slate-500);
+      margin: 0 0 2mm 0;
+      line-height: 1.35;
+      padding-bottom: 1.8mm;
+      border-bottom: 0.6pt solid var(--slate-200);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 4.2mm;
+      font-size: 8.4pt;
+      color: var(--slate-700);
+      margin-bottom: 1.2mm;
+      line-height: 1.32;
+    }
+
+    .check-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 800;
+      color: var(--blue-brand);
+      font-size: 8.5pt;
+    }
+
+    .benefit-card.prc .check-list li::before {
+      color: var(--crimson);
+    }
+
+    /* Fee Structure Table */
+    .fee-box {
+      border: 0.85pt solid #cbd5e1;
+      border-radius: 2.2mm;
+      overflow: hidden;
+      margin-bottom: 3.5mm;
+    }
+
+    .fee-banner {
+      background: linear-gradient(90deg, #0d2144 0%, #1a3f7d 100%);
+      color: var(--white);
+      padding: 2.6mm 4.2mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fee-banner-title {
+      font-size: 10pt;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .fee-banner-sub {
+      font-size: 7.8pt;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .fee-banner-total {
+      background: var(--crimson);
+      color: var(--white);
+      font-size: 12pt;
+      font-weight: 800;
+      padding: 1.4mm 4mm;
+      border-radius: 1.5mm;
+      letter-spacing: 0.3px;
+    }
+
+    table.fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+    }
+
+    table.fee-table thead th {
+      background: var(--slate-100);
+      color: var(--slate-500);
+      font-size: 7.4pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      text-align: left;
+      padding: 1.8mm 4.2mm;
+      border-bottom: 0.75pt solid var(--slate-200);
+    }
+
+    table.fee-table thead th:last-child {
+      text-align: right;
+    }
+
+    table.fee-table tbody td {
+      padding: 2mm 4.2mm;
+      border-bottom: 0.6pt solid var(--slate-200);
+      color: var(--slate-700);
+      vertical-align: middle;
+    }
+
+    table.fee-table tbody td:first-child {
+      font-weight: 700;
+      color: var(--navy-900);
+      width: 34%;
+    }
+
+    table.fee-table tbody td:last-child {
+      text-align: right;
+      font-weight: 800;
+      color: var(--navy-900);
+      font-variant-numeric: tabular-nums;
+      width: 22%;
+    }
+
+    table.fee-table tbody tr.free-row td:last-child {
+      color: #15803d;
+    }
+
+    table.fee-table tbody tr.total-row {
+      background: var(--blue-soft);
+    }
+
+    table.fee-table tbody tr.total-row td {
+      border-bottom: none;
+      font-weight: 800;
+      font-size: 9.8pt;
+      color: var(--navy-900);
+      padding: 2.4mm 4.2mm;
+    }
+
+    table.fee-table tbody tr.total-row td:last-child {
+      color: var(--crimson);
+      font-size: 11pt;
+    }
+
+    /* Other Expenses Box */
+    .expenses-bar {
+      background: var(--crimson-soft);
+      border: 0.75pt solid #f5c2cb;
+      border-radius: 2mm;
+      padding: 2.5mm 4.2mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4mm;
+      margin-bottom: 3.5mm;
+    }
+
+    .expenses-label {
+      font-size: 8.5pt;
+      font-weight: 800;
+      color: var(--crimson);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .expenses-note {
+      font-size: 7.5pt;
+      font-weight: 500;
+      color: var(--slate-500);
+      text-transform: none;
+      letter-spacing: 0;
+      display: block;
+    }
+
+    .expenses-pills {
+      display: flex;
+      gap: 2.5mm;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .expense-pill {
+      background: var(--white);
+      border: 0.6pt solid #e5b3bc;
+      color: var(--slate-900);
+      font-size: 8.3pt;
+      font-weight: 600;
+      padding: 1.2mm 3.2mm;
+      border-radius: 10mm;
+    }
+
+    /* CTA Box */
+    .cta-box {
+      background: var(--slate-100);
+      border: 0.75pt solid var(--slate-200);
+      border-radius: 2mm;
+      padding: 2.8mm 4.2mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4mm;
+    }
+
+    .cta-title {
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin: 0 0 0.5mm 0;
+    }
+
+    .cta-desc {
+      font-size: 8.2pt;
+      color: var(--slate-500);
+      margin: 0;
+    }
+
+    .cta-contact {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .cta-phone {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: var(--crimson);
+      line-height: 1.2;
+    }
+
+    .cta-web {
+      font-size: 8pt;
+      font-weight: 600;
+      color: var(--blue-brand);
+    }
+
+    /* ==================== FOOTER ==================== */
+    .footer {
+      position: absolute;
+      bottom: 8.5mm;
+      left: 16mm;
+      right: 16mm;
+    }
+
+    .footer .brand-stripe {
+      height: 1mm;
+      margin-bottom: 2.2mm;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 7.8pt;
+      color: var(--slate-500);
+      line-height: 1.4;
+    }
+
+    .footer-row a {
+      color: var(--blue-brand);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-page {
+      font-weight: 700;
+      color: var(--navy-900);
+      font-size: 7.8pt;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <section class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="logo-pill">
+          <img src="../assets/logo.png" alt="Millennium Advisory" />
+        </div>
+        <div class="hero-tag">European Work Migration</div>
+      </div>
+
+      <div class="hero-main">
+        <div class="hero-eyebrow">
+          <span class="flag-dot"></span>
+          Republic of Poland · EU &amp; Schengen Member State
+        </div>
+        <h1>POLAND WORK PERMIT</h1>
+        <p class="hero-sub">
+          An accessible, affordable European career pathway offering EU-standard education, healthcare, family sponsorship, and long-term residency.
+        </p>
+      </div>
+    </header>
+    <div class="brand-stripe"><span class="s-red"></span><span class="s-blue"></span></div>
+
+    <!-- Key Highlights Strip -->
+    <div class="metrics-strip">
+      <div class="metric-card">
+        <div class="metric-label">Processing Time</div>
+        <div class="metric-value">4 – 6 Months</div>
+        <div class="metric-note">End-to-end filing</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Starting Salary</div>
+        <div class="metric-value">5,000+ PLN</div>
+        <div class="metric-note">Or 20–30% hike</div>
+      </div>
+      <div class="metric-card accent">
+        <div class="metric-label">Total Program Fee</div>
+        <div class="metric-value">€3,500</div>
+        <div class="metric-note">3 flexible instalments</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Residency Track</div>
+        <div class="metric-value">TRC → PRC</div>
+        <div class="metric-note">1–3 yrs → 10-yr PR</div>
+      </div>
+    </div>
+
+    <main class="body-wrap">
+      <!-- Executive Intro -->
+      <div class="intro-box">
+        <p>
+          Poland offers one of the lowest costs of living among all European Union countries while delivering EU-standard free public education, comprehensive healthcare, retirement and pension plans, and valuable family benefits. English-speaking professionals are held in high regard by employers across Poland.
+        </p>
+        <p>
+          Polish immigration is one of the most sought-after European pathways today—more accessible and affordable than most other EU destinations, leading to abundant career opportunities and long-term residency in Europe.
+        </p>
+      </div>
+
+      <!-- Why Poland -->
+      <div class="sec-head">
+        <span class="sec-bar"></span>
+        <h2>Why Choose Poland?</h2>
+        <span class="sec-line"></span>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-card-top">
+            <span class="why-num">01</span>
+            <div class="why-title">Growing Economy</div>
+          </div>
+          <p class="why-desc">One of Europe’s most resilient, fast-expanding economies with steady industrial and commercial growth.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-card-top">
+            <span class="why-num">02</span>
+            <div class="why-title">Strong Job Market</div>
+          </div>
+          <p class="why-desc">High demand for skilled trades, logistics, management, and English-speaking international talent.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-card-top">
+            <span class="why-num">03</span>
+            <div class="why-title">Affordable Cost of Living</div>
+          </div>
+          <p class="why-desc">Lowest cost of living in the EU, allowing professionals and families to save more each month.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-card-top">
+            <span class="why-num">04</span>
+            <div class="why-title">High Quality of Life</div>
+          </div>
+          <p class="why-desc">Safe, modern European cities with reliable public healthcare, transit, and family-friendly communities.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-card-top">
+            <span class="why-num">05</span>
+            <div class="why-title">Education &amp; Innovation</div>
+          </div>
+          <p class="why-desc">EU-standard free schooling for children and internationally recognized higher education institutions.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-card-top">
+            <span class="why-num">06</span>
+            <div class="why-title">Work-Life Balance</div>
+          </div>
+          <p class="why-desc">Progressive European labour protections, structured working hours, and generous paid leave.</p>
+        </div>
+      </div>
+
+      <!-- Available Professions -->
+      <div class="sec-head">
+        <span class="sec-bar"></span>
+        <h2>Available Professions</h2>
+        <span class="sec-line"></span>
+      </div>
+
+      <div class="prof-grid">
+        <div class="prof-col">
+          <h3 class="prof-col-title">Skilled Trades &amp; Technical</h3>
+          <ul class="prof-list">
+            <li>Electricians</li>
+            <li>Plumbers</li>
+            <li>Welders</li>
+            <li>Painters</li>
+          </ul>
+        </div>
+
+        <div class="prof-col">
+          <h3 class="prof-col-title">Logistics &amp; Operations</h3>
+          <ul class="prof-list">
+            <li>Drivers</li>
+            <li>Warehouse Workers</li>
+            <li>Logistics Staff</li>
+            <li>Store Keepers</li>
+            <li>Packaging</li>
+            <li>Package Labelling</li>
+            <li>Fruit Pickers</li>
+          </ul>
+        </div>
+
+        <div class="prof-col">
+          <h3 class="prof-col-title">Management, Finance &amp; Support</h3>
+          <ul class="prof-list">
+            <li>Managers</li>
+            <li>Supervisors</li>
+            <li>Team Leaders</li>
+            <li>Accountants</li>
+            <li>Cashiers</li>
+            <li>Other Helping Assistants</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="brand-stripe"><span class="s-red"></span><span class="s-blue"></span></div>
+      <div class="footer-row">
+        <div>
+          <strong>Tel:</strong> +971 4 263 9065 &nbsp;|&nbsp;
+          <strong>Email:</strong> <a href="mailto:info@millenniumadvisoryservices.com">info@millenniumadvisoryservices.com</a> &nbsp;|&nbsp;
+          <a href="https://www.millenniumadvisoryservices.com">www.millenniumadvisoryservices.com</a><br />
+          205, Hilal Bin Taraf Building, Al Wasl, Sheikh Zayed Road, Dubai, United Arab Emirates
+        </div>
+        <div class="footer-page">Page 1 of 2</div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <section class="page">
+    <header class="page2-header">
+      <div class="page2-header-row">
+        <img src="../assets/logo.png" alt="Millennium Advisory" class="page2-logo" />
+        <div class="page2-meta">
+          <div class="page2-meta-title">Poland Work Permit</div>
+          <div class="page2-meta-sub">Salary · Residency Benefits · Fee Structure</div>
+        </div>
+      </div>
+      <div class="brand-stripe"><span class="s-red"></span><span class="s-blue"></span></div>
+    </header>
+
+    <main class="body-wrap">
+      <!-- Salary Highlight -->
+      <div class="salary-banner">
+        <div class="salary-left">
+          <div class="salary-kicker">Expected Compensation</div>
+          <p class="salary-text">
+            Salaries start from <strong>5,000 PLN (Polish Zloty) per month</strong> based on experience and qualifications, or approximately <strong>20%–30% higher</strong> than your current salary.
+          </p>
+        </div>
+        <div class="salary-badge">
+          <div class="sb-main">5,000+ PLN</div>
+          <div class="sb-sub">Starting Monthly</div>
+        </div>
+      </div>
+
+      <!-- Benefits of Obtaining the Work Permit -->
+      <div class="sec-head">
+        <span class="sec-bar"></span>
+        <h2>Benefits of Obtaining the Work Permit</h2>
+        <span class="sec-line"></span>
+      </div>
+
+      <div class="benefits-grid">
+        <!-- TRC Card -->
+        <div class="benefit-card">
+          <div class="benefit-card-head">
+            <h3>Temporary Residency Card (TRC)</h3>
+            <span class="benefit-pill">1–3 Years · Renewable</span>
+          </div>
+          <div class="benefit-card-body">
+            <p class="benefit-lead">
+              Required for foreign nationals staying in Poland for more than 3 months. Valid for 1–3 years and renewable depending on employment and terms of stay.
+            </p>
+            <ul class="check-list">
+              <li>Spouse and children may join you in Poland as dependents</li>
+              <li>Free public healthcare for employees and dependents aged 18 and below</li>
+              <li>Free public education for children aged 18 and below</li>
+              <li>Monthly childcare benefits of approximately <strong>PLN 500 or more</strong></li>
+              <li>Child born in Poland receives automatic citizenship</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- PRC Card -->
+        <div class="benefit-card prc">
+          <div class="benefit-card-head">
+            <h3>Permanent Residency Card (PRC)</h3>
+            <span class="benefit-pill">10 Years · After 5 Yrs</span>
+          </div>
+          <div class="benefit-card-body">
+            <p class="benefit-lead">
+              Foreign residents who have stayed in Poland for at least 5 years with stable employment and accommodation may apply for a PRC valid for 10 years.
+            </p>
+            <ul class="check-list">
+              <li>Right to establish and operate your own company in Poland</li>
+              <li>Receive subsidized tuition rates at Polish universities</li>
+              <li>Eligible to apply for Polish &amp; EU citizenship in the future</li>
+              <li>Long-term security and unrestricted access to the Polish labour market</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Processing Fee Options -->
+      <div class="sec-head">
+        <span class="sec-bar"></span>
+        <h2>Millennium Advisory’s Processing Fee &amp; Instalment Plan</h2>
+        <span class="sec-line"></span>
+      </div>
+
+      <div class="fee-box">
+        <div class="fee-banner">
+          <div>
+            <div class="fee-banner-title">Poland Work Permit Package</div>
+            <div class="fee-banner-sub">3 Flexible Milestone Instalments · Free Initial Assessment</div>
+          </div>
+          <div class="fee-banner-total">€3,500 Total</div>
+        </div>
+
+        <table class="fee-table">
+          <thead>
+            <tr>
+              <th>Instalment Stage</th>
+              <th>Milestone / Description</th>
+              <th>Amount (EUR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="free-row">
+              <td>Registration Amount</td>
+              <td>Free eligibility assessment &amp; document reframing</td>
+              <td>FREE</td>
+            </tr>
+            <tr>
+              <td>First Instalment</td>
+              <td>Payable upon Agreement Sign-Up</td>
+              <td>€1,200</td>
+            </tr>
+            <tr>
+              <td>Second Instalment</td>
+              <td>Payable upon Work Permit approval</td>
+              <td>€500</td>
+            </tr>
+            <tr>
+              <td>Last Instalment</td>
+              <td>Payable upon Visa Stamping</td>
+              <td>€1,800</td>
+            </tr>
+            <tr class="total-row">
+              <td>Total Program Fee</td>
+              <td>Complete advisory &amp; application processing</td>
+              <td>€3,500</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Other Fees (Own Expenses) -->
+      <div class="expenses-bar">
+        <div class="expenses-label">
+          Other Fees (Own Expenses)
+          <span class="expenses-note">Paid directly by applicant as applicable</span>
+        </div>
+        <div class="expenses-pills">
+          <span class="expense-pill">Medical Certificate</span>
+          <span class="expense-pill">Police Clearance</span>
+          <span class="expense-pill">Visa Stamping</span>
+        </div>
+      </div>
+
+      <!-- Executive CTA -->
+      <div class="cta-box">
+        <div>
+          <div class="cta-title">Start Your Poland Work Permit Assessment Today</div>
+          <p class="cta-desc">Speak with our Dubai immigration consultants for a complimentary profile review and step-by-step guidance.</p>
+        </div>
+        <div class="cta-contact">
+          <div class="cta-phone">+971 4 263 9065</div>
+          <div class="cta-web">info@millenniumadvisoryservices.com</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="brand-stripe"><span class="s-red"></span><span class="s-blue"></span></div>
+      <div class="footer-row">
+        <div>
+          <strong>Tel:</strong> +971 4 263 9065 &nbsp;|&nbsp;
+          <strong>Email:</strong> <a href="mailto:info@millenniumadvisoryservices.com">info@millenniumadvisoryservices.com</a> &nbsp;|&nbsp;
+          <a href="https://www.millenniumadvisoryservices.com">www.millenniumadvisoryservices.com</a><br />
+          205, Hilal Bin Taraf Building, Al Wasl, Sheikh Zayed Road, Dubai, United Arab Emirates
+        </div>
+        <div class="footer-page">Page 2 of 2</div>
+      </div>
+    </footer>
+  </section>
+
+</body>
+</html>

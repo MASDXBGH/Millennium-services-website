@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poland Work Permit Promotional Flyer | Millennium Advisory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      --ink: #102033;
+      --muted: #475569;
+      --crimson: #c8102e;
+      --gold: #eab308;
+      --surface: #f5f7fa;
+      --border: #dbe3ee;
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "Inter", sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { margin: 0; padding: 0; background: #e2e8f0; font-family: var(--font-body); color: var(--ink); font-variant-numeric: tabular-nums; }
+    .poster {
+      width: 210mm; height: 297mm; margin: 0 auto; background: #ffffff;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .hero {
+      height: 108mm; flex-shrink: 0; padding: 8mm 12mm 10mm;
+      background-color: var(--ink);
+      background-image:
+        linear-gradient(110deg, rgba(16, 32, 51, 0.93) 0%, rgba(16, 32, 51, 0.72) 52%, rgba(16, 32, 51, 0.25) 100%),
+        url("flyer-assets/poland-warsaw.jpg");
+      background-size: cover; background-position: center 45%;
+      color: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 3mm; background: rgba(255,255,255,0.96); padding: 2mm 4mm; border-radius: 1.5mm; }
+    .brand img { height: 7.5mm; width: auto; display: block; }
+    .brand span { font-family: var(--font-display); font-weight: 700; font-size: 11pt; color: var(--ink); letter-spacing: -0.02em; }
+    .contact-top { text-align: right; font-size: 8.2pt; line-height: 1.4; color: #e2e8f0; }
+    .hero-text { max-width: 145mm; }
+    .hero-text h1 { margin: 0 0 3mm; font-family: var(--font-display); font-size: 40pt; font-weight: 700; line-height: 0.94; letter-spacing: -0.035em; }
+    .hero-text p { margin: 0; font-size: 11.5pt; line-height: 1.4; color: #cbd5e1; max-width: 120mm; }
+    .accent { height: 2mm; display: flex; flex-shrink: 0; }
+    .accent .a1 { width: 42%; background: var(--crimson); }
+    .accent .a2 { width: 58%; background: var(--ink); }
+
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--ink); color: #ffffff; padding: 5.5mm 12mm; gap: 4mm; flex-shrink: 0;
+    }
+    .metric strong { display: block; font-family: var(--font-display); font-size: 14pt; color: #ffffff; line-height: 1.15; }
+    .metric strong.pop { color: var(--gold); }
+    .metric span { display: block; font-size: 7.8pt; color: #cbd5e1; margin-top: 0.8mm; }
+
+    .body {
+      flex: 1; padding: 8mm 12mm 6mm; display: flex; flex-direction: column; justify-content: space-between;
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.92) 65%, rgba(245,247,250,0.88) 100%),
+        url("flyer-assets/poland-warsaw.jpg");
+      background-size: cover; background-position: center bottom;
+    }
+    .two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 8mm; align-items: start; }
+    h2 { margin: 0 0 3.5mm; font-family: var(--font-display); font-size: 13.5pt; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+    .fee-table { width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.92); }
+    .fee-table td { padding: 3mm 3.5mm; font-size: 9pt; border-bottom: 1px solid var(--border); }
+    .fee-table td:last-child { text-align: right; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .fee-table tr.total td { background: var(--ink); color: #ffffff; font-family: var(--font-display); font-size: 10.5pt; border-bottom: none; }
+    .fee-table tr.total td:last-child { color: var(--gold); }
+
+    .benefits { margin: 0; padding-left: 4.5mm; font-size: 9.2pt; line-height: 1.65; color: var(--ink); }
+    .benefits li { margin-bottom: 1.8mm; }
+
+    .sectors-box {
+      background: var(--surface); border-left: 1.5mm solid var(--crimson); padding: 4.5mm 5.5mm;
+    }
+    .sectors-box h3 { margin: 0 0 1.5mm; font-family: var(--font-display); font-size: 10.5pt; color: var(--ink); }
+    .sectors-box p { margin: 0; font-size: 9pt; color: var(--muted); line-height: 1.45; }
+
+    .footer {
+      flex-shrink: 0; padding: 4.5mm 12mm; border-top: 1px solid var(--border); background: #ffffff;
+      display: flex; align-items: center; justify-content: space-between; gap: 6mm;
+    }
+    .footer-info { font-size: 8pt; color: var(--muted); line-height: 1.4; }
+    .footer-info strong { color: var(--ink); }
+    .cta {
+      background: var(--crimson); color: #ffffff; font-family: var(--font-display); font-weight: 700;
+      font-size: 9.5pt; padding: 3mm 6mm; border-radius: 1.5mm; text-decoration: none; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <article class="poster">
+    <header class="hero">
+      <div class="top-bar">
+        <div class="brand">
+          <img src="../assets/logo.png" alt="Millennium Advisory" />
+          <span>Millennium Advisory</span>
+        </div>
+        <div class="contact-top">
+          <div>+971 4 263 9065</div>
+          <div>www.millenniumadvisoryservices.com</div>
+        </div>
+      </div>
+      <div class="hero-text">
+        <h1>Work in Poland</h1>
+        <p>1-year renewable European work contract with National Type-D Visa and Schengen travel access.</p>
+      </div>
+    </header>
+
+    <div class="accent"><div class="a1"></div><div class="a2"></div></div>
+
+    <section class="metrics">
+      <div class="metric"><strong class="pop">€3,500</strong><span>Total Program Fee</span></div>
+      <div class="metric"><strong>€1,200–€2,000</strong><span>Monthly Salary Range</span></div>
+      <div class="metric"><strong>4–6 Months</strong><span>Processing Time</span></div>
+      <div class="metric"><strong>1-Year</strong><span>Renewable Contract</span></div>
+    </section>
+
+    <main class="body">
+      <div class="two-col">
+        <section>
+          <h2>Milestone Fee Schedule</h2>
+          <table class="fee-table">
+            <tbody>
+              <tr><td>Registration &amp; Assessment</td><td>Free</td></tr>
+              <tr><td>Agreement Sign-Up</td><td>€1,200</td></tr>
+              <tr><td>On Work Permit Approval</td><td>€500</td></tr>
+              <tr><td>On Visa Stamping</td><td>€1,800</td></tr>
+              <tr class="total"><td>Total Fee</td><td>€3,500</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>Key Benefits</h2>
+          <ul class="benefits">
+            <li>National Type-D Work Visa with Schengen travel access</li>
+            <li>Official Polish Work Permit &amp; employment contract</li>
+            <li>Temporary Residence Card (TRC) eligibility after arrival</li>
+            <li>Complete Embassy filing &amp; post-arrival support</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="sectors-box">
+        <h3>Hiring Sectors</h3>
+        <p>Warehouse &amp; Logistics &middot; Manufacturing &middot; Construction &middot; Hospitality &middot; General Workers</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-info">
+        <strong>Millennium Advisory Services</strong><br />
+        205, Hilal Bin Taraf Building, Al Wasl, Dubai, U.A.E. &middot; info@millenniumadvisoryservices.com
+      </div>
+      <a class="cta" href="mailto:info@millenniumadvisoryservices.com">Book Free Assessment</a>
+    </footer>
+  </article>
+</body>
+</html>

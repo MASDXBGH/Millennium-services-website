@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Setup Promotional Flyer | Millennium Advisory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      --navy: #0c1c36;
+      --gold: #d4a24c;
+      --crimson: #b81d3a;
+      --surface: #f5f7fa;
+      --muted: #475569;
+      --border: #dbe3ee;
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "Inter", sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { margin: 0; padding: 0; background: #e2e8f0; font-family: var(--font-body); color: var(--navy); font-variant-numeric: tabular-nums; }
+    .poster {
+      width: 210mm; height: 297mm; margin: 0 auto; background: #ffffff;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .hero {
+      height: 98mm; flex-shrink: 0; padding: 8mm 12mm 9mm;
+      background-color: var(--navy);
+      background-image:
+        linear-gradient(108deg, rgba(12, 28, 54, 0.93) 0%, rgba(12, 28, 54, 0.72) 56%, rgba(12, 28, 54, 0.25) 100%),
+        url("flyer-assets/company-dubai.jpg");
+      background-size: cover; background-position: center 45%;
+      color: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 3mm; background: rgba(255,255,255,0.96); padding: 2mm 4mm; border-radius: 1.5mm; }
+    .brand img { height: 7.5mm; width: auto; display: block; }
+    .brand span { font-family: var(--font-display); font-weight: 700; font-size: 11pt; color: var(--navy); }
+    .contact-top { text-align: right; font-size: 8.2pt; line-height: 1.4; color: #e2e8f0; }
+    .hero-text h1 { margin: 0 0 3mm; font-family: var(--font-display); font-size: 38pt; font-weight: 700; line-height: 0.94; letter-spacing: -0.035em; }
+    .hero-text p { margin: 0; font-size: 11pt; line-height: 1.4; color: #cbd5e1; max-width: 126mm; }
+    .accent { height: 2mm; display: flex; flex-shrink: 0; }
+    .accent .a1 { width: 38%; background: var(--gold); }
+    .accent .a2 { width: 62%; background: var(--navy); }
+
+    .body {
+      flex: 1; padding: 8mm 12mm 6mm; display: flex; flex-direction: column; justify-content: space-between;
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(245,247,250,0.92) 100%),
+        url("flyer-assets/company-office.jpg");
+      background-size: cover; background-position: center bottom;
+    }
+    .jurisdictions { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+    .j-card {
+      padding: 6mm; border: 1px solid var(--border); background: rgba(255,255,255,0.95);
+      border-top: 1.5mm solid var(--navy);
+    }
+    .j-card.eu {
+      background: var(--navy); color: #ffffff; border-color: var(--navy); border-top-color: var(--gold);
+    }
+    .j-card h2 { margin: 0 0 1.5mm; font-family: var(--font-display); font-size: 14.5pt; letter-spacing: -0.02em; }
+    .j-sub { font-size: 8.5pt; font-weight: 600; color: var(--crimson); margin-bottom: 4mm; }
+    .j-card.eu .j-sub { color: var(--gold); }
+    .j-card ul { margin: 0; padding-left: 4.2mm; font-size: 9pt; line-height: 1.65; color: var(--muted); }
+    .j-card.eu ul { color: #cbd5e1; }
+    .j-card li { margin-bottom: 1.2mm; }
+
+    .process-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm;
+      background: var(--surface); border-left: 1.5mm solid var(--gold); padding: 4.5mm 5.5mm;
+    }
+    .step strong { display: block; font-family: var(--font-display); font-size: 9.5pt; color: var(--navy); margin-bottom: 0.8mm; }
+    .step span { display: block; font-size: 8pt; color: var(--muted); line-height: 1.35; }
+
+    .footer {
+      flex-shrink: 0; padding: 4.5mm 12mm; border-top: 1px solid var(--border); background: #ffffff;
+      display: flex; align-items: center; justify-content: space-between; gap: 6mm;
+    }
+    .footer-info { font-size: 8pt; color: var(--muted); line-height: 1.4; }
+    .footer-info strong { color: var(--navy); }
+    .cta {
+      background: var(--navy); color: #ffffff; font-family: var(--font-display); font-weight: 700;
+      font-size: 9.5pt; padding: 3mm 6mm; border-radius: 1.5mm; text-decoration: none; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <article class="poster">
+    <header class="hero">
+      <div class="top-bar">
+        <div class="brand">
+          <img src="../assets/logo.png" alt="Millennium Advisory" />
+          <span>Millennium Advisory</span>
+        </div>
+        <div class="contact-top">
+          <div>+971 4 263 9065</div>
+          <div>www.millenniumadvisoryservices.com</div>
+        </div>
+      </div>
+      <div class="hero-text">
+        <h1>Launch Your Company</h1>
+        <p>100% foreign-owned business formation in Dubai and Portugal with licensing, banking, and residency support.</p>
+      </div>
+    </header>
+
+    <div class="accent"><div class="a1"></div><div class="a2"></div></div>
+
+    <main class="body">
+      <section class="jurisdictions">
+        <div class="j-card">
+          <h2>UAE Company Setup</h2>
+          <div class="j-sub">Dubai Mainland &amp; Free Zones</div>
+          <ul>
+            <li>100% foreign ownership options</li>
+            <li>Trade Name &amp; Initial Approvals</li>
+            <li>Commercial, Professional &amp; Industrial Licences</li>
+            <li>Establishment Card &amp; Immigration File</li>
+            <li>Corporate Banking &amp; Visa Quota setup</li>
+            <li>Ongoing PRO &amp; shareholding amendments</li>
+          </ul>
+        </div>
+
+        <div class="j-card eu">
+          <h2>Portugal Company Setup</h2>
+          <div class="j-sub">European Entity (Lda / Unipessoal)</div>
+          <ul>
+            <li>Remote or in-person NIF Tax Number</li>
+            <li>Portuguese Corporate Bank Account</li>
+            <li>Company Incorporation &amp; Commercial Licence</li>
+            <li>Tax, Social Security &amp; Fiscal Representative</li>
+            <li>Local business address &amp; lease support</li>
+            <li>Residency &amp; family sponsorship pathway</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="process-strip">
+        <div class="step"><strong>Jurisdiction</strong><span>Mainland, Free Zone or EU</span></div>
+        <div class="step"><strong>Licensing</strong><span>Approvals &amp; Trade Licence</span></div>
+        <div class="step"><strong>Banking</strong><span>Corporate account opening</span></div>
+        <div class="step"><strong>Residency</strong><span>Investor &amp; employee visas</span></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-info">
+        <strong>Millennium Advisory Services</strong><br />
+        205, Hilal Bin Taraf Building, Al Wasl, Dubai, U.A.E. &middot; info@millenniumadvisoryservices.com
+      </div>
+      <a class="cta" href="mailto:info@millenniumadvisoryservices.com">Schedule Consultation</a>
+    </footer>
+  </article>
+</body>
+</html>

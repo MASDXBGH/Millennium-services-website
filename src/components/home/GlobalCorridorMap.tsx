@@ -3,55 +3,33 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
+import { geoNaturalEarth1, geoPath, geoGraticule10 } from "d3-geo";
+import { feature } from "topojson-client";
+import type { Topology, GeometryCollection } from "topojson-specification";
+import countriesData from "world-atlas/countries-110m.json";
 import { buildWhatsAppUrl, CORRIDOR_NODES, type CorridorNode } from "@/data/site-config";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useConsultation } from "@/components/providers/ConsultationProvider";
 
 const MAP_WIDTH = 1000;
-const MAP_HEIGHT = 480;
+const MAP_HEIGHT = 470;
 
-function project(lon: number, lat: number): { x: number; y: number } {
-  const x = ((lon + 180) / 360) * MAP_WIDTH;
-  const clampedLat = Math.max(-58, Math.min(76, lat));
-  const y = ((76 - clampedLat) / (76 + 58)) * MAP_HEIGHT;
-  return { x, y };
+// ISO 3166-1 numeric codes for our 5 office countries
+const OFFICE_COUNTRY_IDS: Record<string, string> = {
+  "784": "dubai", // United Arab Emirates
+  "356": "new-delhi", // India
+  "620": "lisbon", // Portugal
+  "124": "toronto", // Canada
+  "008": "tirana", // Albania
+};
+
+function buildArcPath(from: [number, number], to: [number, number]): string {
+  const midX = (from[0] + to[0]) / 2;
+  const dist = Math.hypot(to[0] - from[0], to[1] - from[1]);
+  const lift = Math.min(110, Math.max(24, dist * 0.3));
+  const midY = Math.min(from[1], to[1]) - lift;
+  return `M ${from[0].toFixed(1)} ${from[1].toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${to[0].toFixed(1)} ${to[1].toFixed(1)}`;
 }
-
-function buildArcPath(from: { x: number; y: number }, to: { x: number; y: number }): string {
-  const midX = (from.x + to.x) / 2;
-  const dist = Math.hypot(to.x - from.x, to.y - from.y);
-  const lift = Math.min(125, Math.max(28, dist * 0.34));
-  const midY = Math.min(from.y, to.y) - lift;
-  return `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
-}
-
-// Simplified accurate equirectangular-projected continent outlines (viewBox 1000x480)
-const LANDMASS_PATHS = [
-  // North America
-  "M 45 58 L 125 46 L 195 42 L 265 56 L 302 92 L 296 124 L 268 148 L 254 176 L 236 196 L 210 210 L 185 224 L 182 246 L 196 260 L 178 265 L 154 244 L 138 214 L 116 196 L 106 168 L 96 138 L 76 112 L 42 96 Z",
-  // Greenland
-  "M 315 26 L 378 22 L 408 42 L 382 78 L 344 82 L 320 56 Z",
-  // South America
-  "M 232 268 L 278 266 L 318 294 L 342 332 L 326 376 L 300 416 L 278 446 L 258 438 L 246 398 L 240 352 L 224 316 Z",
-  // Europe
-  "M 468 78 L 516 58 L 570 52 L 606 66 L 614 98 L 592 122 L 566 136 L 542 146 L 518 140 L 494 148 L 474 144 L 464 128 L 478 110 L 466 96 Z",
-  // UK & Ireland
-  "M 476 102 L 490 98 L 494 118 L 478 122 Z",
-  // Africa
-  "M 468 164 L 512 156 L 562 162 L 602 184 L 622 216 L 634 252 L 614 294 L 594 338 L 574 374 L 546 382 L 528 346 L 520 302 L 502 274 L 472 262 L 452 232 L 454 192 Z",
-  // Madagascar
-  "M 624 316 L 638 308 L 642 340 L 626 352 Z",
-  // Asia
-  "M 594 64 L 680 48 L 780 48 L 876 58 L 936 82 L 908 112 L 874 134 L 844 162 L 826 196 L 800 222 L 774 236 L 748 258 L 728 242 L 716 218 L 696 226 L 672 212 L 644 206 L 626 188 L 600 176 L 592 148 L 608 122 L 598 94 Z",
-  // Japan
-  "M 874 136 L 892 126 L 898 148 L 882 162 Z",
-  // SE Asia islands
-  "M 764 268 L 812 268 L 826 286 L 784 290 Z",
-  // Australia
-  "M 812 318 L 866 306 L 916 320 L 938 354 L 920 392 L 878 400 L 836 386 L 806 364 Z",
-  // New Zealand
-  "M 946 410 L 964 402 L 968 424 L 948 432 Z",
-];
 
 function getCityTime(timezone: string): string {
   try {
@@ -87,18 +65,66 @@ export function GlobalCorridorMap() {
     return () => window.clearInterval(timer);
   }, []);
 
+  const { countries, graticulePath, project } = useMemo(() => {
+    const topo = countriesData as unknown as Topology<{
+      countries: GeometryCollection;
+    }>;
+    const fc = feature(topo, topo.objects.countries);
+
+    // Exclude Antarctica (010) for balanced cartographic framing
+    const filteredFeatures = fc.features.filter((f) => String(f.id) !== "010");
+    const filteredCollection = {
+      type: "FeatureCollection" as const,
+      features: filteredFeatures,
+    };
+
+    const projection = geoNaturalEarth1().fitExtent(
+      [
+        [10, 14],
+        [MAP_WIDTH - 10, MAP_HEIGHT - 10],
+      ],
+      filteredCollection
+    );
+
+    const pathGenerator = geoPath(projection);
+
+    const renderedCountries = filteredFeatures.map((f) => {
+      const id = String(f.id ?? "").padStart(3, "0");
+      return {
+        id,
+        d: pathGenerator(f) ?? "",
+        officeId: OFFICE_COUNTRY_IDS[id] ?? null,
+      };
+    });
+
+    const grat = pathGenerator(geoGraticule10()) ?? "";
+
+    const proj = (lon: number, lat: number): [number, number] => {
+      const p = projection([lon, lat]);
+      return p ? [p[0], p[1]] : [0, 0];
+    };
+
+    return { countries: renderedCountries, graticulePath: grat, project: proj };
+  }, []);
+
   const dubaiNode = CORRIDOR_NODES.find((n) => n.id === "dubai") ?? CORRIDOR_NODES[0];
-  const dubaiPos = useMemo(
-    () => project(dubaiNode.coordinates.lon, dubaiNode.coordinates.lat),
-    [dubaiNode]
-  );
+  const dubaiPos = project(dubaiNode.coordinates.lon, dubaiNode.coordinates.lat);
 
   const selectedNode: CorridorNode =
     CORRIDOR_NODES.find((n) => n.id === selectedId) ?? CORRIDOR_NODES[2];
 
   const whatsappHref = buildWhatsAppUrl(
-    `Hello Millennium Advisory, I would like information about your ${selectedNode.city} (${selectedNode.country}) corridor pathways.`
+    `Hello Millennium Advisory, I would like information about your ${selectedNode.city} (${selectedNode.country}) office.`
   );
+
+  // Label offsets tuned cleanly for Natural Earth 1 projection
+  const LABEL_OFFSETS: Record<string, { dx: number; dy: number; anchor: "start" | "end" | "middle" }> = {
+    dubai: { dx: 11, dy: 16, anchor: "start" },
+    "new-delhi": { dx: 10, dy: 4, anchor: "start" },
+    lisbon: { dx: -11, dy: 4, anchor: "end" },
+    toronto: { dx: -10, dy: -10, anchor: "end" },
+    tirana: { dx: 0, dy: -12, anchor: "middle" },
+  };
 
   return (
     <section
@@ -128,10 +154,10 @@ export function GlobalCorridorMap() {
           </div>
         </div>
 
-        {/* Mobile/Tablet Quick Switcher Pills */}
+        {/* City Switcher Pills */}
         <div
           role="tablist"
-          aria-label="Select global office or corridor"
+          aria-label="Select global office"
           className="mt-8 flex flex-wrap gap-2"
         >
           {CORRIDOR_NODES.map((node) => {
@@ -157,32 +183,62 @@ export function GlobalCorridorMap() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-          {/* Pure SVG Vector Map */}
-          <div className="lg:col-span-8 rounded-2xl border border-white/10 bg-[#08163a] p-3 sm:p-5 overflow-hidden">
+          {/* High-Precision Natural Earth SVG World Map */}
+          <div className="lg:col-span-8 rounded-2xl border border-white/10 bg-[#071434] p-2 sm:p-4 overflow-hidden">
             <svg
               viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
               className="w-full h-auto block"
               role="img"
-              aria-label="World office map linking Dubai HQ to New Delhi, Lisbon, Toronto, and Tirana"
+              aria-label="Natural Earth world map highlighting Millennium Advisory offices in Dubai HQ, New Delhi, Lisbon, Toronto, and Tirana"
             >
-              {/* Subtle longitude/latitude gridlines */}
-              <g stroke="rgba(255,255,255,0.05)" strokeWidth="1">
-                {[120, 240, 360].map((y) => (
-                  <line key={`h-${y}`} x1="0" y1={y} x2={MAP_WIDTH} y2={y} />
-                ))}
-                {[200, 400, 600, 800].map((x) => (
-                  <line key={`v-${x}`} x1={x} y1="0" x2={x} y2={MAP_HEIGHT} />
-                ))}
+              {/* Crisp cartographic graticule */}
+              <path
+                d={graticulePath}
+                fill="none"
+                stroke="rgba(255,255,255,0.045)"
+                strokeWidth="0.7"
+              />
+
+              {/* Real Natural Earth countries */}
+              <g>
+                {countries.map((country) => {
+                  const isOfficeCountry = Boolean(country.officeId);
+                  const isActiveCountry = country.officeId === selectedId;
+                  return (
+                    <path
+                      key={country.id}
+                      d={country.d}
+                      fill={
+                        isActiveCountry
+                          ? "#2653b8"
+                          : isOfficeCountry
+                          ? "#1b3f8c"
+                          : "#102554"
+                      }
+                      stroke={
+                        isActiveCountry
+                          ? "rgba(255,255,255,0.45)"
+                          : isOfficeCountry
+                          ? "rgba(255,255,255,0.22)"
+                          : "rgba(148,163,184,0.16)"
+                      }
+                      strokeWidth={isActiveCountry ? "0.9" : "0.5"}
+                      onClick={
+                        country.officeId
+                          ? () => setSelectedId(country.officeId as string)
+                          : undefined
+                      }
+                      className={
+                        isOfficeCountry
+                          ? "cursor-pointer transition-[fill,stroke] duration-200 hover:fill-[#2653b8]"
+                          : undefined
+                      }
+                    />
+                  );
+                })}
               </g>
 
-              {/* Landmasses */}
-              <g fill="#142e68" stroke="#2c53a8" strokeWidth="1">
-                {LANDMASS_PATHS.map((d, i) => (
-                  <path key={i} d={d} />
-                ))}
-              </g>
-
-              {/* Inactive faint flight arcs from Dubai HQ (constantly streaming) */}
+              {/* Background streaming flight arcs from Dubai HQ */}
               {CORRIDOR_NODES.filter((n) => n.id !== "dubai").map((node) => {
                 const pos = project(node.coordinates.lon, node.coordinates.lat);
                 const d = buildArcPath(dubaiPos, pos);
@@ -192,8 +248,8 @@ export function GlobalCorridorMap() {
                     key={`arc-bg-${node.id}`}
                     d={d}
                     fill="none"
-                    stroke={isSelected ? "rgba(200,20,68,0.28)" : "rgba(255,255,255,0.22)"}
-                    strokeWidth={isSelected ? "2" : "1"}
+                    stroke={isSelected ? "rgba(200,20,68,0.25)" : "rgba(255,255,255,0.26)"}
+                    strokeWidth={isSelected ? "1.8" : "1"}
                     strokeDasharray="4 6"
                     className="animate-corridor-flow"
                   />
@@ -213,7 +269,7 @@ export function GlobalCorridorMap() {
                       d={activeArc}
                       fill="none"
                       stroke="#c81444"
-                      strokeWidth="2.5"
+                      strokeWidth="2.4"
                       strokeLinecap="round"
                       initial={prefersReduced ? false : { pathLength: 0, opacity: 0.4 }}
                       animate={{ pathLength: 1, opacity: 1 }}
@@ -228,17 +284,17 @@ export function GlobalCorridorMap() {
                 );
               })()}
 
-              {/* Office & Corridor Nodes */}
+              {/* Office Pins */}
               {CORRIDOR_NODES.map((node) => {
-                const pos = project(node.coordinates.lon, node.coordinates.lat);
+                const [x, y] = project(node.coordinates.lon, node.coordinates.lat);
                 const isSelected = node.id === selectedId;
                 const isHQ = node.id === "dubai";
-                const isOffice = node.kind === "office";
+                const offset = LABEL_OFFSETS[node.id] ?? { dx: 10, dy: 4, anchor: "start" };
 
                 return (
                   <g
                     key={node.id}
-                    transform={`translate(${pos.x}, ${pos.y})`}
+                    transform={`translate(${x}, ${y})`}
                     onClick={() => setSelectedId(node.id)}
                     onMouseEnter={() => setSelectedId(node.id)}
                     role="button"
@@ -264,42 +320,39 @@ export function GlobalCorridorMap() {
                     )}
                     {(isSelected || isHQ) && (
                       <circle
-                        r={isHQ ? 12 : 10}
+                        r={isHQ ? 11 : 9.5}
                         fill={isSelected ? "rgba(200,20,68,0.28)" : "rgba(255,255,255,0.18)"}
                       />
                     )}
                     <circle
-                      r={isHQ ? 6.5 : isSelected ? 6 : 4.5}
-                      fill={isOffice ? "#c81444" : "#1844b0"}
+                      r={isHQ ? 5.5 : isSelected ? 5 : 4}
+                      fill="#c81444"
                       stroke="#ffffff"
                       strokeWidth={isSelected || isHQ ? "2" : "1.5"}
                     />
+                    <text
+                      x={offset.dx}
+                      y={offset.dy}
+                      textAnchor={offset.anchor}
+                      fontSize="12"
+                      fontWeight={isSelected || isHQ ? "600" : "500"}
+                      fill="#ffffff"
+                      style={{
+                        paintOrder: "stroke",
+                        stroke: "#071434",
+                        strokeWidth: 3.5,
+                        strokeLinejoin: "round",
+                      }}
+                    >
+                      {isHQ ? "Dubai HQ" : node.city}
+                    </text>
                   </g>
                 );
               })}
-
-              {/* City Labels for Primary Offices (offset to avoid overlap) */}
-              <g fontSize="13" fontWeight="500" fill="rgba(255,255,255,0.88)">
-                <text x={project(55.27, 25.2).x + 12} y={project(55.27, 25.2).y + 18}>
-                  Dubai HQ
-                </text>
-                <text x={project(77.21, 28.61).x + 10} y={project(77.21, 28.61).y + 4}>
-                  New Delhi
-                </text>
-                <text x={project(-9.14, 38.72).x - 54} y={project(-9.14, 38.72).y + 5}>
-                  Lisbon
-                </text>
-                <text x={project(-79.38, 43.65).x - 24} y={project(-79.38, 43.65).y - 14}>
-                  Toronto
-                </text>
-                <text x={project(19.82, 41.33).x + 10} y={project(19.82, 41.33).y + 16}>
-                  Tirana
-                </text>
-              </g>
             </svg>
           </div>
 
-          {/* Active Corridor Dossier Panel */}
+          {/* Active Office Dossier Panel */}
           <div className="lg:col-span-4 rounded-2xl border border-white/12 bg-brand-navy-elevated p-6 sm:p-7 flex flex-col justify-between min-h-[360px]">
             <div>
               <div className="sig-rule-dark mb-5" />
@@ -347,8 +400,8 @@ export function GlobalCorridorMap() {
                 type="button"
                 onClick={() =>
                   openConsultation({
-                    routeTitle: `${selectedNode.city} (${selectedNode.country}) corridor`,
-                    source: `Global Corridor Map: ${selectedNode.city}`,
+                    routeTitle: `${selectedNode.city} (${selectedNode.country}) desk`,
+                    source: `Global Office Map: ${selectedNode.city}`,
                   })
                 }
                 className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-brand-red px-5 text-sm font-medium text-white hover:bg-brand-red-hover transition-colors cursor-pointer"

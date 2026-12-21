@@ -9,6 +9,7 @@ import { GlobalCorridorMap } from "@/components/home/GlobalCorridorMap";
 import { AdvisoryProcess } from "@/components/home/AdvisoryProcess";
 import { LeadershipSection } from "@/components/home/LeadershipSection";
 import { ClientOutcomesSection } from "@/components/home/ClientOutcomesSection";
+import { GoogleReviewsSection } from "@/components/home/GoogleReviewsSection";
 import { FaqSection } from "@/components/home/FaqSection";
 import { buildFaqJsonLd, HOME_FAQS, HOME_SEO } from "@/data/seo";
 
@@ -38,6 +39,7 @@ export default function HomePage() {
       <AdvisoryProcess />
       <LeadershipSection />
       <ClientOutcomesSection />
+      <GoogleReviewsSection />
       <FaqSection
         title="Frequently asked questions"
         lead="Clear answers on Dubai office hours, UAE study packages, Golden Visa eligibility, and European work permits."

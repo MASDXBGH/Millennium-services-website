@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Check, MessageCircle } from "lucide-react";
+import { Check, MessageCircle, Minus } from "lucide-react";
 import { UAE_PACKAGES, type UaePackage } from "@/data/programs";
 import { buildWhatsAppUrl } from "@/data/site-config";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -223,68 +223,184 @@ export function UaePackagesSection() {
           </AnimatePresence>
         </div>
 
-        {/* Clean Comparison Table */}
+        {/* Tiered Comparison Table with clear Alpha -> Titan -> Daytona visual hierarchy */}
         <div className="mt-8 overflow-x-auto rounded-2xl border border-border-hairline bg-white">
-          <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[700px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-border-hairline bg-surface-subtle/60">
-                <th className="px-6 py-4 font-semibold text-ink-primary">Comparison</th>
-                {UAE_PACKAGES.map((pkg) => (
-                  <th
-                    key={pkg.id}
-                    className={`px-6 py-4 font-semibold ${
-                      pkg.id === selectedId ? "text-brand-red" : "text-ink-primary"
-                    }`}
-                  >
-                    {pkg.name}
-                  </th>
-                ))}
+              <tr className="border-b border-border-hairline">
+                <th className="w-[26%] px-6 py-5 align-bottom font-medium text-ink-muted bg-white">
+                  Tier comparison
+                </th>
+
+                {/* Tier 1: Alpha (Entry) */}
+                <th
+                  onClick={() => setSelectedId("alpha")}
+                  className="w-[23%] px-6 py-5 align-bottom border-l border-border-hairline bg-white cursor-pointer hover:bg-surface-subtle/40 transition-colors"
+                >
+                  <p className="font-display text-base font-semibold text-ink-primary">Alpha</p>
+                  <p className="mt-0.5 font-normal text-ink-muted">Student residency</p>
+                </th>
+
+                {/* Tier 2: Titan (Career + Study) */}
+                <th
+                  onClick={() => setSelectedId("titan")}
+                  className="w-[24%] px-6 py-5 align-bottom border-l border-border-hairline border-t-[2px] border-t-brand-blue bg-surface-subtle/70 cursor-pointer hover:bg-surface-subtle transition-colors"
+                >
+                  <p className="font-display text-base font-semibold text-brand-blue">Titan</p>
+                  <p className="mt-0.5 font-normal text-ink-secondary">Study + 2-year work</p>
+                </th>
+
+                {/* Tier 3: Daytona (Flagship) */}
+                <th
+                  onClick={() => setSelectedId("daytona")}
+                  className="w-[27%] px-6 py-5 align-bottom border-l border-brand-navy border-t-[3px] border-t-brand-red bg-brand-navy text-white cursor-pointer"
+                >
+                  <p className="font-display text-base font-semibold text-white">Daytona</p>
+                  <p className="mt-0.5 font-normal text-white/75">Flagship · 10-day fast track</p>
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border-hairline">
               <tr>
-                <td className="px-6 py-3.5 text-ink-secondary">Package price</td>
-                {UAE_PACKAGES.map((pkg) => (
-                  <td key={pkg.id} className="px-6 py-3.5 font-semibold text-ink-primary tabular">
-                    {pkg.price}
-                  </td>
-                ))}
+                <td className="px-6 py-4 text-ink-secondary">Package price</td>
+                <td className="px-6 py-4 border-l border-border-hairline font-medium text-ink-primary tabular">
+                  AED 7,000
+                </td>
+                <td className="px-6 py-4 border-l border-border-hairline bg-surface-subtle/50 font-semibold text-ink-primary tabular">
+                  AED 10,000
+                </td>
+                <td className="px-6 py-4 border-l border-brand-navy/15 bg-[#f4f7fc] font-display text-base font-semibold text-brand-red tabular">
+                  AED 15,000
+                </td>
               </tr>
+
               <tr>
-                <td className="px-6 py-3.5 text-ink-secondary">Processing time</td>
-                {UAE_PACKAGES.map((pkg) => (
-                  <td key={pkg.id} className="px-6 py-3.5 text-ink-primary tabular">
-                    {pkg.processingTime}
-                  </td>
-                ))}
+                <td className="px-6 py-4 text-ink-secondary">Processing time</td>
+                <td className="px-6 py-4 border-l border-border-hairline text-ink-secondary tabular">
+                  30 days
+                </td>
+                <td className="px-6 py-4 border-l border-border-hairline bg-surface-subtle/50 text-ink-primary tabular">
+                  30 days
+                </td>
+                <td className="px-6 py-4 border-l border-brand-navy/15 bg-[#f4f7fc] font-semibold text-ink-primary tabular">
+                  10 days (fast track)
+                </td>
               </tr>
+
               <tr>
-                <td className="px-6 py-3.5 text-ink-secondary">Visa category</td>
-                {UAE_PACKAGES.map((pkg) => (
-                  <td key={pkg.id} className="px-6 py-3.5 text-ink-primary">
-                    {pkg.visaType}
-                  </td>
-                ))}
+                <td className="px-6 py-4 text-ink-secondary">Visa category</td>
+                <td className="px-6 py-4 border-l border-border-hairline text-ink-secondary">
+                  1-year UAE student visa
+                </td>
+                <td className="px-6 py-4 border-l border-border-hairline bg-surface-subtle/50 font-medium text-ink-primary">
+                  2-year employment visa
+                </td>
+                <td className="px-6 py-4 border-l border-brand-navy/15 bg-[#f4f7fc] font-semibold text-ink-primary">
+                  2-year employment visa
+                </td>
               </tr>
+
               <tr>
-                <td className="px-6 py-3.5 text-ink-secondary">Scholarship ceiling</td>
-                {UAE_PACKAGES.map((pkg) => (
-                  <td key={pkg.id} className="px-6 py-3.5 text-ink-primary tabular">
-                    {pkg.scholarship}
-                  </td>
-                ))}
+                <td className="px-6 py-4 text-ink-secondary">Scholarship ceiling</td>
+                <td className="px-6 py-4 border-l border-border-hairline text-ink-secondary tabular">
+                  Up to 25%
+                </td>
+                <td className="px-6 py-4 border-l border-border-hairline bg-surface-subtle/50 font-medium text-brand-blue tabular">
+                  Up to 35%
+                </td>
+                <td className="px-6 py-4 border-l border-brand-navy/15 bg-[#f4f7fc] font-semibold text-brand-blue tabular">
+                  Up to 50%
+                </td>
               </tr>
+
               <tr>
-                <td className="px-6 py-3.5 text-ink-secondary">Arrival flight &amp; 1-month housing</td>
-                <td className="px-6 py-3.5 text-ink-muted">Not included</td>
-                <td className="px-6 py-3.5 text-ink-muted">Pickup, SIM &amp; NOL</td>
-                <td className="px-6 py-3.5 font-medium text-brand-blue">Included</td>
+                <td className="px-6 py-4 text-ink-secondary">Arrival flight &amp; 1-month housing</td>
+                <td className="px-6 py-4 border-l border-border-hairline text-ink-muted">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Minus className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    <span>Not included</span>
+                  </span>
+                </td>
+                <td className="px-6 py-4 border-l border-border-hairline bg-surface-subtle/50 text-ink-primary">
+                  Pickup, SIM &amp; NOL card
+                </td>
+                <td className="px-6 py-4 border-l border-brand-navy/15 bg-[#f4f7fc] font-semibold text-brand-blue">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Check className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+                    <span>Flight + 1-month stay</span>
+                  </span>
+                </td>
               </tr>
+
               <tr>
-                <td className="px-6 py-3.5 text-ink-secondary">UAE Credit Card assistance</td>
-                <td className="px-6 py-3.5 text-ink-muted">Not included</td>
-                <td className="px-6 py-3.5 text-ink-muted">Bank account only</td>
-                <td className="px-6 py-3.5 font-medium text-brand-red">Included</td>
+                <td className="px-6 py-4 text-ink-secondary">UAE Credit Card assistance</td>
+                <td className="px-6 py-4 border-l border-border-hairline text-ink-muted">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Minus className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    <span>Not included</span>
+                  </span>
+                </td>
+                <td className="px-6 py-4 border-l border-border-hairline bg-surface-subtle/50 text-ink-secondary">
+                  UAE bank account only
+                </td>
+                <td className="px-6 py-4 border-l border-brand-navy/15 bg-[#f4f7fc] font-semibold text-brand-red">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Check className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+                    <span>Included</span>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td className="px-6 py-4 text-ink-muted">Select tier</td>
+                <td className="px-6 py-4 border-l border-border-hairline">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openConsultation({
+                        goal: "study",
+                        destination: "uae",
+                        routeTitle: "UAE Alpha Package (AED 7,000)",
+                        source: "Comparison Table: Alpha",
+                      })
+                    }
+                    className="inline-flex h-9 items-center justify-center rounded-lg border border-border-strong bg-white px-4 text-sm font-medium text-ink-primary hover:border-brand-blue hover:text-brand-blue transition-colors cursor-pointer"
+                  >
+                    Choose Alpha
+                  </button>
+                </td>
+                <td className="px-6 py-4 border-l border-border-hairline bg-surface-subtle/50">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openConsultation({
+                        goal: "study",
+                        destination: "uae",
+                        routeTitle: "UAE Titan Package (AED 10,000)",
+                        source: "Comparison Table: Titan",
+                      })
+                    }
+                    className="inline-flex h-9 items-center justify-center rounded-lg border border-brand-blue bg-white px-4 text-sm font-medium text-brand-blue hover:bg-brand-blue hover:text-white transition-colors cursor-pointer"
+                  >
+                    Choose Titan
+                  </button>
+                </td>
+                <td className="px-6 py-4 border-l border-brand-navy/15 bg-[#f4f7fc]">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openConsultation({
+                        goal: "study",
+                        destination: "uae",
+                        routeTitle: "UAE Daytona Package (AED 15,000)",
+                        source: "Comparison Table: Daytona",
+                      })
+                    }
+                    className="inline-flex h-9 items-center justify-center rounded-lg bg-brand-red px-4 text-sm font-medium text-white hover:bg-brand-red-hover transition-colors cursor-pointer"
+                  >
+                    Choose Daytona
+                  </button>
+                </td>
               </tr>
             </tbody>
           </table>

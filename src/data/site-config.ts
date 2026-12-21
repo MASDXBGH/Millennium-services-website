@@ -56,9 +56,9 @@ export const SITE_CONFIG = {
   foundedYear: 2011,
   hqAddress: "Office 205, Hilal Bin Taraf Building, Sheikh Zayed Road (Al Wasl / Business Bay area), Dubai, U.A.E.",
   hqMapEmbedUrl:
-    "https://www.openstreetmap.org/export/embed.html?bbox=55.2520%2C25.1840%2C55.2800%2C25.2060&layer=mapnik&marker=25.1950%2C55.2660",
+    "https://maps.google.com/maps?q=Hilal+Bin+Taraf+Building,+Sheikh+Zayed+Road,+Dubai&t=&z=16&ie=UTF8&iwloc=&output=embed",
   hqGoogleMapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Hilal+Bin+Taraf+Building+Al+Wasl+Dubai+UAE",
+    "https://www.google.com/maps/search/?api=1&query=Hilal+Bin+Taraf+Building+Sheikh+Zayed+Road+Dubai+UAE",
 } as const;
 
 export function buildWhatsAppUrl(message?: string): string {

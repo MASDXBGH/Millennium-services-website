@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SERVICE_PILLARS } from "@/data/programs";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/ScrollMotion";
 
 export function ServicesGrid() {
   const { t } = useLanguage();
@@ -15,7 +16,7 @@ export function ServicesGrid() {
       aria-labelledby="services-heading"
       className="mx-auto max-w-[1400px] px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
     >
-      <div className="max-w-[680px]">
+      <Reveal className="max-w-[680px]">
         <h2
           id="services-heading"
           className="font-display text-[var(--text-heading)] font-semibold leading-[1.15] tracking-[-0.025em] text-ink-primary"
@@ -25,15 +26,15 @@ export function ServicesGrid() {
         <p className="mt-3 text-base text-ink-secondary max-w-[58ch]">
           {t.sections.servicesLead}
         </p>
-      </div>
+      </Reveal>
 
-      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <StaggerGroup className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {SERVICE_PILLARS.map((pillar) => (
-          <Link
-            key={pillar.slug}
-            href={`/services/${pillar.slug}`}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-border-hairline bg-white transition-[border-color,box-shadow] duration-200 hover:border-brand-blue hover:shadow-[0_12px_32px_-16px_rgba(24,68,176,0.22)]"
-          >
+          <StaggerItem key={pillar.slug} className="flex">
+            <Link
+              href={`/services/${pillar.slug}`}
+              className="group flex flex-1 flex-col overflow-hidden rounded-2xl border border-border-hairline bg-white transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-brand-blue hover:shadow-[0_16px_36px_-18px_rgba(24,68,176,0.24)]"
+            >
             <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-surface-subtle">
               <Image
                 src={pillar.image}
@@ -75,9 +76,10 @@ export function ServicesGrid() {
                 ))}
               </div>
             </div>
-          </Link>
+            </Link>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGroup>
     </section>
   );
 }

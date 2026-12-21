@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, MapPin, Phone, Mail } from "lucide-react";
 import { LEADERSHIP, SITE_CONFIG } from "@/data/site-config";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/ScrollMotion";
 
 export function LeadershipSection() {
   const { t } = useLanguage();
@@ -16,7 +17,7 @@ export function LeadershipSection() {
       className="bg-surface-subtle border-y border-border-hairline py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[680px]">
+        <Reveal className="max-w-[680px]">
           <h2
             id="leadership-heading"
             className="font-display text-[var(--text-heading)] font-semibold leading-[1.15] tracking-[-0.025em] text-ink-primary"
@@ -26,14 +27,12 @@ export function LeadershipSection() {
           <p className="mt-3 text-base text-ink-secondary max-w-[58ch]">
             {t.sections.leadershipLead}
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <StaggerGroup className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {LEADERSHIP.map((leader) => (
-            <article
-              key={leader.id}
-              className="lg:col-span-4 flex flex-col overflow-hidden rounded-2xl border border-border-hairline bg-white"
-            >
+            <StaggerItem key={leader.id} className="lg:col-span-4 flex">
+              <article className="group flex flex-1 flex-col overflow-hidden rounded-2xl border border-border-hairline bg-white transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-brand-blue hover:shadow-[0_14px_34px_-18px_rgba(11,30,74,0.2)]">
               {/* Clean swap-ready 4:5 architectural portrait slot */}
               <div className="relative aspect-[4/4.2] w-full bg-brand-navy overflow-hidden flex flex-col justify-between p-6">
                 {leader.portraitSrc ? (
@@ -42,7 +41,7 @@ export function LeadershipSection() {
                     alt={`${leader.name}, ${leader.role}`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 33vw"
-                    className="object-cover object-top"
+                    className="object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   />
                 ) : (
                   <>
@@ -78,11 +77,13 @@ export function LeadershipSection() {
                   ))}
                 </ul>
               </div>
-            </article>
+              </article>
+            </StaggerItem>
           ))}
 
           {/* Business Bay HQ Card */}
-          <aside className="lg:col-span-4 rounded-2xl border border-border-hairline bg-white p-6 sm:p-7 flex flex-col justify-between">
+          <StaggerItem className="lg:col-span-4 flex">
+            <aside className="flex flex-1 flex-col justify-between rounded-2xl border border-border-hairline bg-white p-6 sm:p-7">
             <div>
               <div className="sig-rule mb-5" />
               <h3 className="font-display text-[1.25rem] font-semibold tracking-[-0.015em] text-ink-primary">
@@ -138,8 +139,9 @@ export function LeadershipSection() {
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
             </div>
-          </aside>
-        </div>
+            </aside>
+          </StaggerItem>
+        </StaggerGroup>
       </div>
     </section>
   );

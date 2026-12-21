@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/HeroSection";
 import { PathwayFinder } from "@/components/home/PathwayFinder";
 import { CorridorTicker } from "@/components/home/CorridorTicker";
+import { MetricsStrip } from "@/components/home/MetricsStrip";
 import { ServicesGrid } from "@/components/home/ServicesGrid";
 import { UaePackagesSection } from "@/components/home/UaePackagesSection";
 import { GlobalCorridorMap } from "@/components/home/GlobalCorridorMap";
@@ -30,6 +31,7 @@ export default function HomePage() {
       <HeroSection />
       <PathwayFinder />
       <CorridorTicker />
+      <MetricsStrip />
       <ServicesGrid />
       <UaePackagesSection />
       <GlobalCorridorMap />

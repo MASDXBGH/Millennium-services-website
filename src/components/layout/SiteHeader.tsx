@@ -8,6 +8,7 @@ import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import { LOCALES, type Locale } from "@/i18n/dictionaries";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useConsultation } from "@/components/providers/ConsultationProvider";
+import { ScrollProgressBar } from "@/components/motion/ScrollMotion";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -196,6 +197,7 @@ export function SiteHeader() {
             </div>
           </div>
         )}
+        <ScrollProgressBar />
       </div>
     </header>
   );

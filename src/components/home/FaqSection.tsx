@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import type { FaqItem } from "@/data/seo";
+import { Reveal } from "@/components/motion/ScrollMotion";
 
 interface FaqSectionProps {
   title: string;
@@ -13,6 +15,7 @@ interface FaqSectionProps {
 
 export function FaqSection({ title, lead, items, id = "faq" }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const prefersReduced = useReducedMotion();
 
   return (
     <section
@@ -22,7 +25,7 @@ export function FaqSection({ title, lead, items, id = "faq" }: FaqSectionProps) 
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <Reveal className="lg:col-span-4">
             <div className="sig-rule mb-5" />
             <h2
               id={`${id}-heading`}
@@ -33,9 +36,9 @@ export function FaqSection({ title, lead, items, id = "faq" }: FaqSectionProps) 
             <p className="mt-3 text-base text-ink-secondary max-w-[44ch]">
               {lead}
             </p>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-8 divide-y divide-border-hairline border-y border-border-hairline bg-white rounded-2xl border px-6 sm:px-8">
+          <Reveal delay={0.08} className="lg:col-span-8 divide-y divide-border-hairline border-y border-border-hairline bg-white rounded-2xl border px-6 sm:px-8">
             {items.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
@@ -57,15 +60,24 @@ export function FaqSection({ title, lead, items, id = "faq" }: FaqSectionProps) 
                       aria-hidden="true"
                     />
                   </button>
-                  {isOpen && (
-                    <p className="mt-3 pr-8 text-sm leading-relaxed text-ink-secondary max-w-[68ch]">
-                      {item.answer}
-                    </p>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={prefersReduced ? false : { opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                        transition={{ duration: prefersReduced ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        <p className="mt-3 pr-8 text-sm leading-relaxed text-ink-secondary max-w-[68ch]">
+                          {item.answer}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

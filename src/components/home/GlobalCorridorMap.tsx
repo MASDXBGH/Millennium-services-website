@@ -10,6 +10,7 @@ import countriesData from "world-atlas/countries-110m.json";
 import { buildWhatsAppUrl, CORRIDOR_NODES, type CorridorNode } from "@/data/site-config";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useConsultation } from "@/components/providers/ConsultationProvider";
+import { Reveal } from "@/components/motion/ScrollMotion";
 
 const MAP_WIDTH = 1000;
 const MAP_HEIGHT = 470;
@@ -133,7 +134,7 @@ export function GlobalCorridorMap() {
       className="bg-brand-navy text-white py-20 lg:py-24 overflow-hidden"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <Reveal className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[660px]">
             <h2
               id="global-corridors-heading"
@@ -152,7 +153,7 @@ export function GlobalCorridorMap() {
               <span>Office location (5)</span>
             </span>
           </div>
-        </div>
+        </Reveal>
 
         {/* City Switcher Pills */}
         <div

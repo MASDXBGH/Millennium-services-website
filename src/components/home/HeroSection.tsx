@@ -1,8 +1,9 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import { ArrowDownRight } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useConsultation } from "@/components/providers/ConsultationProvider";
 
@@ -10,10 +11,20 @@ export function HeroSection() {
   const { t } = useLanguage();
   const { openConsultation } = useConsultation();
   const prefersReduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -34]);
+  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
 
   return (
-    <section className="relative w-full overflow-hidden bg-brand-navy text-white">
-      <div className="absolute inset-0 overflow-hidden">
+    <section ref={sectionRef} className="relative w-full overflow-hidden bg-brand-navy text-white">
+      <motion.div
+        style={prefersReduced ? undefined : { scale: videoScale }}
+        className="absolute inset-0 overflow-hidden will-change-transform"
+      >
         {/* Static skyline fallback visible instantly while the live video buffers */}
         <Image
           src="/images/hero-dubai.jpg"
@@ -77,13 +88,14 @@ export function HeroSection() {
               "linear-gradient(180deg, rgba(11, 30, 74, 0) 0%, rgba(11, 30, 74, 0.72) 100%)",
           }}
         />
-      </div>
+      </motion.div>
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-4 pt-16 pb-24 sm:px-6 sm:pt-20 sm:pb-28 lg:px-8 lg:pt-24 lg:pb-32">
         <motion.div
-          initial={prefersReduced ? false : { y: 14, opacity: 0.92 }}
+          style={prefersReduced ? undefined : { y: contentY }}
+          initial={prefersReduced ? false : { y: 18, opacity: 0.9 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-[700px]"
         >
           <div className="mb-6 h-[2px] w-10 bg-brand-red" aria-hidden="true" />

@@ -7,6 +7,7 @@ import { UAE_PACKAGES, type UaePackage } from "@/data/programs";
 import { buildWhatsAppUrl } from "@/data/site-config";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useConsultation } from "@/components/providers/ConsultationProvider";
+import { Reveal } from "@/components/motion/ScrollMotion";
 
 function UaeCreditCardVisual() {
   return (
@@ -54,7 +55,7 @@ export function UaePackagesSection() {
       className="bg-surface-subtle border-y border-border-hairline py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[640px]">
             <h2
               id="uae-packages-heading"
@@ -98,7 +99,7 @@ export function UaePackagesSection() {
               );
             })}
           </div>
-        </div>
+        </Reveal>
 
         {/* Active Package Card */}
         <div className="mt-10 rounded-2xl border border-border-hairline bg-white p-6 sm:p-8 lg:p-10 min-h-[380px]">

@@ -354,7 +354,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       {
         id: "uae-golden-visa",
         title: "UAE 10-Year Golden Visa",
-        region: "United Arab Emirates",
+        region: "UAE",
         timeframe: "3 to 6 weeks",
         feeSummary: "Tailored by eligibility category",
         salaryOrBenefit: "Long-term self-sponsored UAE residency",

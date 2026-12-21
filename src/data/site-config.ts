@@ -72,7 +72,7 @@ export const OFFICES: OfficeLocation[] = [
   {
     id: "dubai",
     city: "Dubai",
-    country: "United Arab Emirates",
+    country: "UAE",
     label: "Dubai HQ",
     role: "Global Headquarters & Middle East Filing",
     address: "Office 205, Hilal Bin Taraf Building, Sheikh Zayed Road (Al Wasl / Business Bay area), Dubai, U.A.E.",
@@ -152,7 +152,7 @@ export const CORRIDOR_NODES: CorridorNode[] = [
   {
     id: "dubai",
     city: "Dubai",
-    country: "United Arab Emirates",
+    country: "UAE",
     label: "Dubai HQ",
     kind: "office",
     coordinates: { lon: 55.27, lat: 25.2 },
